@@ -198,7 +198,8 @@ $('cok').onclick=function(){var a=$('cp0').value,b=$('cp1').value,c=$('cp2').val
 $('out').onclick=function(){CRED=null;OV=null;try{sessionStorage.removeItem('pyqt_teacher')}catch(e){}location.reload()};
 /* ---------- overview ---------- */
 function doReset(sid,name){if(!confirm('Give '+name+' ('+sid+') a new temporary PIN? Their old PIN or password will stop working.'))return;call('t_resetpw',{sid:sid}).then(function(r){if(!r.ok){alert(r.message||'Could not reset.');return}
- $('rtxt').innerHTML='Temporary PIN for <b>'+esc(r.name)+'</b> ('+esc(r.sid)+'):<div style="font-size:32px;letter-spacing:4px;margin:8px 0" id="rpin">'+esc(r.pin)+'</div>Valid for '+r.hours+' hours. Tell the student. They must choose their own password when they sign in. This PIN is shown only once. The reset is recorded for the owner.';$('rbox').hidden=false})}
+ $('rtxt').innerHTML='Temporary PIN for <b>'+esc(r.name)+'</b> ('+esc(r.sid)+'):<div style="font-size:32px;letter-spacing:4px;margin:8px 0" id="rpin">'+esc(r.pin)+'</div>Valid for '+r.hours+' hours. Tell the student. They must choose their own password when they sign in. This PIN is shown only once. The reset is recorded for the owner.<div class="tools" style="margin-top:10px">'+rstWa(r)+'</div>';$('rbox').hidden=false})}
+function rstWa(r){var m='Hello! The new temporary PIN for '+r.name+' ('+r.sid+') on the Adventure IIT student portal is '+r.pin+'. It works for '+r.hours+' hours. Please sign in with it and choose your own password.';return'<a class="wa btn pri" target="_blank" rel="noopener" href="https://wa.me/'+(r.phone||'')+'?text='+encodeURIComponent(m)+'">Send on WhatsApp</a>'+(r.phone?'<span class="sub"> to the parent number in the Roster</span>':'<span class="sub"> no valid parent phone in the Roster: choose the chat in WhatsApp</span>')}
 $('rok').onclick=function(){$('rbox').hidden=true;$('rtxt').innerHTML='';if(CUR.stu&&!CUR.test&&!OV)return;home()};
 function home(){busy();call('t_overview').then(function(r){if(!r.ok)return fail(r);OV=r;drawHome()})}
 function drawHome(){CUR.test=null;var r=OV,now=r.now,h='';
@@ -455,7 +456,7 @@ function drawRoll(){var r=ATT.ro,s=r.session,ed=!!s.canMark,h='<a class="back" o
  $('app').innerHTML=h;pmStat()}
 /* WhatsApp message of one class: names with the status they have on this screen (long-absence students are not on the list); the teacher picks the batch group in WhatsApp and presses Send */
 function clsWaText(){var r=ATT.ro,s=r.session,multi=r.groups.length>1,by={L:[],T:[],U:[],I:[],N:[]},nm=0;
- r.groups.forEach(function(g){g.students.forEach(function(x){var m=ATT.marks[x.sid];if(m&&by[m]){by[m].push(x.name+(multi?' ('+g.batch+')':''));nm++}})});
+ r.groups.forEach(function(g){g.students.forEach(function(x){var m=ATT.marks[x.sid];if(m&&by[m]){by[m].push(x.name);nm++}})});
  var what=s.kind==='Test'?'Test'+(s.testName?': '+s.testName:''):(s.subject||s.code||'Class'),t='*Attendance: '+s.batches.join(', ')+'*\n'+what+', '+dmyK(r.date)+', '+s.start+'-'+s.end+'\n';
  if(ATT.cancelled)return t+'\nThis class was not held.';
  var order=['N','I','U','T','L'],lab={N:'Absent (not informed)',I:'Absent (informed)',U:'Absent (unwell)',T:'Too late (20+ min)',L:'Late'};
