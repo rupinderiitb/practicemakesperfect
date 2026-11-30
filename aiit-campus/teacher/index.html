@@ -260,9 +260,9 @@ function drawWeek(){var r=WK,s=r.summary,h='<div id="wkview"></div><a class="bac
  h+='<div class="tabs wkbar2">'+segV(grid?'grid':'list','wkmV')+'</div>';
  h+='<div class="wkleg"><span class="sub">'+s.hours+' teaching hours &middot; '+s.items+' entries &middot; '+s.leaveDays+' leave days (AL)'+(r.leaves?' &middot; '+r.leaves.used+' of '+r.leaves.allowance+' leaves used this year (ends '+niceD(r.leaves.to)+')'+(r.leaves.upcoming?', '+r.leaves.upcoming+' booked ahead':''):'')+'</span></div>';
  function duty(d){var du=d.duty;return du?(du.status==='duty'?'On duty '+du.ranges.map(function(x){return x[0]+'-'+x[1]}).join(', '):du.status==='AL'?'Annual leave':du.status==='week off'?'Week off':du.status==='birthday off'?'Birthday off':du.status==='break'?'Break':esc(du.raw)):''}
- function what(x){var w=x.type==='Test'?tLbl(x.testName):x.type==='Class'?(x.subject||x.code):x.type;if(x.role==='invigilator')w+=' (invigilation)';return w}
+ function what(x){var w=x.type==='Test'?tLbl(x.testName):x.type==='Class'?(x.subject||x.topic||x.code):x.type;if(x.role==='invigilator')w+=' (invigilation)';return w}
  if(grid){var cols=[],E=[];r.days.forEach(function(d){var dt=duty(d);cols.push({k:d.date,label:'<b>'+esc(d.dow.slice(0,3))+'</b><span class="gh">'+niceD(d.date)+'</span>'+(dt&&d.duty.status!=='duty'?'<span class="gt">'+dt+'</span>':''),cls:d.date===r.today?'gtd':''});
-   d.items.forEach(function(x){E.push({c:d.date,s:x.start,e:x.end,allday:wkLong(x),html:'<b class="bt">'+esc(x.targets.join(', ')||what(x))+'</b>'+(x.targets.length?'<span>'+esc(what(x))+'</span>':'')+(x.topic&&x.type!=='Test'?'<span class="tp">'+esc(x.topic)+'</span>':''),title:[x.targets.join(', '),what(x),x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
+   d.items.forEach(function(x){E.push({c:d.date,s:x.start,e:x.end,allday:wkLong(x),html:'<b class="bt">'+esc(x.targets.join(', ')||what(x))+'</b>'+(x.targets.length?'<span>'+esc(what(x))+'</span>':'')+(x.topic&&x.type!=='Test'&&x.topic!==what(x)?'<span class="tp">'+esc(x.topic)+'</span>':''),title:[x.targets.join(', '),what(x),x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
   h+=taGrid(cols,E)+tmLine(r);$('app').innerHTML=h;
   var w=document.querySelector('#app .tw.gw'),g=w&&w.querySelector('.ch .gtd');if(g&&g.getBoundingClientRect().right>w.getBoundingClientRect().right)w.scrollLeft=Math.max(0,g.getBoundingClientRect().left-w.getBoundingClientRect().left-w.querySelector('.ch .gs').offsetWidth);return}   /* narrow screen: if today is off to the right, open with today as the first visible day */
  r.days.forEach(function(d){var t=duty(d);
@@ -307,7 +307,7 @@ function taGrid(cols,ents){var m=function(x){var a=String(x==null?'':x).split(':
   for(var hr=H0;hr<H1;hr++)busy.push(nm.some(function(x){return x.a<(hr+1)*60&&x.b>hr*60}));
   var seg=[],k=0;while(k<busy.length){var j=k;while(j<busy.length&&busy[j]===busy[k])j++;var fold=!busy[k]&&j-k>=2;if(fold||!seg.length||seg[seg.length-1].f)seg.push({a:(H0+k)*60,b:(H0+j)*60,f:fold});else seg[seg.length-1].b=(H0+j)*60;k=j}
   seg[0].a=Math.max(seg[0].a,Math.floor(lo/30)*30);seg[seg.length-1].b=Math.min(seg[seg.length-1].b,Math.ceil(hi/30)*30);var G0=seg[0].a,G1=seg[seg.length-1].b;
-  var lin=0;seg.forEach(function(s){if(!s.f)lin+=s.b-s.a});var pxm=Math.min(1.2,Math.max(0.8,560/Math.max(lin,1))),y=PAD;
+  var lin=0;seg.forEach(function(s){if(!s.f)lin+=s.b-s.a});var pxm=Math.min(1.2,Math.max(1,560/Math.max(lin,1))),y=PAD;
   seg.forEach(function(s){s.y=y;s.h=s.f?GAPH:(s.b-s.a)*pxm;y+=s.h});var TOT=Math.round(y+PAD);
   var Y=function(t){for(var i=0;i<seg.length;i++){var s=seg[i];if(t<=s.b||i===seg.length-1)return s.f?s.y+(t>=s.b?s.h:0):s.y+(t-s.a)*pxm}return PAD};
   var gl='',tl='';seg.forEach(function(s,i){if(s.f){gl+='<div class="gz" style="top:'+s.y.toFixed(1)+'px;height:'+s.h.toFixed(1)+'px">No classes '+hm(s.a)+'-'+hm(s.b)+'</div>'}
