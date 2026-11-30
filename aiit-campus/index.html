@@ -215,6 +215,11 @@ td.rR{color:var(--st-ok-text);font-weight:700}td.rW{color:var(--st-err-text);fon
 @media(max-width:800px){.eye{width:52px;min-width:48px}.eyewrap>input{min-height:48px}}
 .lhead{flex-wrap:wrap;justify-content:flex-start}.lhead>[data-themetoggle]{margin-left:auto}#list{margin:14px 18px}@media(max-width:520px){#list{margin:0}.lhead .aiit{display:none}}
 .lanote{background:var(--c-surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15px}.lanote[hidden]{display:none}
+.hl{margin:0 0 14px}.hl[hidden]{display:none}.hl h3{margin:0 0 8px}.hlg{display:flex;flex-wrap:wrap;gap:10px}
+.hli{flex:1 1 240px;max-width:420px;border:1px solid var(--c-border);border-left:6px solid var(--st-info);border-radius:10px;background:var(--st-info-soft);color:var(--st-info-text);padding:9px 12px;line-height:1.35}
+.hli.x{border-left-color:var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text)}
+.hli .hk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}.hli .hn{display:inline-block;font-size:11.5px;font-weight:800;background:var(--brand-accent);color:#1b1f05;border-radius:99px;padding:0 8px;margin-left:2px}
+.hli b{display:block;font-size:16px;margin:2px 0}.hli .hw{font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{opacity:.9;font-size:14px}
 .attrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}.attc{background:var(--c-surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:150px}.attc b{display:block;font-size:24px;color:var(--acc)}.attc span{color:var(--mut);font-size:13.5px}
 .stp{display:inline-block;border-radius:10px;padding:1px 10px;font-size:13.5px;white-space:nowrap}.st-p{background:var(--att-present-bg);color:var(--att-present-fg)}.st-l{background:var(--att-late-bg);color:var(--att-late-fg)}.st-t{background:var(--att-toolate-bg);color:var(--att-toolate-fg)}.st-u{background:var(--att-unwell-bg);color:var(--att-unwell-fg)}.st-i{background:var(--att-informed-bg);color:var(--att-informed-fg)}.st-n{background:var(--att-notinformed-bg);color:var(--att-notinformed-fg)}
 #myatt .tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:60vh}#myatt .rl{margin:0}
@@ -280,7 +285,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="chgcard" id="chgbox" hidden><div class="f"><label for="np">New PIN or password (4 to 40 characters)</label><input id="np" type="password" autocomplete="new-password"></div>
 <div class="f"><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password"></div>
 <button class="btn pri" id="chgok">Save new password</button> <button class="btn" id="chgcancel">Cancel</button> <span class="err" id="cmsg"></span></div>
-<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Tests for you</h3><div id="up"></div><h3>Past tests</h3><div id="tbl"></div></div>
+<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div class="hl" id="hl" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Tests for you</h3><div id="up"></div><h3>Past tests</h3><div id="tbl"></div></div>
 
 <div id="myweek" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="mwback">&larr; Back to my tests</button></p><div id="mwc"></div></div>
 
@@ -439,7 +444,12 @@ function hello(name,tests){var now=Date.now(),first=(name||'').split(/\s+/)[0],o
  else t='<span class="nx">No test is open right now.</span>';
  $('hello').innerHTML='Hi <b>'+esc(first||'there')+'</b>!'+t}
 var FORCED=false;
-function renderList(r){show1('list');
+function hlDay(k){var d=new Date(k+'T00:00:00Z');return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+(+k.slice(8,10))+' '+MON[+k.slice(5,7)-1]}
+function drawHl(r){var b=$('hl');if(!r||!r.ok||!r.items||!r.items.length){b.hidden=true;b.innerHTML='';return}
+ b.innerHTML='<h3>Coming up in the next 7 days</h3><div class="hlg">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?tLbl(x.testName):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 ');
+  return'<div class="hli'+(t?'':' x')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(x.today?'<span class="hn">Today</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(x.start)+(x.end?'-'+esc(x.end):''):'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
+function loadHl(){$('hl').hidden=true;if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(drawHl,function(){})}
+function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  if(r.mustChange){FORCED=true;$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false}
  $('who').textContent=r.student.name;$('who2').textContent=r.student.sid+' · '+r.student.batch;$('anm').textContent=r.student.name;$('av').textContent=(r.student.name||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
  var tests=r.tests||[],uh='';window.TESTS=tests;hello(r.student.name,tests);$('lanote').hidden=!r.longAbsence;$('lanote').textContent=r.longAbsence||'';
@@ -526,7 +536,7 @@ function drawMyWeek(r){var cols=[],E=[],nT=0,nC=0,nI=0,nX=0,SC={};
   d.items.forEach(function(x){var cx=x.state==='cancelled',sj=String(x.subject||'').toLowerCase(),sc=/phys/.test(sj)?'sp':/chem/.test(sj)?'sc':/math/.test(sj)?'sm':'so',cls=cx?'g3':x.type==='ICR'?'g5':x.type==='Test'?'g4':sc,hd=x.type==='Class'&&!x.subject&&x.topic&&!/^(test|icr)$/i.test(x.topic.trim()),what=x.type==='ICR'?'ICR':x.type==='Test'?tLbl(x.testName):(x.subject||(hd?x.topic:'Class'));if(hd)cls+=' nt';
    if(x.type==='ICR')nI++;else if(x.type==='Test')nT++;else{nC++;SC[sc]=(SC[sc]||0)+1}if(cx)nX++;
    var t=x.teachers.filter(function(n){return n&&!/^(test|icr)$/i.test(String(n).trim())}).join(', ');
-   E.push({c:d.date,s:x.start,e:x.end,allday:mwLong(x),cls:cls,html:(x.type==='Test'?'<span class="tt">TEST</span>':'')+'<b class="bt">'+esc(what)+'</b>'+(x.topic&&!hd&&x.type!=='ICR'&&!/^(test|icr)$/i.test(x.topic.trim())?'<span class="tp">'+esc(x.topic)+'</span>':'')+(t?'<span class="te">'+esc(t)+'</span>':'')+(x.extra?'<span class="mtg">Extra class</span>':'')+(cx?'<span class="mtg">Cancelled</span>':''),title:x.topic||''})})});
+   E.push({c:d.date,s:x.start,e:x.end,allday:mwLong(x),cls:cls,html:(x.type==='Test'?'<span class="tt">TEST</span>':'')+'<b class="bt">'+esc(what)+'</b>'+(x.topic&&!hd&&x.type!=='ICR'&&!/^(test|icr)$/i.test(x.topic.trim())?'<span class="tp">'+esc(x.topic)+'</span>':'')+(t?'<span class="te">'+esc(t)+'</span>':'')+((x.extra||x.xf)?'<span class="mtg">Extra class</span>':'')+(cx?'<span class="mtg">Cancelled</span>':''),title:x.topic||''})})});
  var h='<div class="mwbar"><button class="ar" aria-label="Previous week" onclick="openMyWeek(\''+mwAdd(r.from,-7)+'\')">&lsaquo;</button><span class="rng">'+esc(mwRange(r.from,r.to))+'</span><button class="ar" aria-label="Next week" onclick="openMyWeek(\''+mwAdd(r.from,7)+'\')">&rsaquo;</button>'+(r.today>=r.from&&r.today<=r.to?'':'<button onclick="openMyWeek()">This week</button>')+'</div>';
  h+='<div class="mwleg">'+[['sp','Physics'],['sc','Chemistry'],['sm','Maths'],['so','Other']].filter(function(z){return SC[z[0]]}).map(function(z){return'<span class="gk '+z[0]+'">'+z[1]+' '+SC[z[0]]+'</span>'}).join('')+(nT?'<span class="gk g4">'+(nT>1?'Tests ':'Test ')+nT+'</span>':'')+(nI?'<span class="gk g5">ICR '+nI+'</span>':'')+(nX?'<span class="gk g3">Cancelled '+nX+'</span>':'')+'</div>';
  if(!E.length)h+='<div class="tw"><p class="mwnone">Nothing is scheduled for you this week.</p></div>';else{var dn=new Date(),dk=dn.getFullYear()+'-'+('0'+(dn.getMonth()+1)).slice(-2)+'-'+('0'+dn.getDate()).slice(-2);h+=mwCal(cols,E,{today:r.today,now:MW.now!=null?MW.now:dk===r.today?dn.getHours()*60+dn.getMinutes():null})}

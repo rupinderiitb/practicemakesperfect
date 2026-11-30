@@ -121,6 +121,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)hideA
 <script>
 var CFG={api:"https://script.google.com/macros/s/AKfycbzyt9dvteWN2hU9pdZjJOoYNBK-TZ_roNLtr6NHBNSciIP86AO40FtKPInLExj2FaCajA/exec"},CRED=null,OV=null,CUR={},KEY='dv_vol';
 function $(i){return document.getElementById(i)}
+function tPat(n){var s=String(n||'').toLowerCase().replace(/[()\[\]._-]/g,' ').replace(/\s+/g,' ').trim();if(!s)return'';if(/^(jee )?adv(ance|anced)?( pattern)?( test)?$/.test(s))return'JEE Advanced';if(/^(jee )?mains?( pattern)?( test)?$/.test(s))return'JEE Mains';if(/^(mht )?cet( pattern)?( test)?$/.test(s))return'MHT CET';return''}   /* TEST (Adv) / (Mains) / (CET or MHT CET) in the timetable = the exam pattern of the test */
+function tLbl(n){var p=tPat(n);return p?p+' pattern test':(n?'Test: '+n:'Test')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function api(b,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||90000);return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:c.signal}).then(function(r){clearTimeout(t);return r.json()}).catch(function(){clearTimeout(t);return{ok:false,message:'Could not reach the server. Check the internet and try again.'}})}
 function call(a,x){var b={a:a,vid:CRED.vid,pw:CRED.pw};for(var k in (x||{}))b[k]=x[k];return api(b).then(function(r){if(r&&!r.ok&&(r.error==='bad_pw'||r.error==='locked'||r.error==='inactive'||r.error==='no_batches')){signOut(r.message)}return r})}
@@ -199,7 +201,7 @@ function drawDay(){var r=CUR.dr,h=atabs('d'),isT=r.date===r.today;
  h+='<h2>'+(isT?'Today, ':'')+esc(dmy(r.date))+'</h2>';
  if(!r.sessions.length)h+='<p class="sub">No classes or tests'+(CUR.adb?' for '+esc(CUR.adb):'')+' on this date.</p>';
  r.sessions.forEach(function(x){var st=x.state==='marked'?'<span class="pill open">Marked</span>':x.state==='cancelled'?'<span class="pill closed">Cancelled</span>':'<span class="pill upcoming">Not marked yet</span>',c=x.counts;
-  h+='<h3>'+esc(x.start)+'–'+esc(x.end)+' · '+esc(x.kind==='Test'?(x.testName||'Test'):x.subject)+' · '+esc(x.batch)+' '+st+'</h3>';
+  h+='<h3>'+esc(x.start)+'–'+esc(x.end)+' · '+esc(x.kind==='Test'?tLbl(x.testName):x.subject)+' · '+esc(x.batch)+' '+st+'</h3>';
   if(x.state==='marked'){h+='<p class="sub">'+c.present+' present'+(c.late?' (of them '+c.late+' late)':'')+' · '+c.absent+' absent'+(c.away?' · '+c.away+' on long absence':'')+'</p>'+tbl('dy'+x.id.replace(/\W/g,''),[{h:'Name'},{h:'Student ID'},{h:'Status'}],x.students.map(function(s){return{c:[{t:s.name,v:s.name},{t:s.sid,v:s.sid},{h:'<span class="'+(s.status==='Present'?'g':s.status==='Late'||s.status==='Long absence'?'a':'r')+'">'+esc(s.status)+'</span>',v:s.status}],go:"openAttStu('"+jq(s.sid)+"')"}}),0)}
   else if(x.state==='unmarked')h+='<div class="note">Attendance has not been marked for this class yet.</div>'});
  $('app').innerHTML=h}
