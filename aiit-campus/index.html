@@ -219,6 +219,8 @@ td.rR{color:var(--st-ok-text);font-weight:700}td.rW{color:var(--st-err-text);fon
 .hli{flex:1 1 240px;max-width:420px;border:1px solid var(--c-border);border-left:6px solid var(--st-info);border-radius:10px;background:var(--st-info-soft);color:var(--st-info-text);padding:9px 12px;line-height:1.35}
 .hli.x{border-left-color:var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text)}
 .hli .hk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}.hli .hn{display:inline-block;font-size:11.5px;font-weight:800;background:var(--brand-accent);color:#1b1f05;border-radius:99px;padding:0 8px;margin-left:2px}
+.hli .hk{font-size:13px}.hli .hn.td{background:var(--st-warn);color:var(--on-solid,#fff)}.hli .hn.tm{background:transparent;color:inherit;border:1px solid currentColor}.hli.td{outline:2px solid var(--st-info);outline-offset:-1px}.hli.x.td{outline-color:var(--st-warn)}
+html[data-mode=dark] .hli{border-color:var(--st-info)}html[data-mode=dark] .hli.x{border-color:var(--st-warn)}.hlmore{margin:-4px 0 14px}
 .hli b{display:block;font-size:16px;margin:2px 0}.hli .hw{font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{opacity:.9;font-size:14px}
 .attrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}.attc{background:var(--c-surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:150px}.attc b{display:block;font-size:24px;color:var(--acc)}.attc span{color:var(--mut);font-size:13.5px}
 .stp{display:inline-block;border-radius:10px;padding:1px 10px;font-size:13.5px;white-space:nowrap}.st-p{background:var(--att-present-bg);color:var(--att-present-fg)}.st-l{background:var(--att-late-bg);color:var(--att-late-fg)}.st-t{background:var(--att-toolate-bg);color:var(--att-toolate-fg)}.st-u{background:var(--att-unwell-bg);color:var(--att-unwell-fg)}.st-i{background:var(--att-informed-bg);color:var(--att-informed-fg)}.st-n{background:var(--att-notinformed-bg);color:var(--att-notinformed-fg)}
@@ -285,7 +287,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="chgcard" id="chgbox" hidden><div class="f"><label for="np">New PIN or password (4 to 40 characters)</label><input id="np" type="password" autocomplete="new-password"></div>
 <div class="f"><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password"></div>
 <button class="btn pri" id="chgok">Save new password</button> <button class="btn" id="chgcancel">Cancel</button> <span class="err" id="cmsg"></span></div>
-<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div class="hl" id="hl" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Tests for you</h3><div id="up"></div><h3>Past tests</h3><div id="tbl"></div></div>
+<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div class="hl" id="hl" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Online tests for you</h3><div id="up"></div><h3>Past online tests</h3><div id="tbl"></div></div>
 
 <div id="myweek" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="mwback">&larr; Back to my tests</button></p><div id="mwc"></div></div>
 
@@ -445,9 +447,12 @@ function hello(name,tests){var now=Date.now(),first=(name||'').split(/\s+/)[0],o
  $('hello').innerHTML='Hi <b>'+esc(first||'there')+'</b>!'+t}
 var FORCED=false;
 function hlDay(k){var d=new Date(k+'T00:00:00Z');return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+(+k.slice(8,10))+' '+MON[+k.slice(5,7)-1]}
+function h12(t){var m=/^(\d{1,2}):(\d\d)$/.exec(String(t||'').trim());if(!m)return String(t||'');var h=+m[1];return(h%12||12)+':'+m[2]+' '+(h<12?'am':'pm')}
+function hlWhen(s,e){return s?h12(s)+(e?' \u2013 '+h12(e):''):''}
+function hlRel(k,t){return k===t?'Today':k===mwAdd(t,1)?'Tomorrow':''}
 function drawHl(r){var b=$('hl');if(!r||!r.ok||!r.items||!r.items.length){b.hidden=true;b.innerHTML='';return}
- b.innerHTML='<h3>Coming up in the next 7 days</h3><div class="hlg">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?tLbl(x.testName):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 ');
-  return'<div class="hli'+(t?'':' x')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(x.today?'<span class="hn">Today</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(x.start)+(x.end?'-'+esc(x.end):''):'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
+ b.innerHTML='<h3>Coming up this week</h3><div class="hlg" role="list">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?tLbl(x.testName):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 '),rel=hlRel(x.date,r.today);
+  return'<div role="listitem" class="hli'+(t?'':' x')+(rel==='Today'?' td':'')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(rel?'<span class="hn '+(rel==='Today'?'td':'tm')+'">'+rel+'</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(hlWhen(x.start,x.end)):'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
 function loadHl(){$('hl').hidden=true;if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(drawHl,function(){})}
 function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  if(r.mustChange){FORCED=true;$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false}
