@@ -408,6 +408,7 @@ var RV=(function(){
  return{build:build,esc:esc,fmt:fmt,map:qmap,bars:bars,mapCss:MAPCSS}
 })();
 
+var PV='w2';   /* page version: sent with every open and submit; the server refuses a strict test from an older page */
 var CFG={api:"https://script.google.com/macros/s/AKfycbzyt9dvteWN2hU9pdZjJOoYNBK-TZ_roNLtr6NHBNSciIP86AO40FtKPInLExj2FaCajA/exec",maxStrikes:3,maxWifi:3,pingEvery:45000,pingFirst:60000,blurMs:2000};
 var $=function(i){return document.getElementById(i)};
 var SS={get:function(){try{return JSON.parse(sessionStorage.getItem('pyqt_c')||'null')}catch(e){return null}},set:function(v){try{sessionStorage.setItem('pyqt_c',JSON.stringify(v))}catch(e){}},del:function(){try{sessionStorage.removeItem('pyqt_c')}catch(e){}}};
@@ -587,13 +588,13 @@ function wantFS(strict){return strict&&!!document.documentElement.requestFullscr
 $('rulesgo').onclick=function(){var t=CUR;if(!t||!CRED)return;var strict=t.strictness!=='light';FS=wantFS(strict);
  $('rerr').textContent='Opening the test...';$('rulesgo').disabled=true;
  var fsP=FS?enterFS():Promise.resolve();   /* must start inside the click */
- fsP.then(function(){return api({a:'open',code:t.code,sid:CRED.sid,pin:CRED.pin},30000)}).then(function(r){
+ fsP.then(function(){return api({a:'open',pv:PV,code:t.code,sid:CRED.sid,pin:CRED.pin},30000)}).then(function(r){
   $('rulesgo').disabled=false;
   if(!r.ok){$('rerr').textContent=r.message||'Could not open the test.';leaveFS();return}
   beginExam(r,t.code)},function(){$('rulesgo').disabled=false;$('rerr').textContent='Could not reach the test server. Check your internet connection and try again.';leaveFS()})};
 $('resume').onclick=function(){var sv=LS.get();if(!sv)return;var strict=sv.strict!==false;FS=wantFS(strict);
  $('lerr').textContent='';var fsP=FS?enterFS():Promise.resolve();
- fsP.then(function(){return api({a:'open',token:sv.token},30000)}).then(function(r){
+ fsP.then(function(){return api({a:'open',pv:PV,token:sv.token},30000)}).then(function(r){
   if(!r.ok){if(r.error==='bad_token'){LS.del();$('resumebox').hidden=true}$('lerr').textContent=r.message||'Could not resume.';leaveFS();return}
   beginExam(r,sv.code)},function(){
   if(sv.paper&&sv.token){beginExam({ok:true,token:sv.token,paper:sv.paper,remainingSec:null,durationSec:sv.durationSec,attemptNo:sv.attemptNo,maxAttempts:sv.maxAttempts,strictness:strict?'strict':'light',theme:sv.theme,student:{name:sv.name,batch:sv.batch,sid:sv.sid},local:true},sv.code);return}
@@ -742,7 +743,7 @@ $('fsbtn').onclick=function(){enterFS().then(function(){$('fsov').hidden=!!docum
 document.addEventListener('keydown',function(ev){if(!S||S.final)return;var c=ev.ctrlKey||ev.metaKey,k=(ev.key||'').toLowerCase();if(c&&['p','s','u','c','x','a'].indexOf(k)>=0)ev.preventDefault();if(c&&k==='v'&&!(ev.target&&ev.target.classList&&ev.target.classList.contains('num')))ev.preventDefault()});
 
 /* ---------- submit ---------- */
-function payload(reason){return{a:'submit',token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,passes:S.pass||[],pastes:S.pastes,auto:reason==='manual'?'':reason}}
+function payload(reason){return{a:'submit',pv:PV,token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,passes:S.pass||[],pastes:S.pastes,auto:reason==='manual'?'':reason}}
 function roundT(t){var o={};Object.keys(t).forEach(function(k){o[k]=Math.round(t[k])});return o}
 function submitNow(reason){if(!S||S.final)return;finishEdit();addTime();trackOrder();S.final=true;clearInterval(timers.t);clearInterval(timers.p);clearTimeout(timers.p0);
  $('modal').hidden=true;$('fsov').hidden=true;leaveFS();try{if(wake)wake.release()}catch(e){}
