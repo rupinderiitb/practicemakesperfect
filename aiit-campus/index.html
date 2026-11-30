@@ -406,6 +406,8 @@ var $=function(i){return document.getElementById(i)};
 var SS={get:function(){try{return JSON.parse(sessionStorage.getItem('pyqt_c')||'null')}catch(e){return null}},set:function(v){try{sessionStorage.setItem('pyqt_c',JSON.stringify(v))}catch(e){}},del:function(){try{sessionStorage.removeItem('pyqt_c')}catch(e){}}};
 var S=null,away=null,timers={},wake=null,FS=false,fsOn=false,CRED=null,CUR=null;
 var LS={get:function(){try{return JSON.parse(localStorage.getItem('pyqt_u')||'null')}catch(e){return null}},set:function(v){try{localStorage.setItem('pyqt_u',JSON.stringify(v));return true}catch(e){return false}},del:function(){try{localStorage.removeItem('pyqt_u')}catch(e){}}};
+function tPat(n){var s=String(n||'').toLowerCase().replace(/[()\[\]._-]/g,' ').replace(/\s+/g,' ').trim();if(!s)return'';if(/^(jee )?adv(ance|anced)?( pattern)?( test)?$/.test(s))return'JEE Advanced';if(/^(jee )?mains?( pattern)?( test)?$/.test(s))return'JEE Mains';if(/^(mht )?cet( pattern)?( test)?$/.test(s))return'MHT CET';return''}   /* TEST (Adv) / (Mains) / (CET or MHT CET) in the timetable = the exam pattern of the test */
+function tLbl(n){var p=tPat(n);return p?p+' pattern test':(n?'Test: '+n:'Test')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return(h?h+':'+('0'+m).slice(-2):('0'+m).slice(-2))+':'+('0'+s).slice(-2)}
 document.head.insertAdjacentHTML('beforeend',RV.mapCss);
@@ -521,7 +523,7 @@ function openMyWeek(from){if(!CRED)return;$('amenu').hidden=true;$('acct').setAt
  api({a:'myweek',sid:CRED.sid,pin:CRED.pin,from:from||''},30000).then(function(r){if(!r.ok){$('mwc').innerHTML='<p class="err">'+esc(r.message||'Could not load your week.')+'</p>';return}if(r.mustChange){$('mwc').innerHTML='<p class="err">Choose your own PIN or password first.</p>';return}MW.from=r.from;drawMyWeek(r)},function(){$('mwc').innerHTML='<p class="err">Could not reach the server. Check your internet and try again.</p>'})}
 function drawMyWeek(r){var cols=[],E=[],nT=0,nC=0,nI=0,nX=0,SC={};
  r.days.forEach(function(d){cols.push({k:d.date,label:'<b>'+esc(d.dow.slice(0,3))+'</b><span class="gh">'+mwNice(d.date)+'</span>',cls:d.date===r.today?'gtd':''});
-  d.items.forEach(function(x){var cx=x.state==='cancelled',sj=String(x.subject||'').toLowerCase(),sc=/phys/.test(sj)?'sp':/chem/.test(sj)?'sc':/math/.test(sj)?'sm':'so',cls=cx?'g3':x.type==='ICR'?'g5':x.type==='Test'?'g4':sc,hd=x.type==='Class'&&!x.subject&&x.topic&&!/^(test|icr)$/i.test(x.topic.trim()),what=x.type==='ICR'?'ICR':x.type==='Test'?(x.testName||'Test'):(x.subject||(hd?x.topic:'Class'));if(hd)cls+=' nt';
+  d.items.forEach(function(x){var cx=x.state==='cancelled',sj=String(x.subject||'').toLowerCase(),sc=/phys/.test(sj)?'sp':/chem/.test(sj)?'sc':/math/.test(sj)?'sm':'so',cls=cx?'g3':x.type==='ICR'?'g5':x.type==='Test'?'g4':sc,hd=x.type==='Class'&&!x.subject&&x.topic&&!/^(test|icr)$/i.test(x.topic.trim()),what=x.type==='ICR'?'ICR':x.type==='Test'?tLbl(x.testName):(x.subject||(hd?x.topic:'Class'));if(hd)cls+=' nt';
    if(x.type==='ICR')nI++;else if(x.type==='Test')nT++;else{nC++;SC[sc]=(SC[sc]||0)+1}if(cx)nX++;
    var t=x.teachers.filter(function(n){return n&&!/^(test|icr)$/i.test(String(n).trim())}).join(', ');
    E.push({c:d.date,s:x.start,e:x.end,allday:mwLong(x),cls:cls,html:(x.type==='Test'?'<span class="tt">TEST</span>':'')+'<b class="bt">'+esc(what)+'</b>'+(x.topic&&!hd&&x.type!=='ICR'&&!/^(test|icr)$/i.test(x.topic.trim())?'<span class="tp">'+esc(x.topic)+'</span>':'')+(t?'<span class="te">'+esc(t)+'</span>':'')+(x.extra?'<span class="mtg">Extra class</span>':'')+(cx?'<span class="mtg">Cancelled</span>':''),title:x.topic||''})})});
@@ -554,7 +556,7 @@ $('out').onclick=function(){CRED=null;SS.del();$('pin').value='';show1('login');
 
 /* ---------- rules screen, then the test starts ---------- */
 function rulesFor(strict,t){var h='<li>The paper opens when you press the Start button below. The clock starts at that moment.</li>';
- if(strict)h+='<li><b>After the test opens, turn off Wi-Fi and mobile data</b> (airplane mode is fine). Turn them on again only to submit.</li><li>Do not leave this screen. Switching apps or tabs, or using any other window, gives a warning. <b>The 3rd warning submits your test automatically.</b></li><li>If you are still online during the test you get a Wi-Fi warning (a pop-up you must press OK on, about every 45 seconds). <b>The 3rd Wi-Fi warning also submits your test automatically.</b> Turning Wi-Fi off after the 1st warning stops them. Leaving this screen for up to 60 seconds right after a Wi-Fi warning, to turn Wi-Fi off, is not counted as a screen warning (2 times at most).</li><li>On a phone, set the screen timeout to the longest setting so the screen does not lock.</li><li>On a laptop the test runs in full screen. Leaving full screen also gives a warning.</li>';
+ if(strict)h+='<li><b>After the test opens, turn off Wi-Fi and mobile data</b> (airplane mode is fine). Turn them on again only to submit.</li><li>Do not leave this screen. Switching apps or tabs, or using any other window, gives a warning. <b>The 3rd warning submits your test automatically.</b></li><li>If you are still online during the test you get a Wi-Fi warning (a pop-up you must press OK on, about every 45 seconds). <b>The 3rd Wi-Fi warning also submits your test automatically.</b> Turning Wi-Fi off after the 1st warning stops them. Leaving this screen for a short time (up to 60 seconds) to turn Wi-Fi and mobile data off is not counted as a screen warning, in the first few minutes of the test and right after a Wi-Fi warning.</li><li>On a phone, set the screen timeout to the longest setting so the screen does not lock.</li><li>On a laptop the test runs in full screen. Leaving full screen also gives a warning.</li>';
  else h+='<li>Stay on this page while you write. If you leave it, your teacher can see that, but you will not be stopped.</li><li>Copy and paste are switched off.</li>';
  h+='<li>Answers are saved on this device as you go. If the page reloads, open it again and press Resume.</li>';
  if(t&&t.stopMode==='hard'&&t.closes)h+='<li>This test closes at '+new Date(t.closes).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+' for everyone. If you start late you get less time.</li>';
@@ -589,7 +591,7 @@ function beginExam(r,code){
  var sv=LS.get(),same=sv&&sv.token===r.token,P=r.paper,st=r.student||{};
  S={token:r.token,code:code,name:st.name,batch:st.batch,sid:st.sid,paper:P,title:P.title,theme:r.theme||'maths',strict:r.strictness!=='light',durationSec:r.durationSec,attemptNo:r.attemptNo,maxAttempts:r.maxAttempts,
   answers:same?sv.answers||{}:{},times:same?sv.times||{}:{},changes:same?sv.changes||{}:{},marked:same?sv.marked||{}:{},visited:same?sv.visited||{}:{},log:same&&sv.log?sv.log:{seq:[],at:{},snap:null,snapAt:0},firstN:r.firstN==null?30:r.firstN,
-  strikes:same?sv.strikes||[]:[],wifiPass:same?sv.wifiPass||0:0,wifiWarn:same?sv.wifiWarn||0:0,onlineEvents:same?sv.onlineEvents||0:0,pastes:same?sv.pastes||0:0,cur:same?sv.cur||0:0,final:false,qs:{},order:[],secOf:{},sdata:{}};
+  strikes:same?sv.strikes||[]:[],wifiPass:Math.max(same?sv.wifiPass||0:0,r.wifiPass||0),pass:same?sv.pass||[]:[],sentPass:0,graceEnd:performance.now()+(r.graceSec||0)*1000,resumes:r.resumes||0,wifiWarn:same?sv.wifiWarn||0:0,onlineEvents:same?sv.onlineEvents||0:0,pastes:same?sv.pastes||0:0,cur:same?sv.cur||0:0,final:false,qs:{},order:[],secOf:{},sdata:{}};
  var rem=r.remainingSec;
  if(rem==null){S.endWall=sv.endWall}else{S.endWall=Date.now()+rem*1000}
  S.endPerf=performance.now()+(S.endWall-Date.now());
@@ -603,7 +605,7 @@ function beginExam(r,code){
  startTimers();acquireWake();
  if(S.strict&&S.strikes.length>=CFG.maxStrikes){submitNow('strikes')}else if(S.strict&&(S.wifiWarn||0)>=CFG.maxWifi){submitNow('wifi')}}
 function trackOrder(){if(!S||S.final||!S.log||S.endWall==null)return;var L=S.log,el=Math.max(0,Math.round(S.durationSec-rem()));S.order.forEach(function(id){if((S.answers[id]||'')!==''&&L.at[id]===undefined){L.at[id]=el;L.seq.push(id)}});if(S.firstN>0&&!L.snap&&L.seq.length>=S.firstN){var t={};Object.keys(S.times).forEach(function(k){t[k]=S.times[k]});var cid=S.order[S.cur];if(!away)t[cid]=(t[cid]||0)+(performance.now()-qStart)/1000;L.snap=roundT(t);L.snapAt=el}}
-function save(withPaper){if(!S)return;trackOrder();var o={log:S.log,token:S.token,code:S.code,name:S.name,batch:S.batch,sid:S.sid,title:S.title,theme:S.theme,strict:S.strict,durationSec:S.durationSec,attemptNo:S.attemptNo,maxAttempts:S.maxAttempts,endWall:S.endWall,answers:S.answers,times:S.times,changes:S.changes,marked:S.marked,visited:S.visited,strikes:S.strikes,wifiPass:S.wifiPass||0,wifiWarn:S.wifiWarn||0,onlineEvents:S.onlineEvents,pastes:S.pastes,cur:S.cur,done:false};
+function save(withPaper){if(!S)return;trackOrder();var o={log:S.log,token:S.token,code:S.code,name:S.name,batch:S.batch,sid:S.sid,title:S.title,theme:S.theme,strict:S.strict,durationSec:S.durationSec,attemptNo:S.attemptNo,maxAttempts:S.maxAttempts,endWall:S.endWall,answers:S.answers,times:S.times,changes:S.changes,marked:S.marked,visited:S.visited,strikes:S.strikes,wifiPass:S.wifiPass||0,pass:S.pass||[],wifiWarn:S.wifiWarn||0,onlineEvents:S.onlineEvents,pastes:S.pastes,cur:S.cur,done:false};
  var old=LS.get();if(old&&old.token===S.token&&old.paper&&!withPaper)o.paper=old.paper;else if(withPaper)o.paper=S.paper;if(old&&old.token===S.token&&old.pend)o.pend=old.pend;
  if(!LS.set(o)){delete o.paper;LS.set(o)}}
 function rem(){return Math.min(S.endWall-Date.now(),S.endPerf-performance.now())/1000}
@@ -678,8 +680,15 @@ $('submit').onclick=function(){finishEdit();addTime();var a=0,m=0;S.order.forEac
 function startTimers(){clearInterval(timers.t);clearInterval(timers.p);clearTimeout(timers.p0);
  timers.t=setInterval(tick,500);
  if(!S.strict)return;
- var ping=function(){if(!S||S.final)return;fetch(CFG.api+'?a=ping&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){S.onlineEvents++;S.onlineAt=performance.now();S.wifiWarn=(S.wifiWarn||0)+1;save();wifiWarn()}}).catch(function(){})};
+ var ping=function(){if(!S||S.final)return;var q='';if((S.wifiPass||0)>(S.sentPass||0))q='&tk='+encodeURIComponent(S.token)+'&wp='+S.wifiPass;
+  fetch(CFG.api+'?a=ping'+q+'&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){if(q)S.sentPass=S.wifiPass;S.onlineEvents++;S.onlineAt=performance.now();
+   if(performance.now()<(S.graceEnd||0)){save();reminder();return}   /* start window: shown, not counted */
+   S.wifiWarn=(S.wifiWarn||0)+1;save();wifiWarn()}}).catch(function(){})};
  timers.p0=setTimeout(function(){ping();timers.p=setInterval(ping,CFG.pingEvery)},CFG.pingFirst)}
+function reminder(){if(!S||S.final)return;
+ $('onl').textContent='Reminder: you are online. Turn off Wi-Fi and mobile data until you submit.';$('onl').hidden=false;clearTimeout(timers.o);timers.o=setTimeout(function(){$('onl').hidden=true},45000);
+ if(!$('modal').hidden)return;
+ modal('Turn Wi-Fi off','You are online. Turn off Wi-Fi and mobile data now (airplane mode is fine) and keep them off until you submit.',[{t:'OK, I will turn Wi-Fi off',pri:1}],true)}
 function wifiWarn(){if(!S||S.final)return;var n=S.wifiWarn||0;
  if(n>=CFG.maxWifi){submitNow('wifi');return}
  var m='You are online. Turn off Wi-Fi and mobile data now (airplane mode is fine). At Wi-Fi warning '+CFG.maxWifi+' your test is submitted automatically.';
@@ -691,11 +700,20 @@ function acquireWake(){try{if(navigator.wakeLock)navigator.wakeLock.request('scr
 
 /* ---------- leaving the page: Strict = 3 warnings then auto-submit; Light = recorded only ---------- */
 function checkAway(){if(!S||S.final)return;if(document.hidden)leave('hidden');else if(!document.hasFocus())leave('blur');else if(away&&away.k==='fs'&&FS&&!document.fullscreenElement){}else back()}
-function leave(k){if(away)return;addTime();away={t:performance.now(),k:k,onl:!!(S.onlineAt&&performance.now()-S.onlineAt<90000)}}
-function back(){if(!away)return;var d=performance.now()-away.t,k=away.k,onl=away.onl;away=null;qStart=performance.now();if(k==='hidden'||k==='fs'||d>=CFG.blurMs)settle(k,Math.round(d/1000),onl)}
-/* Leaving the screen to turn Wi-Fi off is allowed: a Wi-Fi warning was shown in the last 90 s and the student is back within 60 s (max 2 times). Wi-Fi need not be off yet: the next Wi-Fi warning follows if it is still on. */
-function settle(k,d,onl){if(!S.strict){S.strikes.push({t:Math.round(S.durationSec-rem()),k:k,d:d});save();return}
- if(onl&&d<=60&&(S.wifiPass||0)<2){S.wifiPass=(S.wifiPass||0)+1;save();toast('No screen warning for that, you were turning Wi-Fi off. Keep Wi-Fi and mobile data off until you submit.');return}strike(k,d)}
+function connType(){try{return (navigator.connection&&navigator.connection.type)||''}catch(e){return ''}}
+function mkAway(k){var n=performance.now();return{t:n,k:k,onl:!!(S.onlineAt&&n-S.onlineAt<90000),win:n<(S.graceEnd||0),on0:navigator.onLine!==false,ct:connType(),off:false}}
+function leave(k){if(away)return;addTime();away=mkAway(k)}
+function back(){if(!away)return;var a=away,d=performance.now()-a.t,k=a.k;away=null;qStart=performance.now();
+ if(k==='hidden'||k==='fs'||d>=CFG.blurMs){var sec=Math.round(d/1000);if(S.strict&&(a.win||a.onl))setTimeout(function(){settle(k,sec,a)},700);else settle(k,sec,a)}}   /* short wait: the browser's offline event can arrive just after the student is back */
+/* ONE rule for leaving the screen to turn Wi-Fi off (30-11-2026). Forgiven (no strike, no counted Wi-Fi warning) when ALL of these hold:
+   1) a Wi-Fi warning is active when the student leaves: a ping found them online in the last 90 s, OR the start window is running (first 3 min of the test, or 2 min after each of the first 2 reloads: the server works out graceSec);
+   2) the browser shows the connection really dropped during the trip: the offline event, navigator.onLine false on return, or (Android) the connection type changed;
+   3) back within 60 s;  4) fewer than 2 forgiven trips so far in this attempt (the server keeps the count too). Otherwise it is a strike. */
+function settle(k,d,a){if(!S||S.final)return;if(!S.strict){S.strikes.push({t:Math.round(S.durationSec-rem()),k:k,d:d});save();return}
+ var ct=connType(),proof=a.on0&&(a.off||navigator.onLine===false||(a.ct&&ct&&ct!==a.ct));
+ if((a.win||a.onl)&&proof&&d<=60&&(S.wifiPass||0)<2){S.wifiPass=(S.wifiPass||0)+1;(S.pass=S.pass||[]).push({t:Math.round(S.durationSec-rem()),d:d,w:a.win?'start':'warn'});save();toast('Wi-Fi off noticed - no warning for that trip. Keep Wi-Fi and mobile data off until you submit.');return}
+ strike(k,d)}
+window.addEventListener('offline',function(){if(!S||S.final)return;S.offAt=performance.now();if(away)away.off=true});
 function checkOffline(cb){var done=false,t=setTimeout(function(){if(!done){done=true;cb(true)}},4000);fetch(CFG.api+'?a=ping&_='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(!done){done=true;clearTimeout(t);cb(!(j&&j.ok))}}).catch(function(){if(!done){done=true;clearTimeout(t);cb(true)}})}
 function toast(m){var x=$('onl');x.textContent=m;x.hidden=false;clearTimeout(timers.o);timers.o=setTimeout(function(){x.hidden=true},6000)}
 function strike(k,d){if(!S||S.final)return;S.strikes.push({t:Math.round(S.durationSec-rem()),k:k,d:d});save();$('strk').textContent='Warnings '+S.strikes.length+'/'+CFG.maxStrikes;$('strk').className='tm bad';
@@ -703,13 +721,13 @@ function strike(k,d){if(!S||S.final)return;S.strikes.push({t:Math.round(S.durati
  var why=k==='fs'?'You left full screen.':'You left the test screen.';
  modal('Warning '+S.strikes.length+' of '+CFG.maxStrikes,why+' Do not switch apps, tabs or windows. When you reach '+CFG.maxStrikes+' warnings, your test is submitted automatically.',[{t:'Continue the test',pri:1}],true)}
 document.addEventListener('visibilitychange',checkAway);window.addEventListener('blur',function(){setTimeout(checkAway,50)});window.addEventListener('focus',checkAway);window.addEventListener('pageshow',checkAway);
-document.addEventListener('fullscreenchange',function(){if(!S||S.final||!FS||!fsOn||!S.strict)return;if(!document.fullscreenElement){if(!away){addTime();away={t:performance.now(),k:'fs',onl:!!(S.onlineAt&&performance.now()-S.onlineAt<90000)}}else away.k='fs';$('fsov').hidden=false}else $('fsov').hidden=true});
+document.addEventListener('fullscreenchange',function(){if(!S||S.final||!FS||!fsOn||!S.strict)return;if(!document.fullscreenElement){if(!away){addTime();away=mkAway('fs')}else away.k='fs';$('fsov').hidden=false}else $('fsov').hidden=true});
 $('fsbtn').onclick=function(){enterFS().then(function(){$('fsov').hidden=!!document.fullscreenElement?true:false})};
 ['contextmenu','copy','cut','dragstart'].forEach(function(e){document.addEventListener(e,function(ev){if(S&&!S.final)ev.preventDefault()})});
 document.addEventListener('keydown',function(ev){if(!S||S.final)return;var c=ev.ctrlKey||ev.metaKey,k=(ev.key||'').toLowerCase();if(c&&['p','s','u','c','x','a'].indexOf(k)>=0)ev.preventDefault();if(c&&k==='v'&&!(ev.target&&ev.target.classList&&ev.target.classList.contains('num')))ev.preventDefault()});
 
 /* ---------- submit ---------- */
-function payload(reason){return{a:'submit',token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,pastes:S.pastes,auto:reason==='manual'?'':reason}}
+function payload(reason){return{a:'submit',token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,passes:S.pass||[],pastes:S.pastes,auto:reason==='manual'?'':reason}}
 function roundT(t){var o={};Object.keys(t).forEach(function(k){o[k]=Math.round(t[k])});return o}
 function submitNow(reason){if(!S||S.final)return;finishEdit();addTime();trackOrder();S.final=true;clearInterval(timers.t);clearInterval(timers.p);clearTimeout(timers.p0);
  $('modal').hidden=true;$('fsov').hidden=true;leaveFS();try{if(wake)wake.release()}catch(e){}
