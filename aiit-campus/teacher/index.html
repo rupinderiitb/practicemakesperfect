@@ -160,6 +160,8 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)hideA
 <script>
 var CFG={api:"https://script.google.com/macros/s/AKfycbzyt9dvteWN2hU9pdZjJOoYNBK-TZ_roNLtr6NHBNSciIP86AO40FtKPInLExj2FaCajA/exec"},CRED=null,OV=null,CUR={};
 function $(i){return document.getElementById(i)}
+function tPat(n){var s=String(n||'').toLowerCase().replace(/[()\[\]._-]/g,' ').replace(/\s+/g,' ').trim();if(!s)return'';if(/^(jee )?adv(ance|anced)?( pattern)?( test)?$/.test(s))return'JEE Advanced';if(/^(jee )?mains?( pattern)?( test)?$/.test(s))return'JEE Mains';if(/^(mht )?cet( pattern)?( test)?$/.test(s))return'MHT CET';return''}   /* TEST (Adv) / (Mains) / (CET or MHT CET) in the timetable = the exam pattern of the test */
+function tLbl(n){var p=tPat(n);return p?p+' pattern test':(n?'Test: '+n:'Test')}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function api(b,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||90000);return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(b),signal:c.signal}).then(function(r){clearTimeout(t);return r.json()}).catch(function(){clearTimeout(t);return{ok:false,message:'Could not reach the server. Check the internet and try again.'}})}
 function call(a,x){var b={a:a,tid:CRED.tid,pw:CRED.pw};for(var k in (x||{}))b[k]=x[k];return api(b)}
@@ -236,9 +238,9 @@ function drawWeek(){var r=WK,s=r.summary,h='<div id="wkview"></div><a class="bac
  h+='<div class="tabs wkbar2">'+segV(grid?'grid':'list','wkmV')+'</div>';
  h+='<div class="wkleg"><span class="sub">'+s.hours+' teaching hours &middot; '+s.items+' entries &middot; '+s.leaveDays+' leave days (AL)'+(r.leaves?' &middot; '+r.leaves.used+' of '+r.leaves.allowance+' leaves used this year (ends '+niceD(r.leaves.to)+')'+(r.leaves.upcoming?', '+r.leaves.upcoming+' booked ahead':''):'')+'</span></div>';
  function duty(d){var du=d.duty;return du?(du.status==='duty'?'On duty '+du.ranges.map(function(x){return x[0]+'-'+x[1]}).join(', '):du.status==='AL'?'Annual leave':du.status==='week off'?'Week off':du.status==='birthday off'?'Birthday off':du.status==='break'?'Break':esc(du.raw)):''}
- function what(x){var w=x.type==='Test'?'Test'+(x.testName?': '+x.testName:''):x.type==='Class'?(x.subject||x.code):x.type;if(x.role==='invigilator')w+=' (invigilation)';return w}
+ function what(x){var w=x.type==='Test'?tLbl(x.testName):x.type==='Class'?(x.subject||x.code):x.type;if(x.role==='invigilator')w+=' (invigilation)';return w}
  if(grid){var cols=[],E=[];r.days.forEach(function(d){var dt=duty(d);cols.push({k:d.date,label:'<b>'+esc(d.dow.slice(0,3))+'</b><span class="gh">'+niceD(d.date)+'</span>'+(dt&&d.duty.status!=='duty'?'<span class="gt">'+dt+'</span>':''),cls:d.date===r.today?'gtd':''});
-   d.items.forEach(function(x){E.push({c:d.date,s:x.start,e:x.end,allday:wkLong(x),html:'<b class="bt">'+esc(x.targets.join(', ')||what(x))+'</b>'+(x.targets.length?'<span>'+esc(what(x))+'</span>':''),title:[x.targets.join(', '),what(x),x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
+   d.items.forEach(function(x){E.push({c:d.date,s:x.start,e:x.end,allday:wkLong(x),html:'<b class="bt">'+esc(x.targets.join(', ')||what(x))+'</b>'+(x.targets.length?'<span>'+esc(what(x))+'</span>':'')+(x.topic&&x.type!=='Test'?'<span class="tp">'+esc(x.topic)+'</span>':''),title:[x.targets.join(', '),what(x),x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
   h+=taGrid(cols,E)+tmLine(r);$('app').innerHTML=h;
   var w=document.querySelector('#app .tw.gw'),g=w&&w.querySelector('.ch .gtd');if(g&&g.getBoundingClientRect().right>w.getBoundingClientRect().right)w.scrollLeft=Math.max(0,g.getBoundingClientRect().left-w.getBoundingClientRect().left-w.querySelector('.ch .gs').offsetWidth);return}   /* narrow screen: if today is off to the right, open with today as the first visible day */
  r.days.forEach(function(d){var t=duty(d);
@@ -309,7 +311,7 @@ var WKV={v:'list',d:''};
 function wkaV(v){WKV.v=v;drawWeekAll()}
 function wkaD(d){WKV.d=d;drawWeekAll()}
 function wkaHrs(x){if((x.type==='Class'||x.type==='Test')&&x.start&&x.end){var a=x.start.split(':'),e=x.end.split(':'),m=(e[0]*60+ +e[1])-(a[0]*60+ +a[1]);if(m>0)return m/60}return 0}
-function wkaWhat(x){return x.type==='Test'?'Test'+(x.testName?': '+x.testName:''):x.type==='Class'?(x.subject||x.code):x.type}
+function wkaWhat(x){return x.type==='Test'?tLbl(x.testName):x.type==='Class'?(x.subject||x.code):x.type}
 function wkaTch(x){var t=x.teachers.join(', ');if(x.invs.length)t+=(t?'; ':'')+'invigilation: '+x.invs.join(', ');return t}
 function wkaState(x){if(x.state==='marked')return'Marked'+(x.markedBy?' <span class="sub">by '+esc(x.markedBy)+'</span>':'');if(x.state==='unmarked')return'<b class="r">Not marked yet</b>';if(x.state==='cancelled')return'Cancelled';return''}
 function wkaDayH(d){return'<h3'+(d.date===WKA.today?' style="color:var(--ac)"':'')+'>'+d.dow+' '+niceD(d.date)+(d.date===WKA.today?' (today)':'')+'</h3>'}
@@ -321,7 +323,7 @@ function wkaListDay(d,L){var body=wkaDayH(d);
 /* Grid of one day: batches across, time axis down; green = marked, red = not marked yet, amber = cancelled */
 function wkaGridDay(d,L){var body=wkaDayH(d);if(!L.length)return body+'<div class="sub">No classes.</div>';
  var B=[],E=[];L.forEach(function(x){var w=wkaWhat(x),t=wkaTch(x);x.targets.forEach(function(b){if(WKF.b&&b!==WKF.b)return;if(B.indexOf(b)<0)B.push(b);
-  E.push({c:b,s:x.start,e:x.end,allday:wkLong(x),cls:x.state==='marked'?'g1':x.state==='unmarked'?'g2':x.state==='cancelled'?'g3':'',html:'<b>'+esc(w)+'</b>'+(t&&t!==w?'<span>'+esc(t)+'</span>':'')+(x.state==='cancelled'?'<span>Cancelled</span>':''),title:[x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
+  E.push({c:b,s:x.start,e:x.end,allday:wkLong(x),cls:x.state==='marked'?'g1':x.state==='unmarked'?'g2':x.state==='cancelled'?'g3':'',html:'<b>'+esc(w)+'</b>'+(t&&t!==w?'<span>'+esc(t)+'</span>':'')+(x.state==='cancelled'?'<span>Cancelled</span>':'')+(x.topic&&x.type!=='Test'?'<span class="tp">'+esc(x.topic)+'</span>':''),title:[x.topic].concat(x.flags).filter(function(z){return z}).join(' · ')})})});
  B.sort(batchCmp);
  return body+taGrid(B.map(function(b){return{k:b,label:esc(b)}}),E)}
 function drawWeekAll(){var r=WKA,TS=[],BS=[];
@@ -433,7 +435,7 @@ function drawAtt(){var r=ATT.data,h='<div id="attday"></div><a class="back" oncl
  if(r.pending.length)h+='<div class="note">Not marked yet: '+r.pending.map(function(p){return'<a class="back" onclick="openAtt(\''+p.date+'\')">'+esc(dayName(p.date))+' ('+p.count+')</a>'}).join(' &middot; ')+'. Classes can be marked for '+r.editDays+' days.</div>';
  if(!r.sessions.length)h+='<p class="sub">No classes or tests for you on this day. Extra classes can be added with the button above.</p>';
  else{h+='<div class="tw"><table class="atts"><tr><th>Time</th><th>What</th><th>Batch</th><th>State</th><th></th></tr>';
-  r.sessions.forEach(function(s,i){var what=s.kind==='Test'?'Test'+(s.testName?': '+s.testName:''):(s.kind==='Event'?'Session: ':'')+(s.subject||s.code||'Class');if(s.extra)what+=' (extra)';if(s.role==='invigilator')what+=' (invigilation)';
+  r.sessions.forEach(function(s,i){var what=s.kind==='Test'?tLbl(s.testName):(s.kind==='Event'?'Session: ':'')+(s.subject||s.code||'Class');if(s.extra)what+=' (extra)';if(s.role==='invigilator')what+=' (invigilation)';
    var st=s.state==='marked'?'<span class="pill open">Marked'+(s.counts?' &middot; '+s.counts.absent+' absent, '+s.counts.late+' late':'')+'</span>':s.state==='cancelled'?'<span class="pill closed">Not held</span>':'<span class="pill upcoming">Not marked</span>';
    var act=s.canMark?'<button class="pri" onclick="openRoll('+i+')">'+(s.state==='unmarked'?'Mark':'Edit')+'</button>':(s.state==='unmarked'?'<span class="sub">'+reasonText(s)+'</span>':'<button onclick="openRoll('+i+')">View</button> <span class="sub">'+reasonText(s)+'</span>');
    if(s.state==='marked')act+=' <button onclick="clsWa('+i+')">WhatsApp</button>';
@@ -458,7 +460,7 @@ function drawRoll(){var r=ATT.ro,s=r.session,ed=!!s.canMark,h='<a class="back" o
 /* WhatsApp message of one class: names with the status they have on this screen (long-absence students are not on the list); the teacher picks the batch group in WhatsApp and presses Send */
 function clsWaText(){var r=ATT.ro,s=r.session,multi=r.groups.length>1,by={L:[],T:[],U:[],I:[],N:[]},nm=0;
  r.groups.forEach(function(g){g.students.forEach(function(x){var m=ATT.marks[x.sid];if(m&&by[m]){by[m].push(x.name);nm++}})});
- var what=s.kind==='Test'?'Test'+(s.testName?': '+s.testName:''):(s.subject||s.code||'Class'),t='*Attendance: '+s.batches.join(', ')+'*\n'+what+', '+dmyK(r.date)+', '+s.start+'-'+s.end+'\n';
+ var what=s.kind==='Test'?tLbl(s.testName):(s.subject||s.code||'Class'),t='*Attendance: '+s.batches.join(', ')+'*\n'+what+', '+dmyK(r.date)+', '+s.start+'-'+s.end+'\n';
  if(ATT.cancelled)return t+'\nThis class was not held.';
  var order=['N','I','U','T','L'],lab={N:'Absent (not informed)',I:'Absent (informed)',U:'Absent (unwell)',T:'Too late (20+ min)',L:'Late'};
  if(!nm)return t+'\nEveryone was present.';
@@ -566,7 +568,7 @@ function drawRep(){var r=REP,h='<a class="back" onclick="openAtt()">&larr; Atten
 function waFill(t,v){return String(t).replace(/\{(\w+)\}/g,function(m,k){return v[k]!=null?v[k]:m})}
 function fmt12(t){var m=/^(\d{1,2}):(\d{2})$/.exec(String(t||''));if(!m)return String(t||'');var h=+m[1];return(h%12||12)+':'+m[2]+' '+(h<12?'AM':'PM')}
 function waLink(phone,msg,label){return'<a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+phone+'?text='+encodeURIComponent(msg)+'">'+(label||'Message parent')+'</a>'}
-function waWhat(s){return s.kind==='Test'?'the test'+(s.testName?' ('+s.testName+')':''):s.kind==='Event'?'the session'+(s.subject?' ('+s.subject+')':''):'the '+((s.subject||s.code||'')+' class').trim()}
+function waWhat(s){return s.kind==='Test'?(tPat(s.testName)?'the '+tPat(s.testName)+' pattern test':'the test'+(s.testName?' ('+s.testName+')':'')):s.kind==='Event'?'the session'+(s.subject?' ('+s.subject+')':''):'the '+((s.subject||s.code||'')+' class').trim()}
 function waAbsent(sid,code){var I=ATT.info&&ATT.info[sid],r=ATT.ro;if(!I||!I.phone||ATT.cancelled||'TUIN'.indexOf(code)<0||!code)return'';var s=r.session;
  var st=code==='T'?'late by 20+ minutes (marked absent)':code==='U'?'absent (unwell)':code==='I'?'absent (informed)':'absent';
  return waLink(I.phone,waFill(r.wa.absent,{student:I.name,status:st,what:waWhat(s),batch:I.batch,date:dayName(r.date),time:fmt12(s.start)+' - '+fmt12(s.end)}))}
