@@ -215,6 +215,7 @@ input,select,textarea{background:var(--c-surface);color:var(--c-text)}input::pla
 .xo{--xb:var(--c-text-muted);--xs:var(--c-surface-2);--xt:var(--c-text)}.xk{--xb:var(--subj-mixed);--xs:color-mix(in srgb,var(--subj-mixed) 12%,var(--c-surface));--xt:var(--c-text)}.xz{--xb:var(--c-text-muted);--xs:var(--c-surface-2);--xt:var(--c-text-muted)}
 .tdhatch{background:repeating-linear-gradient(135deg,var(--c-surface-2) 0 6px,var(--c-surface) 6px 12px)!important}
 .tds .tdg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:start}
+.tds .tdg.tdg-s{grid-template-columns:fit-content(300px) minmax(0,1fr)}
 .tds .tdc{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;padding:8px 10px 10px}
 .tds .tdc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px}.tds .tdc-h b{font-size:14.5px}.tds .tdc-h .sub{font-size:13px;color:var(--c-text-muted)}
 .tds .tdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
@@ -235,7 +236,7 @@ html[data-mode=dark] .tds .tdt{border-color:var(--xb)}html[data-mode=dark] .tds 
 .tds .tdmore .tdbtn{width:100%;text-align:center}.tds .tdsum{display:none}
 .tds .tdempty{color:var(--c-text-muted);font-size:14px;margin:0;padding:6px 2px}
 .tds .tdc-0{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--c-text-muted);padding:10px 12px}
-@container (max-width:700px){.tds .tdg{grid-template-columns:minmax(0,1fr);gap:8px}.tds .tdr{grid-template-columns:minmax(0,1fr);gap:1px}.tds .tdr-t{grid-column:1}.tds .tdc-tm:not(.open) .tdl,.tds .tdc-tm:not(.open) .tdmore{display:none}.tds .tdc-tm .tdsum{display:block;width:100%}}
+@container (max-width:700px){.tds .tdg,.tds .tdg.tdg-s{grid-template-columns:minmax(0,1fr);gap:8px}.tds .tdr{grid-template-columns:minmax(0,1fr);gap:1px}.tds .tdr-t{grid-column:1}.tds .tdc-tm:not(.open) .tdl,.tds .tdc-tm:not(.open) .tdmore{display:none}.tds .tdc-tm .tdsum{display:block;width:100%}}
 </style><script>(function(){var K='aiit-theme',d=document.documentElement;
 function get(){try{return localStorage.getItem(K)==='dark'?'dark':'light'}catch(e){return'light'}}
 function paint(m){[].forEach.call(document.querySelectorAll('[data-themetoggle] button'),function(b){var on=b.getAttribute('data-m')===m;b.className=on?'on':'';b.setAttribute('aria-pressed',on?'true':'false')});if(window.aiitLogos)window.aiitLogos()}
@@ -358,9 +359,10 @@ function tdsCol(list,isToday,now,c){var L=tdsMark(list,isToday,now),rel=isToday?
  h+='<ul class="tdl" role="list">'+shown.map(function(x){return x.st==='now'||x.st==='next'?tdsTile(x):tdsRow(x)}).join('')+'</ul>';
  if(rest.length>cap)h+='<div class="tdmore"><button type="button" class="tdbtn" data-tds="a'+rel+'" onclick="tdsT(\'a'+rel+'\')" aria-expanded="'+all+'">'+(all?'Show fewer':'Show all '+rest.length+(isToday?' left today':' tomorrow'))+'</button></div>';
  return h+'</div>'}
+function tdsSlim(c,now){var L=tdsMark(c.a,true,now);return!L.length||L.every(function(x){return x.st==='done'||x.st==='cdone'})}
 function tdsH(){var c=TDS.c;if(!c||!c.a||!c.b)return'';var now=tdsNow();
  if(!c.a.length&&!c.b.length)return'<section class="tds" aria-label="Today and tomorrow"><h3>Today and tomorrow</h3><div class="tdc tdc-0"><span class="hhp td">Today</span><span class="hhp tm">Tomorrow</span> No classes today or tomorrow.</div></section>';
- return'<section class="tds" aria-label="Today and tomorrow"><h3>Today and tomorrow <span class="sub">as of '+esc(h12(('0'+Math.floor(now/60)%24).slice(-2)+':'+('0'+now%60).slice(-2)))+'</span></h3><div class="tdg">'+tdsCol(c.a,true,now,c)+tdsCol(c.b,false,now,c)+'</div></section>'}
+ return'<section class="tds" aria-label="Today and tomorrow"><h3>Today and tomorrow <span class="sub">as of '+esc(h12(('0'+Math.floor(now/60)%24).slice(-2)+':'+('0'+now%60).slice(-2)))+'</span></h3><div class="tdg'+(tdsSlim(c,now)?' tdg-s':'')+'">'+tdsCol(c.a,true,now,c)+tdsCol(c.b,false,now,c)+'</div></section>'}
 function tdsDraw(quiet){var e=$('tds');if(!e)return;if(quiet&&document.activeElement&&e.contains(document.activeElement))return;e.innerHTML=tdsH()}
 function tdsT(k){TDS.x[k]=!TDS.x[k];tdsDraw();var b=document.querySelector('#tds [data-tds="'+k+'"]');if(b)b.focus()}
 function tdsSet(r){TDS.c=r&&r.ok&&r.cls?Object.assign({got:Date.now()},r.cls):null;tdsDraw();if(!TDS.t)TDS.t=setInterval(function(){if(TDS.c&&$('tds'))tdsDraw(true)},60000)}
