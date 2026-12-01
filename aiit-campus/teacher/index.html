@@ -198,6 +198,44 @@ input,select,textarea{background:var(--c-surface);color:var(--c-text)}input::pla
 .eye:hover{color:var(--c-text)!important}.eye[aria-pressed=true]{color:var(--brand-primary)!important}.eye svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 @media(max-width:800px){.eye{width:52px;min-width:48px}.eyewrap>input{min-height:48px}}
 .la-away td{color:var(--mu);background:var(--c-surface-2)}.la-away td.nm{font-weight:500}.pill.la{background:var(--c-surface-2);border-color:var(--mu);color:var(--mu)}#lbox .lal{max-height:46vh;overflow:auto;border:1px solid var(--ln);border-radius:8px;margin:8px 0;padding:4px 10px}#lbox .lal h4{margin:10px 0 2px;font-size:13px}#lbox .lal label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--c-border)}#lbox .lal label.dis{color:var(--mu)}#lbox input[type=text],#lbox input[type=date],#lbox input[type=search]{width:100%;padding:8px;margin:4px 0 8px}
+/* Today and tomorrow strip (01-12-2026), option C "board": Today | Tomorrow side by side (stacked on a phone); the class running now and the next one are bigger tiles, finished classes are dropped. Own class prefixes (tds, tdg, tdc, tdr, tdt); subject colour via --xb / --xs / --xt. */
+#tds{margin:0 0 14px;container-type:inline-size}#tds:empty,#tds[hidden]{display:none}
+.tds h3{margin:0 0 8px;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.tds h3 .sub{font-weight:400;font-size:13px;color:var(--c-text-muted)}
+.hhp.now{background:var(--brand-primary);color:var(--brand-on-primary)}.hhp.now i{display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px;animation:tdspulse 2.4s ease-in-out infinite}
+.hhp.nx{border-color:currentColor;color:var(--brand-primary)}.hhp.nx:before{content:"\25B8  "}
+.hhp.x{background:var(--st-warn-soft);border-color:var(--st-warn);color:var(--st-warn-text)}.hhp.x:before{content:"+ "}
+.hhp.on{background:var(--st-info-soft);border-color:var(--st-info);color:var(--st-info-text)}
+.hhp.off{background:var(--c-surface-2);border-color:var(--c-border-strong);color:var(--c-text)}
+.hhp.gu{background:var(--c-surface);border-color:var(--c-border-strong);color:var(--c-text)}
+.hhp.cx{background:var(--att-cancelled-bg);border-color:var(--att-cancelled-fg);color:var(--att-cancelled-fg)}.hhp.cx:before{content:"\2715  "}
+.hhp.tst{background:color-mix(in srgb,var(--subj-mixed) 12%,var(--c-surface));border:1px solid var(--subj-mixed);color:var(--c-text);letter-spacing:.06em}
+@keyframes tdspulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.hhp.now i{animation:none}}
+.xp{--xb:var(--subj-phy);--xs:var(--subj-phy-soft);--xt:var(--subj-phy-text)}.xc{--xb:var(--subj-chem);--xs:var(--subj-chem-soft);--xt:var(--subj-chem-text)}.xm{--xb:var(--subj-maths);--xs:var(--subj-maths-soft);--xt:var(--subj-maths-text)}
+.xo{--xb:var(--c-text-muted);--xs:var(--c-surface-2);--xt:var(--c-text)}.xk{--xb:var(--subj-mixed);--xs:color-mix(in srgb,var(--subj-mixed) 12%,var(--c-surface));--xt:var(--c-text)}.xz{--xb:var(--c-text-muted);--xs:var(--c-surface-2);--xt:var(--c-text-muted)}
+.tdhatch{background:repeating-linear-gradient(135deg,var(--c-surface-2) 0 6px,var(--c-surface) 6px 12px)!important}
+.tds .tdg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:start}
+.tds .tdc{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;padding:8px 10px 10px}
+.tds .tdc-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px}.tds .tdc-h b{font-size:14.5px}.tds .tdc-h .sub{font-size:13px;color:var(--c-text-muted)}
+.tds .tdl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tds .tdr{display:grid;grid-template-columns:172px minmax(0,1fr);gap:2px 10px;align-items:baseline;padding:5px 8px;border-left:4px solid var(--xb);border-radius:6px;background:var(--c-surface)}
+.tds .tdr-w{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.tds .tdr-n{min-width:0}.tds .tdr-n b{color:var(--xt)}.tds .tdr-s{color:var(--c-text-muted);font-size:13px}.tds .tdr-s:before{content:" \00b7  "}
+.tds .tdr-t{grid-column:2;display:flex;flex-wrap:wrap;gap:4px}.tds .tdr-t:empty{display:none}.tds .tdr-t .hbc{margin:0}
+.tds .tdr.xa{background:var(--st-warn-soft)}.tds .tdr.xz b{text-decoration:line-through}
+.tds .tdt{display:block;border:1px solid var(--c-border);border-left:6px solid var(--xb);border-radius:10px;background:var(--xs);color:var(--c-text);padding:8px 12px;line-height:1.35}
+.tds .tdt-w{font-weight:700;font-variant-numeric:tabular-nums;font-size:13.5px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.tds .tdt-n{display:flex;gap:8px;align-items:flex-start}.tds .tdt-n b{display:block;font-size:17px;margin:2px 0 0;color:var(--xt)}
+.tds .tdt-s{font-size:13.5px;color:var(--c-text-muted)}
+.tds .tdt-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.tds .tdt-t:empty{display:none}.tds .tdt-t .hbc{margin:0}
+.tds .tdt.now{border-color:var(--brand-primary);box-shadow:0 0 0 1px var(--brand-primary)}.tds .tdt.nxt .tdt-n b{font-size:15.5px}.tds .tdt.xa{background:var(--st-warn-soft)}
+html[data-mode=dark] .tds .tdt{border-color:var(--xb)}html[data-mode=dark] .tds .tdt.now{border-color:var(--brand-primary)}
+.tds .tdgone{font-size:13px;color:var(--c-text-muted);margin:0 0 6px}
+.tds .tdmore{margin-top:6px}.tds .tdbtn{font:inherit;font-size:14px;font-weight:600;min-height:44px;padding:8px 14px;border:1px solid var(--c-border);border-radius:8px;background:var(--c-surface);color:var(--c-link);cursor:pointer;text-align:left}.tds .tdbtn:hover{background:var(--c-surface-2)}.tds .tdbtn .sub{font-weight:400;color:var(--c-text-muted)}
+.tds .tdmore .tdbtn{width:100%;text-align:center}.tds .tdsum{display:none}
+.tds .tdempty{color:var(--c-text-muted);font-size:14px;margin:0;padding:6px 2px}
+.tds .tdc-0{display:flex;flex-wrap:wrap;gap:6px;align-items:center;color:var(--c-text-muted);padding:10px 12px}
+@container (max-width:700px){.tds .tdg{grid-template-columns:minmax(0,1fr);gap:8px}.tds .tdr{grid-template-columns:minmax(0,1fr);gap:1px}.tds .tdr-t{grid-column:1}.tds .tdc-tm:not(.open) .tdl,.tds .tdc-tm:not(.open) .tdmore{display:none}.tds .tdc-tm .tdsum{display:block;width:100%}}
 </style><script>(function(){var K='aiit-theme',d=document.documentElement;
 function get(){try{return localStorage.getItem(K)==='dark'?'dark':'light'}catch(e){return'light'}}
 function paint(m){[].forEach.call(document.querySelectorAll('[data-themetoggle] button'),function(b){var on=b.getAttribute('data-m')===m;b.className=on?'on':'';b.setAttribute('aria-pressed',on?'true':'false')});if(window.aiitLogos)window.aiitLogos()}
@@ -275,7 +313,7 @@ function drawHome(){CUR.test=null;var r=OV,now=r.now,h='';window.TCH_HL=window.T
  var ns=r.students.length,att=r.students.filter(function(s){return s.tests>0}).length;
  h+='<h2>Overview <button class="hb1" onclick="openWeek()">My week</button> <button class="hb2" onclick="openAtt()">Attendance</button></h2>'+ovCards();
  if(r.resets&&r.resets.length)h+='<h3>Password reset requests ('+r.resets.length+')</h3><div class="note">These students pressed "Forgot password". Check that it is really the student, then press Reset and tell them the temporary PIN. If the student remembered their password, press Dismiss.</div>'+W('rs',tbl('rs',[{h:'Requested'},{h:'Name'},{h:'ID'},{h:'Batch'},{h:''}],r.resets.map(function(x){return{c:[{t:x.time.slice(0,16).replace('T',' '),v:x.time},{t:x.name,v:x.name},{t:x.sid,v:x.sid},{t:x.batch,v:x.batch},{h:'<button class="pri" onclick="event.stopPropagation();doReset(\''+esc(x.sid)+'\',\''+esc(x.name).replace(/\'/g,'')+'\')">Reset</button> <button onclick="event.stopPropagation();doDismiss(\''+esc(x.sid)+'\',\''+esc(x.name).replace(/\'/g,'')+'\')">Dismiss</button>',v:''}]}}),0));
- h+='<div id="tchhl">'+tchHlH()+'</div>';
+ h+='<div id="tds">'+tdsH()+'</div>';h+='<div id="tchhl">'+tchHlH()+'</div>';
  h+=ovHome();
  $('app').innerHTML=h;ovMarks()}
 /* strip of the tests of the next 14 days (every batch), so the teachers know which papers have to be ready */
@@ -292,7 +330,42 @@ function hlLegend(){return'<div class="hlg2" aria-hidden="true">'+[['adv','A','A
 function tchHlH(){var r=window.TCH_HL;if(!r||!r.ok||!r.items||!r.items.length)return'';var N=5,all=!!window.TCH_ALL,L=all?r.items:r.items.slice(0,N),prev='';
  return'<h3>Tests this week <span class="sub">'+r.items.length+(r.items.length>1?' tests':' test')+' in the next 7 days</span></h3>'+hlLegend()+'<div class="htl" role="list">'+L.map(function(x){var rel=x.date===r.today?'Today':x.date===tchAdd(r.today,1)?'Tomorrow':'',s=[x.subject,x.topic].filter(function(z){return z}).join(' · '),nd=x.date===prev,dd=tchHlDay(x.date).split(' ');prev=x.date;
   return'<div role="listitem" class="htl-r'+(rel==='Today'?' td':rel?' tm':'')+(nd?' nd':'')+(x.me?' me':'')+'"><div class="htl-d"'+(nd?' aria-hidden="true"':'')+'>'+(nd?'':'<small>'+dd[0]+'</small><b>'+dd[1]+'</b><em>'+dd[2]+'</em>')+'</div><div class="htl-w">'+(nd?'<span class="hsr">'+esc(tchHlDay(x.date))+'</span>':'')+'<span>'+esc(hlWhen(x.start,x.end))+'</span>'+(nd?'':hlRelPill(rel))+(x.me?'<span class="hhp me">You invigilate</span>':'')+'</div><div class="htl-n">'+hlBadge(x)+'<div><b>'+esc(tLbl(x.testName))+'</b>'+(s?'<span class="s">'+esc(s)+'</span>':'')+'</div></div><div>'+x.batches.slice().sort(batchCmp).map(hlChip).join('')+'</div></div>'}).join('')+'</div>'+(r.items.length>N?'<div class="hlmore"><button onclick="window.TCH_ALL=!window.TCH_ALL;$(\'tchhl\').innerHTML=tchHlH()">'+(all?'Show fewer':'Show all '+r.items.length+' tests')+'</button></div>':'')}
-function loadTchHl(){call('t_hl').then(function(r){window.TCH_HL=r;var e=$('tchhl');if(e)e.innerHTML=tchHlH()},function(){})}
+/* ---------- Today and tomorrow strip (01-12-2026), option C: data comes with the strip call (r.cls) ---------- */
+var TDS={c:null,x:{},v:'stu',t:0};
+function tdsM(t){var a=String(t==null?'':t).split(':');return a.length>1?(+a[0])*60+(+a[1]):-1}
+function tdsNow(){var c=TDS.c;return c.nowMin+Math.floor((Date.now()-(c.got||Date.now()))/60000)}
+function tdsPl(n,w){return n+' '+w+(n===1?'':(w==='class'?'es':'s'))}
+function tdsCls(x){if(x.cancelled)return'xz';if(x.type==='Test')return'xk';var s=String(x.subject||'').toLowerCase();return/phys/.test(s)?'xp':/chem/.test(s)?'xc':/math/.test(s)?'xm':'xo'}
+function tdsWhat(x){return x.type==='Test'?tLbl(x.testName):(x.subject||x.topic||'Class')}
+function tdsBadge(x){var p=tPat(x.testName),k=p==='JEE Advanced'?['adv','A']:p==='JEE Mains'?['mai','M']:p==='MHT CET'?['cet','C']:['oth','T'];return'<span class="hpb hpb-'+k[0]+'" aria-hidden="true"><i>'+k[1]+'</i></span>'}
+function tdsDay(k){var d=new Date(k+'T00:00:00Z');return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+(+k.slice(8,10))+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+k.slice(5,7)-1]}
+function tdsRel(t){return'<span class="hhp '+(t==='Today'?'td':'tm')+'">'+t+'</span>'}
+function tdsMark(L,isToday,now){var nx=false;return L.map(function(x){var y={};for(var k in x)y[k]=x[k];y.st='';var a=tdsM(y.s),b=tdsM(y.e);if(isToday&&!y.cancelled){if(b>=0&&b<=now)y.st='done';else if(a>=0&&a<=now)y.st='now';else if(!nx){y.st='next';nx=true}}else if(isToday&&y.cancelled&&b>=0&&b<=now)y.st='cdone';return y})}
+function tdsChips(x){if(TDS.v!=='tch'||!x.b||!x.b.length)return'';return x.b.slice().sort(typeof batchCmp==='function'?batchCmp:undefined).map(hlChip).join('')}
+function tdsTags(x){var t=[];if(x.cancelled)t.push('<span class="hhp cx">Cancelled</span>');if(x.type==='Test')t.push('<span class="hhp tst">TEST</span>');if(x.invig)t.push('<span class="hhp me">You invigilate</span>');if(x.extra)t.push('<span class="hhp x">Extra class</span>');if(x.guest&&TDS.v==='stu')t.push('<span class="hhp gu">Guest teacher</span>');if(x.online)t.push('<span class="hhp on">Online</span>');if(x.offline)t.push('<span class="hhp off">Offline</span>');return tdsChips(x)+t.join(' ')}
+function tdsMeta(x){var p=[];if(x.topic)p.push(esc(x.topic));if(TDS.v==='stu'&&x.who)p.push(esc(x.who)+(x.guest?' (guest)':''));if(TDS.v==='tch'&&x.guest&&x.who)p.push('taken by '+esc(x.who)+' (guest)');return p.join(' · ')}
+function tdsTile(x){var lead=x.st==='now'?'<span class="hhp now"><i aria-hidden="true"></i>Now</span><span>until '+esc(h12(x.e))+'</span>':'<span class="hhp nx">Next</span><span>'+esc(hlWhen(x.s,x.e))+'</span>',m=tdsMeta(x);
+ return'<li class="tdt '+tdsCls(x)+(x.st==='now'?' now':' nxt')+(x.extra?' xa':'')+'"><div class="tdt-w">'+lead+'</div><div class="tdt-n">'+(x.type==='Test'?tdsBadge(x):'')+'<div><b>'+esc(tdsWhat(x))+'</b>'+(m?'<div class="tdt-s">'+m+'</div>':'')+(x.st==='now'?'<div class="tdt-s">'+esc(hlWhen(x.s,x.e))+'</div>':'')+'</div></div><div class="tdt-t">'+tdsTags(x)+'</div></li>'}
+function tdsRow(x){var m=tdsM(x.s)<0?'':hlWhen(x.s,x.e),mt=tdsMeta(x);return'<li class="tdr '+tdsCls(x)+(x.extra&&!x.cancelled?' xa':'')+(x.cancelled?' tdhatch':'')+'"><span class="tdr-w">'+esc(m)+'</span><span class="tdr-n">'+(x.type==='Test'?tdsBadge(x)+' ':'')+'<b>'+esc(tdsWhat(x))+'</b>'+(mt?'<span class="tdr-s">'+mt+'</span>':'')+'</span><span class="tdr-t">'+tdsTags(x)+'</span></li>'}
+function tdsSum(L){var c=L.filter(function(x){return!x.cancelled&&x.type!=='Test'}).length,t=L.filter(function(x){return!x.cancelled&&x.type==='Test'}).length,p=[];if(c)p.push(tdsPl(c,'class'));if(t)p.push(tdsPl(t,'test'));return p.join(', ')}
+function tdsCol(list,isToday,now,c){var L=tdsMark(list,isToday,now),rel=isToday?'Today':'Tomorrow',k=isToday?c.d0:c.d1,X=TDS.x;
+ var done=L.filter(function(x){return x.st==='done'||x.st==='cdone'}),rest=L.filter(function(x){return x.st!=='done'&&x.st!=='cdone'}),left=rest.filter(function(x){return!x.cancelled}).length;
+ var h='<div class="tdc '+(isToday?'tdc-td':'tdc-tm'+(X.tom?' open':''))+'"><div class="tdc-h">'+tdsRel(rel)+'<b>'+esc(tdsDay(k))+'</b><span class="sub">'+(!L.length?'':isToday?(left?tdsPl(left,'class')+' left':''):tdsSum(L))+'</span></div>';
+ if(!L.length)return h+'<p class="tdempty">No classes '+rel.toLowerCase()+'.</p></div>';
+ if(isToday&&done.length)h+='<p class="tdgone">✓ '+tdsPl(done.length,'class')+' finished earlier'+(rest.length?'':' — today is done')+'.</p>';
+ if(!isToday){var f=L.filter(function(x){return!x.cancelled})[0]||L[0];h+='<button type="button" class="tdbtn tdsum" data-tds="tom" onclick="tdsT(\'tom\')" aria-expanded="'+!!X.tom+'">'+(X.tom?'Hide tomorrow':'Show tomorrow <span class="sub">· first at '+esc(h12(f.s))+', '+esc(tdsWhat(f))+'</span>')+'</button>'}
+ var cap=isToday?4:3,all=!!X['a'+rel],shown=all?rest:rest.slice(0,cap);
+ h+='<ul class="tdl" role="list">'+shown.map(function(x){return x.st==='now'||x.st==='next'?tdsTile(x):tdsRow(x)}).join('')+'</ul>';
+ if(rest.length>cap)h+='<div class="tdmore"><button type="button" class="tdbtn" data-tds="a'+rel+'" onclick="tdsT(\'a'+rel+'\')" aria-expanded="'+all+'">'+(all?'Show fewer':'Show all '+rest.length+(isToday?' left today':' tomorrow'))+'</button></div>';
+ return h+'</div>'}
+function tdsH(){var c=TDS.c;if(!c||!c.a||!c.b)return'';var now=tdsNow();
+ if(!c.a.length&&!c.b.length)return'<section class="tds" aria-label="Today and tomorrow"><h3>Today and tomorrow</h3><div class="tdc tdc-0"><span class="hhp td">Today</span><span class="hhp tm">Tomorrow</span> No classes today or tomorrow.</div></section>';
+ return'<section class="tds" aria-label="Today and tomorrow"><h3>Today and tomorrow <span class="sub">as of '+esc(h12(('0'+Math.floor(now/60)%24).slice(-2)+':'+('0'+now%60).slice(-2)))+'</span></h3><div class="tdg">'+tdsCol(c.a,true,now,c)+tdsCol(c.b,false,now,c)+'</div></section>'}
+function tdsDraw(quiet){var e=$('tds');if(!e)return;if(quiet&&document.activeElement&&e.contains(document.activeElement))return;e.innerHTML=tdsH()}
+function tdsT(k){TDS.x[k]=!TDS.x[k];tdsDraw();var b=document.querySelector('#tds [data-tds="'+k+'"]');if(b)b.focus()}
+function tdsSet(r){TDS.c=r&&r.ok&&r.cls?Object.assign({got:Date.now()},r.cls):null;tdsDraw();if(!TDS.t)TDS.t=setInterval(function(){if(TDS.c&&$('tds'))tdsDraw(true)},60000)}
+TDS.v='tch';
+function loadTchHl(){call('t_hl').then(function(r){window.TCH_HL=r;var e=$('tchhl');if(e)e.innerHTML=tchHlH();tdsSet(r)},function(){})}
 /* ---------- Lists box (01-12-2026): Tests / Students / Batches in tabs, filters, 8 rows (5 on a phone) + "Show all" ---------- */
 var OVS={tab:'t',st:'',sub:'',ty:'',bt:'',q:'',sq:'',sbf:'',only:false},OVL={};
 function ovPh(){return window.matchMedia&&matchMedia('(max-width:640px)').matches}
