@@ -168,6 +168,8 @@ body{color-scheme:light dark}
 .passage{border-left:4px solid var(--acc);background:var(--accl);padding:10px 14px;margin:0 0 14px;border-radius:6px}
 .hint{font-size:13px;color:var(--mut);margin:0 0 8px}.mkt{display:block;font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
 .rl{width:100%;border-collapse:collapse;margin:10px 0}.rl td,.rl th{border-bottom:1px solid var(--c-border);padding:8px 6px;text-align:left;font-size:15px}.rl .btn{min-height:36px;font-size:14px}.rl tr.grey td{color:var(--c-text-muted)}.rl tr.grey td small{color:var(--c-text-muted)}.tag{display:inline-block;padding:2px 8px;border-radius:10px;background:var(--c-surface-2);font-size:12px;font-weight:600}
+.stf{margin:6px 0 8px}.stf .row{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.stf .ch{border:1px solid var(--c-border);background:var(--c-surface);color:var(--c-text);border-radius:99px;padding:3px 12px;min-height:40px;font:inherit;font-size:14px;cursor:pointer}.stf .ch b{font-variant-numeric:tabular-nums}.stf .ch.on{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-on-primary)}.stf .ch.on::before{content:"\2713  "}.stf input[type=search]{flex:1 1 220px;min-width:0;min-height:40px;background:var(--c-surface);color:var(--c-text);border:1px solid var(--c-border);border-radius:8px;padding:4px 10px;font:inherit;font-size:14px}.stf .none{padding:10px 0}.rl .stg{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;border:1px solid var(--c-border);background:var(--c-surface-2);margin-bottom:3px}
+@media(max-width:600px){.rl.tl,.rl.tl tbody{display:block}.rl.tl tr:first-child{display:none}.rl.tl tr{display:block;border:1px solid var(--c-border);border-radius:10px;margin:0 0 10px;padding:6px 10px;background:var(--c-surface)}.rl.tl td{display:flex;justify-content:space-between;gap:10px;border:0;padding:3px 0;font-size:14.5px}.rl.tl td[data-l]::before{content:attr(data-l);color:var(--c-text-muted);font-size:13px}.rl.tl td:first-child{display:block;font-size:15.5px;border-left:0!important}.rl.tl tr.th-physics{border-left:6px solid var(--subj-phy)}.rl.tl tr.th-chemistry{border-left:6px solid var(--subj-chem)}.rl.tl tr.th-maths{border-left:6px solid var(--subj-maths)}.rl.tl tr.th-mixed{border-left:6px solid var(--subj-mixed)}.rl.tl td.ac{display:block;text-align:left}.rl.tl td.ac .btn{width:100%;min-height:46px}.stf .ch{min-height:44px}.stf input[type=search]{min-height:44px;flex-basis:100%}}
 .sechd{margin:8px 0 2px;font-size:15px}
 
 .aiit{display:block;height:46px;width:auto;max-width:none;object-fit:contain}.lgrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}.lgrow .aiit{height:48px}
@@ -455,20 +457,37 @@ function drawHl(r){var b=$('hl');if(!r||!r.ok||!r.items||!r.items.length){b.hidd
  b.innerHTML='<h3>Coming up this week</h3><div class="hlg" role="list">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?tLbl(x.testName):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 '),rel=hlRel(x.date,r.today);
   return'<div role="listitem" class="hli'+(t?'':' x')+(rel==='Today'?' td':'')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(rel?'<span class="hn '+(rel==='Today'?'td':'tm')+'">'+rel+'</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(hlWhen(x.start,x.end)):'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
 function loadHl(){$('hl').hidden=true;if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(drawHl,function(){})}
+var STF={st:'',sj:'',q:''},STN={open:'Open now',up:'Not open yet',done:'Done',miss:'Missed'},STS={open:'●',up:'◷',done:'✓',miss:'✕'},SJN={physics:'Physics',chemistry:'Chemistry',maths:'Maths',mixed:'Physics · Chemistry · Maths'},SJC={physics:'P',chemistry:'C',maths:'M',mixed:'PCM'};
+function tStat(x){return x.state==='upcoming'?'up':x.state==='closed'?'miss':(x.used>=x.max&&!x.resume)?'done':'open'}
+function tOrder(a,b){var r={open:0,up:1,done:2,miss:3},ka=tStat(a.x),kb=tStat(b.x);if(r[ka]!==r[kb])return r[ka]-r[kb];if(ka==='open')return(a.x.closes||9e15)-(b.x.closes||9e15);if(ka==='up')return(a.x.opens||0)-(b.x.opens||0);return(b.x.closes||0)-(a.x.closes||0)}
+function tMatch(x,skip){if(skip!=='st'&&STF.st&&tStat(x)!==STF.st)return false;if(skip!=='sj'&&STF.sj&&x.theme!==STF.sj)return false;if(STF.q){var h=(x.title+' '+(x.series||'')+' '+(x.kind||'')+' '+(SJN[x.theme]||'')).toLowerCase();if(h.indexOf(STF.q.toLowerCase())<0)return false}return true}
+function tSet(k,v){STF[k]=STF[k]===v?'':v;drawTests()}
+function tClear(){STF={st:'',sj:'',q:''};drawTests()}
+function drawTests(){var tests=window.TESTS||[],box=$('up');if(!tests.length){box.innerHTML='<p>No tests are scheduled for your batch right now.</p>';return}
+ var h='',many=tests.length>=4,ths={};tests.forEach(function(x){if(x.theme)ths[x.theme]=1});var tl=Object.keys(ths).length>1,so=tests.length>8;
+ if(many||so){h+='<div class="stf">';
+  if(many){var ct={open:0,up:0,done:0,miss:0},n=0;tests.forEach(function(x){if(tMatch(x,'st')){ct[tStat(x)]++;n++}});
+   h+='<div class="row" role="group" aria-label="Filter by status"><button class="ch'+(STF.st?'':' on')+'" aria-pressed="'+(!STF.st)+'" onclick="tSet(\'st\',\''+STF.st+'\')">All <b>'+n+'</b></button>';
+   ['open','up','done','miss'].forEach(function(k){if(ct[k]||STF.st===k)h+='<button class="ch'+(STF.st===k?' on':'')+'" aria-pressed="'+(STF.st===k)+'" onclick="tSet(\'st\',\''+k+'\')">'+STS[k]+' '+STN[k]+' <b>'+ct[k]+'</b></button>'});h+='</div>'}
+  if(many&&tl){h+='<div class="row" role="group" aria-label="Filter by subject">';['physics','chemistry','maths','mixed'].forEach(function(k){if(!ths[k])return;var c=0;tests.forEach(function(x){if(x.theme===k&&tMatch(x,'sj'))c++});h+='<button class="ch'+(STF.sj===k?' on':'')+'" aria-pressed="'+(STF.sj===k)+'" onclick="tSet(\'sj\',\''+k+'\')">'+SJC[k]+' '+(k==='mixed'?'Mixed':SJN[k])+' <b>'+c+'</b></button>'});h+='</div>'}
+  if(so)h+='<div class="row"><input type="search" id="tq" placeholder="Search tests" aria-label="Search tests" value="'+esc(STF.q)+'"></div>';
+  h+='</div>'}
+ var rows=[];tests.forEach(function(x,i){if(tMatch(x))rows.push({x:x,i:i})});rows.sort(tOrder);
+ if(!rows.length)h+='<p class="none">No test matches. <button class="btn" onclick="tClear()">Clear filters</button></p>';else{
+  h+='<table class="rl tl"><tr><th>Test</th><th>Type</th><th>Opens</th><th>Closes</th><th>Time</th><th></th></tr>';
+  rows.forEach(function(r){var x=r.x,i=r.i,k=tStat(x),act='';
+   if(k==='up')act='<span class="tag">Not open yet</span>';else if(k==='miss')act='<span class="tag">Missed</span>';else if(k==='done')act='<span class="tag">Done</span>';
+   else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>':'');
+   var tc=x.theme?' th-'+x.theme:'';
+   h+='<tr class="'+(k==='open'?'':'grey')+tc+'"><td>'+(x.theme?'<span class="stag'+tc+'">'+SJN[x.theme]+'</span> ':'')+'<span class="stg">'+STS[k]+' '+STN[k]+'</span><br>'+esc(x.title)+(x.series?'<br><small>'+esc(x.series)+'</small>':'')+'</td><td data-l="Type">'+esc(x.kind||'')+'</td><td data-l="Opens">'+F(x.opens)+'</td><td data-l="Closes">'+F(x.closes)+'</td><td data-l="Time">'+(x.durationMin?esc(x.durationMin)+' min':'')+'</td><td class="ac">'+act+'</td></tr>'});
+  h+='</table>'}
+ box.innerHTML=h;[].forEach.call(box.querySelectorAll('.sb'),function(b){b.onclick=function(){showRules(window.TESTS[+b.dataset.i])}});
+ var q=$('tq');if(q)q.oninput=function(){var v=q.value,p=q.selectionStart;STF.q=v;drawTests();var n=$('tq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
 function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  if(r.mustChange){FORCED=true;$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false}
  $('who').textContent=r.student.name;$('who2').textContent=r.student.sid+' · '+r.student.batch;$('anm').textContent=r.student.name;$('av').textContent=(r.student.name||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
  var tests=r.tests||[],uh='';window.TESTS=tests;hello(r.student.name,tests);$('lanote').hidden=!r.longAbsence;$('lanote').textContent=r.longAbsence||'';
- if(!tests.length)uh='<p>No tests are scheduled for your batch right now.</p>';else{
-  uh='<table class="rl"><tr><th>Test</th><th>Type</th><th>Opens</th><th>Closes</th><th>Time</th><th></th></tr>';
-  tests.forEach(function(x,i){var done=x.used>=x.max&&!x.resume,act='';
-   if(x.state==='upcoming')act='<span class="tag">Not open yet</span>';
-   else if(x.state==='closed')act='<span class="tag">Missed</span>';
-   else if(done)act='<span class="tag">Done</span>';
-   else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>':'');
-   var tc=x.theme?' th-'+x.theme:'',SN={physics:'Physics',chemistry:'Chemistry',maths:'Maths',mixed:'Physics · Chemistry · Maths'};uh+='<tr class="'+(x.state==='open'&&!done?'':'grey')+tc+'"><td>'+(x.theme?'<span class="stag'+tc+'">'+SN[x.theme]+'</span><br>':'')+esc(x.title)+(x.series?'<br><small>'+esc(x.series)+'</small>':'')+'</td><td>'+esc(x.kind||'')+'</td><td>'+F(x.opens)+'</td><td>'+F(x.closes)+'</td><td>'+(x.durationMin?esc(x.durationMin)+' min':'')+'</td><td>'+act+'</td></tr>'});
-  uh+='</table>'}
- $('up').innerHTML=uh;[].forEach.call(document.querySelectorAll('.sb'),function(b){b.onclick=function(){showRules(window.TESTS[+b.dataset.i])}});
+  STF={st:'',sj:'',q:''};drawTests();
  if(!r.attempts.length){$('tbl').innerHTML='<p>No submitted tests yet.</p>';return}
  var h='<table class="rl"><tr><th>Date</th><th>Test</th><th>Attempt</th><th>Score</th><th></th></tr>';
  r.attempts.forEach(function(a){h+='<tr class="'+(a.theme?'th-'+a.theme:'')+'"><td>'+esc(a.date)+'</td><td>'+esc(a.title)+(a.series?'<br><small>'+esc(a.series)+'</small>':'')+'</td><td>'+esc(a.attemptNo)+'</td><td>'+esc(a.score)+' / '+esc(a.max)+vsBar(a)+'</td><td>'+(a.released?'<button class="btn pri dl" data-id="'+esc(a.attemptId)+'">Download full paper (PDF)</button>':'<small>Answers open about '+(a.releaseAt>1e11?esc(new Date(a.releaseAt).toLocaleString()):'later')+'</small>')+'</td></tr>'});
