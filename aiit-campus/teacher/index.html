@@ -559,7 +559,7 @@ function batchCmp(a,b){var ga=batchGrp(a),gb=batchGrp(b);if(ga!==gb)return ga-gb
 function wkaOpts(list,cur){var o=list.slice();if(cur&&o.indexOf(cur)<0)o.push(cur);o.sort();return o.map(function(x){return'<option value="'+esc(x)+'"'+(x===cur?' selected':'')+'>'+esc(x)+'</option>'}).join('')}
 function wkaSet(k,v){WKF[k]=v;drawWeekAll()}
 function wkaKeep(it){if(WKF.t&&it.teachers.indexOf(WKF.t)<0&&it.invs.indexOf(WKF.t)<0)return false;if(WKF.b&&it.targets.indexOf(WKF.b)<0)return false;return true}
-var WKV={v:'list',d:''};
+var WKV={v:'grid',d:''};
 function wkaV(v){WKV.v=v;drawWeekAll()}
 function wkaD(d){WKV.d=d;drawWeekAll()}
 function wkaHrs(x){if((x.type==='Class'||x.type==='Test')&&x.start&&x.end){var a=x.start.split(':'),e=x.end.split(':'),m=(e[0]*60+ +e[1])-(a[0]*60+ +a[1]);if(m>0)return m/60}return 0}
