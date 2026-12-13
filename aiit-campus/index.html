@@ -223,6 +223,19 @@ td.rR{color:var(--st-ok-text);font-weight:700}td.rW{color:var(--st-err-text);fon
 .hli .hk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}.hli .hn{display:inline-block;font-size:11.5px;font-weight:800;background:var(--brand-accent);color:#1b1f05;border-radius:99px;padding:0 8px;margin-left:2px}
 .hli .hk{font-size:13px}.hli .hn.td{background:var(--st-warn);color:var(--on-solid,#fff)}.hli .hn.tm{background:transparent;color:inherit;border:1px solid currentColor}.hli.td{outline:2px solid var(--st-info);outline-offset:-1px}.hli.x.td{outline-color:var(--st-warn)}
 html[data-mode=dark] .hli{border-color:var(--st-info)}html[data-mode=dark] .hli.x{border-color:var(--st-warn)}.hlmore{margin:-4px 0 14px}
+/* Test calendar (14-12-2026): card on the home page + full calendar with syllabus. Subject = letter + word + colour. */
+#tplan[hidden]{display:none}.tpc{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;overflow:hidden;margin:0 0 14px}
+.tpc-h{background:var(--brand-primary-soft);border-bottom:3px solid var(--brand-accent);padding:8px 12px;margin:0;font-size:16px}.tpc-h span{font-weight:400;font-size:13px;color:var(--c-text-muted);margin-left:8px}
+.tpr{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 12px;border-top:1px solid var(--c-border);padding:8px 12px 8px 0}.tpr:first-of-type{border-top:0}
+.tpd{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;border-right:1px solid var(--c-border)}.tpd small,.tpd em{font-style:normal;font-size:11px;color:var(--c-text-muted)}.tpd small{font-weight:700;text-transform:uppercase}.tpd b{font-size:19px}
+.tpr h4{margin:0;font-size:15px}.tpw{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.tpn{font-size:13px;color:var(--c-text-muted)}
+.tpa{display:inline-block;border:1.5px dashed var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text);border-radius:99px;padding:0 8px;font-size:12.5px}
+.tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4}
+.tps i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
+.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
+.tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
+.tpb{display:block;margin-top:6px}
 .hli b{display:block;font-size:16px;margin:2px 0}.hli .hw{font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{opacity:.9;font-size:14px}
 .attrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}.attc{background:var(--c-surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:150px}.attc b{display:block;font-size:24px;color:var(--acc)}.attc span{color:var(--mut);font-size:13.5px}
 .stp{display:inline-block;border-radius:10px;padding:1px 10px;font-size:13.5px;white-space:nowrap}.st-p{background:var(--att-present-bg);color:var(--att-present-fg)}.st-l{background:var(--att-late-bg);color:var(--att-late-fg)}.st-t{background:var(--att-toolate-bg);color:var(--att-toolate-fg)}.st-u{background:var(--att-unwell-bg);color:var(--att-unwell-fg)}.st-i{background:var(--att-informed-bg);color:var(--att-informed-fg)}.st-n{background:var(--att-notinformed-bg);color:var(--att-notinformed-fg)}
@@ -337,10 +350,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="chgcard" id="chgbox" hidden><div class="f"><label for="np">New PIN or password (4 to 40 characters)</label><input id="np" type="password" autocomplete="new-password"></div>
 <div class="f"><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password"></div>
 <button class="btn pri" id="chgok">Save new password</button> <button class="btn" id="chgcancel">Cancel</button> <span class="err" id="cmsg"></span></div>
-<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div id="tds" hidden></div><div class="hl" id="hl" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Online tests for you</h3><div id="up"></div><h3>Past online tests</h3><div id="tbl"></div></div>
+<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div id="tds" hidden></div><div class="hl" id="hl" hidden></div><div id="tplan" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Online tests for you</h3><div id="up"></div><h3>Past online tests</h3><div id="tbl"></div></div>
 
 <div id="myweek" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="mwback">&larr; Back to my tests</button></p><div id="mwc"></div></div>
 
+<div id="testcal" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">Test calendar</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn tpb" id="tcback">&larr; Back to my tests</button></p><div id="tcc"></div></div>
 <div id="myatt" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My attendance</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="matback">&larr; Back to my tests</button></p><div id="matt"></div></div>
 
 <div id="rules" class="panel" hidden><div class="lgrow"><h2 id="rtitle" style="margin:0"></h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div style="color:var(--mut);margin-bottom:6px" id="rmeta"></div>
@@ -472,7 +486,7 @@ function fmt(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=M
 document.head.insertAdjacentHTML('beforeend',RV.mapCss);
 function api(body,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||30000);return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac.signal}).then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
 function modal(title,msg,btns,warn){$('mt').textContent=title;$('mp').textContent=msg;$('mbox').className='mb'+(warn?' warn':'');var row=$('mrow');row.innerHTML='';btns.forEach(function(b){var x=document.createElement('button');x.className='btn '+(b.pri?'pri':'');x.textContent=b.t;x.onclick=function(){$('modal').hidden=true;if(b.f)b.f()};row.appendChild(x)});$('modal').hidden=false}
-function show1(id){['login','list','myatt','myweek','rules','exam','wait','done'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme=''}
+function show1(id){['login','list','testcal','myatt','myweek','rules','exam','wait','done'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme=''}
 var F=function(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'-'};
 
 /* ---------- sign in and Tests list ---------- */
@@ -503,8 +517,25 @@ function h12(t){var m=/^(\d{1,2}):(\d\d)$/.exec(String(t||'').trim());if(!m)retu
 function hlWhen(s,e){return s?h12(s)+(e?' \u2013 '+h12(e):''):''}
 function hlRel(k,t){return k===t?'Today':k===mwAdd(t,1)?'Tomorrow':''}
 function drawHl(r){var b=$('hl');if(!r||!r.ok||!r.items||!r.items.length){b.hidden=true;b.innerHTML='';return}
- b.innerHTML='<h3>Coming up</h3><div class="hlg" role="list">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?tLbl(x.testName):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 '),rel=hlRel(x.date,r.today);
-  return'<div role="listitem" class="hli'+(t?'':' x')+(rel==='Today'?' td':'')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(rel?'<span class="hn '+(rel==='Today'?'td':'tm')+'">'+rel+'</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(hlWhen(x.start,x.end)):t?' \u00b7 Time not set':'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
+ b.innerHTML='<h3>Coming up</h3><div class="hlg" role="list">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?(x.title||tLbl(x.testName)):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 '),rel=hlRel(x.date,r.today);
+  return'<div role="listitem" class="hli'+(t?'':' x')+(rel==='Today'?' td':'')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(rel?'<span class="hn '+(rel==='Today'?'td':'tm')+'">'+rel+'</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(hlWhen(x.start,x.end)):t?' \u00b7 Time not set':'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+(x.plan&&tpHasSyl(x.plan)?'<button type="button" class="btn tpb" onclick="tpOpen('+x.plan+')">Syllabus &rsaquo;</button>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
+/* ---------- Test calendar (14-12-2026): data comes with the strip call (r.plan) ---------- */
+var TP={list:[],today:''};
+function tpAdd(k,n){var d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function tpDmy(k){return k.slice(8,10)+'-'+k.slice(5,7)+'-'+k.slice(0,4)}
+function tpMon(k){return tpAdd(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7))}
+function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===tpAdd(w,7)?'Next week \u00b7 ':'';return s+tpDmy(mon)+' to '+tpDmy(tpAdd(mon,6))}
+function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+'</span></div>':''}).join('')}
+function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
+function tpRow(x,full){var d=new Date(x.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
+ return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(full?tpSyl(x):'')+'</div></div>'}
+function tpFull(){var w='',h='';TP.list.forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
+function tpCard(){var L=TP.list;if(!L.length)return'';var later=L.filter(function(x){return!x.inStrip}),N=5,shown=later.slice(0,N);
+ return'<section class="tpc" aria-label="Test calendar"><h3 class="tpc-h">Test calendar<span>up to '+tpDmy(L[L.length-1].date)+'</span></h3>'+shown.map(function(x){return tpRow(x,false)}).join('')+'<div class="tpf">'+(later.length>N?'And '+(later.length-N)+' more. ':'')+(L.length>later.length?(later.length?'Tests of the next 8 days are listed above.':'All planned tests are in the next 8 days, listed above.'):'')+'<button type="button" class="btn" onclick="tpOpen()">Full calendar and syllabus</button></div></section>'}
+function tpSet(r){TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
+function tpShow(id){if(id){var e=$('tpx'+id);if(e)e.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
+function tpDraw(){var e=$('tplan');e.innerHTML=tpCard();e.hidden=!e.innerHTML}
+function tpOpen(id){$('amenu').hidden=true;$('acct').setAttribute('aria-expanded','false');show1('testcal');$('tcc').innerHTML=tpFull();tpShow(id)}
 /* ---------- Today and tomorrow strip (01-12-2026), option C: data comes with the strip call (r.cls) ---------- */
 var TDS={c:null,x:{},v:'stu',t:0};
 function tdsM(t){var a=String(t==null?'':t).split(':');return a.length>1?(+a[0])*60+(+a[1]):-1}
@@ -541,7 +572,7 @@ function tdsDraw(quiet){var e=$('tds');if(!e)return;if(quiet&&document.activeEle
 function tdsT(k){TDS.x[k]=!TDS.x[k];tdsDraw();var b=document.querySelector('#tds [data-tds="'+k+'"]');if(b)b.focus()}
 function tdsSet(r){TDS.c=r&&r.ok&&r.cls?Object.assign({got:Date.now()},r.cls):null;tdsDraw();if(!TDS.t)TDS.t=setInterval(function(){if(TDS.c&&$('tds'))tdsDraw(true)},60000)}
 TDS.v='stu';
-function loadHl(){$('hl').hidden=true;if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(function(r){var e=$('tds');tdsSet(r);if(e)e.hidden=!e.innerHTML;drawHl(r)},function(){})}
+function loadHl(){$('hl').hidden=true;$('tplan').hidden=true;tpSet(null);if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(function(r){var e=$('tds');tdsSet(r);if(e)e.hidden=!e.innerHTML;tpSet(r);drawHl(r);tpDraw()},function(){})}
 var STF={st:'',sj:'',q:''},STN={open:'Open now',up:'Not open yet',done:'Done',miss:'Missed'},STS={open:'●',up:'◷',done:'✓',miss:'✕'},SJN={physics:'Physics',chemistry:'Chemistry',maths:'Maths',mixed:'Physics · Chemistry · Maths'},SJC={physics:'P',chemistry:'C',maths:'M',mixed:'PCM'};
 function tStat(x){return x.state==='upcoming'?'up':x.state==='closed'?'miss':(x.used>=x.max&&!x.resume)?'done':'open'}
 function tOrder(a,b){var r={open:0,up:1,done:2,miss:3},ka=tStat(a.x),kb=tStat(b.x);if(r[ka]!==r[kb])return r[ka]-r[kb];if(ka==='open')return(a.x.closes||9e15)-(b.x.closes||9e15);if(ka==='up')return(a.x.opens||0)-(b.x.opens||0);return(b.x.closes||0)-(a.x.closes||0)}
@@ -653,7 +684,7 @@ function drawMyWeek(r){var cols=[],E=[],nT=0,nC=0,nI=0,nX=0,SC={};
  $('mwc').innerHTML=h;
  var w=document.querySelector('#mwc .tw'),g=document.querySelector('#mwc .ch .gtd');if(w&&g&&w.scrollWidth>w.clientWidth)w.scrollLeft=Math.max(0,g.getBoundingClientRect().left-w.getBoundingClientRect().left-document.querySelector('#mwc .ch .gs').offsetWidth)}   /* phone: open with today as the first visible day */
 $('mwb').onclick=function(){openMyWeek()};$('mwb2').onclick=function(){openMyWeek()};$('mwback').onclick=function(){load_back()};
-$('matb').onclick=openMyAtt;$('matb2').onclick=openMyAtt;$('matback').onclick=function(){load_back()};
+$('tcback').onclick=function(){show1('list');window.scrollTo(0,0)};$('matb').onclick=openMyAtt;$('matb2').onclick=openMyAtt;$('matback').onclick=function(){load_back()};
 $('acct').onclick=function(e){e.stopPropagation();var h=$('amenu').hidden;$('amenu').hidden=!h;$('acct').setAttribute('aria-expanded',h?'true':'false')};
 document.addEventListener('click',function(e){if(!$('amenu').hidden&&!$('amenu').contains(e.target)){$('amenu').hidden=true;$('acct').setAttribute('aria-expanded','false')}});
 $('chg').onclick=function(){$('amenu').hidden=true;$('chgbox').hidden=false;$('cmsg').textContent='';$('np').focus()};
