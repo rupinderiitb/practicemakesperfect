@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-role="student" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Adventure IIT - Student Portal</title>
+<!DOCTYPE html><html data-role="student" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Adventure IIT - Student Portal</title>
 <style>/* AIIT design tokens, Option A "Chalkboard", 25 Nov 2026. One file for every page. Light is the default; dark is a user choice (html[data-mode=dark]), saved per device by aiit_theme.js. Print is always light. Raw olive (--brand-accent) is for fills, lines and strips ONLY; olive text uses --brand-accent-text. */
 :root{--c-bg:#f3f5f0;--c-surface:#ffffff;--c-surface-2:#e9eee6;--c-border:#d3dccf;--c-border-strong:#7e8f81;--c-text:#1b2a1f;--c-text-muted:#55635a;--c-link:#1f6a2e;--c-focus:#7f8212;
 --brand-primary:#205c29;--brand-primary-hover:#18481f;--brand-on-primary:#ffffff;--brand-primary-soft:#e7f0e8;--brand-accent:#abae27;--brand-accent-text:#6b6e14;--on-solid:#ffffff;
@@ -193,6 +193,58 @@ body{color-scheme:light dark}
 .cards .kc.r{border-top:4px solid var(--st-ok)}.cards .kc.w{border-top:4px solid var(--st-err)}.cards .kc.p{border-top:4px solid var(--st-warn)}.cards .kc.u{border-top:4px solid var(--c-border-strong)}
 td.rR{color:var(--st-ok-text);font-weight:700}td.rW{color:var(--st-err-text);font-weight:700}td.rP{color:var(--st-warn-text);font-weight:700}td.rU{color:var(--c-text-muted)}
 #pdfbox{display:none}
+/* Student home with bottom tabs (phone) / side menu (>=1100px), design D (14-12-2026). Prefix sn (menu), hm (home), cg (calendar grid). */
+#snav{position:fixed;z-index:15;left:0;right:0;bottom:0;background:var(--c-surface);border-top:1px solid var(--c-border);padding-bottom:env(safe-area-inset-bottom)}#snav[hidden]{display:none}
+#snav ul{list-style:none;margin:0;padding:0;display:flex}#snav li{flex:1 1 0;min-width:0}#snav li.sn-wide{display:none}
+#snav button{font:inherit;width:100%;min-height:58px;padding:6px 2px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-top:3px solid transparent;background:transparent;color:var(--c-text-muted);cursor:pointer;position:relative;font-size:12px;line-height:1.2}
+#snav button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#snav button[aria-current=page]{border-top-color:var(--brand-primary);background:var(--brand-primary-soft);color:var(--brand-primary);font-weight:700}
+#snav .snl-w{display:none}
+#snav .snb{position:absolute;top:2px;left:calc(50% + 5px);font-size:11px;font-weight:700;font-style:normal;line-height:16px;border-radius:9px;padding:0 6px;background:var(--st-info);color:var(--on-solid);white-space:nowrap}
+#snav .snb.open{background:var(--st-err);color:var(--brand-on-primary)}#snav .snb.n{background:var(--c-surface-2);color:var(--c-text);border:1px solid var(--c-border-strong)}#snav .snb[hidden]{display:none}
+body.sn{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+@media(max-width:1099px){body.sn:has(#chgbox input:focus) #snav{display:none}}
+@media(min-width:1100px){body.sn{padding-bottom:0;padding-left:214px}
+#snav{top:14px;bottom:auto;left:14px;right:auto;width:190px;border:1px solid var(--c-border);border-radius:10px;overflow:hidden;padding:0}
+#snav ul{display:block}#snav li,#snav li.sn-wide{display:block}#snav li.sn-narrow{display:none}
+#snav button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:46px;padding:8px 10px;border-top:0;border-left:4px solid transparent;font-size:14.5px;color:var(--c-text);text-align:left}
+#snav button[aria-current=page]{border-left-color:var(--brand-primary)}#snav button:hover{background:var(--c-surface-2)}
+#snav .snl-n{display:none}#snav .snl-w{display:inline}#snav .snb{position:static;margin-left:auto}}
+.opc{border:2px solid var(--st-err);background:var(--st-err-soft,var(--c-surface));border-radius:12px;padding:10px 14px 12px;margin:0 0 12px}.opc .opk{margin:0;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--st-err-text)}.opc h3{margin:3px 0 2px;font-size:18px}.opc p{margin:0 0 8px;font-size:14px;color:var(--c-text-muted)}
+.opc .opgo{display:block;width:100%;min-height:48px;font-size:17px;font-weight:700;border:0;border-radius:8px;background:var(--st-err);color:var(--brand-on-primary);cursor:pointer}
+.opc .oplink{margin:6px 0 0}
+.lnk{font:inherit;font-size:14px;font-weight:600;background:none;border:0;color:var(--c-link);cursor:pointer;min-height:44px;padding:0 4px}
+#opstrip{display:flex;align-items:center;gap:10px;justify-content:space-between;border:2px solid var(--st-err);background:var(--st-err-soft,var(--c-surface));color:var(--st-err-text);border-radius:10px;padding:6px 10px;margin:8px 12px;font-size:14px;font-weight:700}#opstrip[hidden]{display:none}#opstrip span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#opstrip button{flex:none;min-height:44px;padding:0 16px;font:inherit;font-weight:700;border:0;border-radius:8px;background:var(--st-err);color:var(--brand-on-primary);cursor:pointer}
+.hmg{display:flex;flex-direction:column}.hm-r{display:contents}.hm-a{order:1}.hm-b{order:2}.hm-c{order:3}.hm-l{display:contents}
+@media(min-width:1100px){.hmg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}.hm-l,.hm-r{display:block;min-width:0}}
+.hm h3{margin:0 0 8px;font-size:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px}.hm h3 .sub{font-weight:400;font-size:13px;color:var(--c-text-muted);margin-right:auto}
+.hmbox{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;margin:0 0 14px;overflow:hidden}.hmpad{padding:10px 12px;font-size:14.5px}.hmpad small{display:block;color:var(--c-text-muted);font-size:13px}
+.hli{display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 12px;border-top:1px solid var(--c-border);padding:8px 12px 8px 0;line-height:1.35}.hli:first-child{border-top:0}
+.hli.td{background:var(--st-warn-soft)}
+.hli h4{margin:0;font-size:15px}.hli .hw{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{font-size:13px;color:var(--c-text-muted)}
+.hli .hk{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--st-warn-text);margin-right:6px}
+.hchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.hchips i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
+.hchips i.p{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.hchips i.c{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.hchips i.m{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.hn{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;line-height:20px;background:var(--c-surface-2);border:1px solid var(--c-border)}.hn.td{background:var(--st-warn);border-color:var(--st-warn);color:var(--on-solid)}.hn.tm{border-color:var(--st-warn);color:var(--st-warn-text);background:var(--st-warn-soft)}
+.hli .tpb{justify-self:start;margin-top:6px}
+.hmfoot{border-top:1px solid var(--c-border);padding:8px 12px}.hmfoot button{display:block;width:100%;min-height:44px}
+@media(max-width:1099px){.hli.later{display:none}}
+.cgbox{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;padding:10px 8px;margin:0 0 10px}.cgbox h3{margin:0 0 6px;font-size:15px}.cgbox h3 span{font-weight:400;font-size:13px;color:var(--c-text-muted);margin-left:8px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}.cg .cgh{text-align:center;font-size:11.5px;font-weight:700;color:var(--c-text-muted)}
+.cgd{font:inherit;min-width:0;min-height:48px;border:1px solid var(--c-border);border-radius:7px;background:var(--c-surface);color:var(--c-text);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;padding:3px 1px;font-size:14px;line-height:1.2;overflow:hidden}
+button.cgd{cursor:pointer;background:var(--brand-primary-soft);border-color:var(--brand-primary)}.cgd.tod{border:2px solid var(--c-text)}.cgd.past{color:var(--c-text-muted)}
+.cgd em{font-style:normal;font-size:10px;font-weight:800;border-radius:4px;padding:0 3px}.cgd .tg{background:var(--brand-primary);color:var(--brand-on-primary)}.cgd .nm{display:none}
+.cg3{display:none}
+@media(min-width:1100px){.cg3{display:contents}.cgbox .w2{display:none}.cgd{min-height:74px;align-items:flex-start;padding:5px 7px;text-align:left}.cgd .tg{display:none}.cgd .nm{display:block;font-size:11.5px;font-weight:700;color:var(--brand-primary);line-height:1.2}}
+@media(max-width:1099px){.cgbox .w3{display:none}}
+.tpsd summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;font-size:14px;color:var(--c-link)}.tpr.hit{outline:3px solid var(--brand-accent);outline-offset:-3px}
+.secp{margin:14px 18px}@media(max-width:520px){.secp{margin:0}}
+.morel{display:flex;flex-direction:column;gap:8px}.morel .btn{min-height:48px;text-align:left;width:100%}.morel .mr{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.lr .vs{margin:6px 0}
+@media(min-width:1100px){#tds .tdc-tm .tdl{display:flex!important}#tds .tdc-tm .tdmore{display:block!important}#tds .tdc-tm .tdsum{display:none!important}}
+.hm h3 .hn{margin-right:auto}
+#more .thm button{min-height:44px;min-width:64px}
 @media print{body>*{display:none!important}body>#pdfbox{display:block!important;padding:10px;font-size:13px}#pdfbox table{width:100%}}
 
 /* legend fix (desktop): side panel is a fixed frame; title and legend stay in view, only the number grid scrolls */
@@ -217,12 +269,7 @@ td.rR{color:var(--st-ok-text);font-weight:700}td.rW{color:var(--st-err-text);fon
 @media(max-width:800px){.eye{width:52px;min-width:48px}.eyewrap>input{min-height:48px}}
 .lhead{flex-wrap:wrap;justify-content:flex-start}.lhead>[data-themetoggle]{margin-left:auto}#list{margin:14px 18px}@media(max-width:520px){#list{margin:0}.lhead .aiit{display:none}}
 .lanote{background:var(--c-surface-2);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 12px;font-size:15px}.lanote[hidden]{display:none}
-.hl{margin:0 0 14px}.hl[hidden]{display:none}.hl h3{margin:0 0 8px}.hlg{display:flex;flex-wrap:wrap;gap:10px}
-.hli{flex:1 1 240px;max-width:420px;border:1px solid var(--c-border);border-left:6px solid var(--st-info);border-radius:10px;background:var(--st-info-soft);color:var(--st-info-text);padding:9px 12px;line-height:1.35}
-.hli.x{border-left-color:var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text)}
-.hli .hk{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-right:6px}.hli .hn{display:inline-block;font-size:11.5px;font-weight:800;background:var(--brand-accent);color:#1b1f05;border-radius:99px;padding:0 8px;margin-left:2px}
-.hli .hk{font-size:13px}.hli .hn.td{background:var(--st-warn);color:var(--on-solid,#fff)}.hli .hn.tm{background:transparent;color:inherit;border:1px solid currentColor}.hli.td{outline:2px solid var(--st-info);outline-offset:-1px}.hli.x.td{outline-color:var(--st-warn)}
-html[data-mode=dark] .hli{border-color:var(--st-info)}html[data-mode=dark] .hli.x{border-color:var(--st-warn)}.hlmore{margin:-4px 0 14px}
+.hl[hidden]{display:none}
 /* Test calendar (14-12-2026): card on the home page + full calendar with syllabus. Subject = letter + word + colour. */
 #tplan[hidden]{display:none}.tpc{background:var(--c-surface);border:1px solid var(--c-border);border-radius:10px;overflow:hidden;margin:0 0 14px}
 .tpc-h{background:var(--brand-primary-soft);border-bottom:3px solid var(--brand-accent);padding:8px 12px;margin:0;font-size:16px}.tpc-h span{font-weight:400;font-size:13px;color:var(--c-text-muted);margin-left:8px}
@@ -236,7 +283,6 @@ html[data-mode=dark] .hli{border-color:var(--st-info)}html[data-mode=dark] .hli.
 .tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
 .tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
 .tpb{display:block;margin-top:6px}
-.hli b{display:block;font-size:16px;margin:2px 0}.hli .hw{font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{opacity:.9;font-size:14px}
 .attrow{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 4px}.attc{background:var(--c-surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:150px}.attc b{display:block;font-size:24px;color:var(--acc)}.attc span{color:var(--mut);font-size:13.5px}
 .stp{display:inline-block;border-radius:10px;padding:1px 10px;font-size:13.5px;white-space:nowrap}.st-p{background:var(--att-present-bg);color:var(--att-present-fg)}.st-l{background:var(--att-late-bg);color:var(--att-late-fg)}.st-t{background:var(--att-toolate-bg);color:var(--att-toolate-fg)}.st-u{background:var(--att-unwell-bg);color:var(--att-unwell-fg)}.st-i{background:var(--att-informed-bg);color:var(--att-informed-fg)}.st-n{background:var(--att-notinformed-bg);color:var(--att-notinformed-fg)}
 #myatt .tw{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:60vh}#myatt .rl{margin:0}
@@ -344,18 +390,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div id="fbox" hidden style="margin-top:10px;padding:12px;border:1px solid var(--ln,var(--c-border-strong));border-radius:10px"><div style="margin-bottom:8px">Type your student ID above and press the button. Your teacher will be told and will give you a temporary PIN. Sign in with it and choose your own PIN or password.</div><button class="btn pri" id="fgo">Tell my teacher</button> <button class="btn" id="fcancel">Cancel</button><div id="fmsg" role="status" style="margin-top:8px"></div></div>
 </div>
 
+<nav id="snav" aria-label="Menu" hidden><ul><li><button type="button" data-k="ov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></button></li><li><button type="button" data-k="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"/></svg><span class="snl-n">Calendar</span><span class="snl-w">Test calendar</span><em class="snb" id="snb-cal" hidden></em></button></li><li><button type="button" data-k="ts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg><span class="snl-n">Tests</span><span class="snl-w">My tests</span><em class="snb" id="snb-ts" hidden></em></button></li><li><button type="button" data-k="wk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></svg><span>My week</span></button></li><li class="sn-wide"><button type="button" data-k="at"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><span>My attendance</span></button></li><li class="sn-narrow"><button type="button" data-k="more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>More</span></button></li><li class="sn-wide"><button type="button" data-k="more"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>My account</span></button></li></ul></nav>
+<div id="opstrip" hidden><span></span><button type="button">Start</button></div>
+
 <div id="list" class="panel" hidden style="max-width:none">
 <div class="lhead"><button class="acct" id="acct" aria-haspopup="true" aria-expanded="false"><span class="av" id="av"></span><span class="nm" id="anm"></span><span aria-hidden="true">&#9662;</span></button><span data-themetoggle class="lhtog"></span>
 <div class="amenu" id="amenu" hidden><div class="who2"><b id="who"></b><span id="who2"></span></div><button id="mwb">My week</button><button id="matb">My attendance</button><button id="chg">Change my PIN / password</button><button id="out">Sign out</button></div><img class="aiit" data-v="d" alt="Adventure IIT"></div>
 <div class="chgcard" id="chgbox" hidden><div class="f"><label for="np">New PIN or password (4 to 40 characters)</label><input id="np" type="password" autocomplete="new-password"></div>
 <div class="f"><label for="np2">Type it again</label><input id="np2" type="password" autocomplete="new-password"></div>
 <button class="btn pri" id="chgok">Save new password</button> <button class="btn" id="chgcancel">Cancel</button> <span class="err" id="cmsg"></span></div>
-<div class="hello" id="hello"></div><div class="lanote" id="lanote" hidden></div><div id="tds" hidden></div><div class="hl" id="hl" hidden></div><div id="tplan" hidden></div><p style="margin:0 0 10px"><button class="btn" id="mwb2">My week</button> <button class="btn" id="matb2">My attendance</button></p><div id="lnote" class="err"></div><h3>Online tests for you</h3><div id="up"></div><h3>Past online tests</h3><div id="tbl"></div></div>
+<div class="hello" id="hello"></div><div id="opcard" hidden></div><div class="lanote" id="lanote" hidden></div>
+<div class="hmg hm"><div class="hm-l"><div class="hm-a"><div id="tds" hidden></div></div><div class="hm-c"><div id="hmon"></div><div id="hmres"></div></div></div><div class="hm-r"><div class="hm-b"><div class="hl" id="hl" hidden></div></div></div></div></div>
 
-<div id="myweek" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="mwback">&larr; Back to my tests</button></p><div id="mwc"></div></div>
+<div id="tests" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My tests</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="lnote" class="err"></div><h3>Online tests for you</h3><div id="up"></div><h3>Past online tests</h3><div id="tbl"></div></div>
 
-<div id="testcal" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">Test calendar</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn tpb" id="tcback">&larr; Back to my tests</button></p><div id="tcc"></div></div>
-<div id="myatt" class="panel" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My attendance</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><p><button class="btn" id="matback">&larr; Back to my tests</button></p><div id="matt"></div></div>
+<div id="more" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">More</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div class="morel"><button class="btn" id="matb2" type="button">My attendance</button><button class="btn" id="chg2" type="button">Change my PIN / password</button><div class="mr"><b>Light or dark screen</b><span data-themetoggle></span></div><button class="btn" id="out2" type="button">Sign out</button></div></div>
+
+<div id="myweek" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="mwc"></div></div>
+
+<div id="testcal" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">Test calendar</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="tcc"></div></div>
+<div id="myatt" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My attendance</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="matt"></div></div>
 
 <div id="rules" class="panel" hidden><div class="lgrow"><h2 id="rtitle" style="margin:0"></h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div style="color:var(--mut);margin-bottom:6px" id="rmeta"></div>
 <div class="rules" id="rmk" hidden><b>Marking scheme</b><ul id="rmklist"></ul></div>
@@ -486,8 +540,41 @@ function fmt(sec){sec=Math.max(0,Math.round(sec));var h=Math.floor(sec/3600),m=M
 document.head.insertAdjacentHTML('beforeend',RV.mapCss);
 function api(body,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||30000);return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac.signal}).then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
 function modal(title,msg,btns,warn){$('mt').textContent=title;$('mp').textContent=msg;$('mbox').className='mb'+(warn?' warn':'');var row=$('mrow');row.innerHTML='';btns.forEach(function(b){var x=document.createElement('button');x.className='btn '+(b.pri?'pri':'');x.textContent=b.t;x.onclick=function(){$('modal').hidden=true;if(b.f)b.f()};row.appendChild(x)});$('modal').hidden=false}
-function show1(id){['login','list','testcal','myatt','myweek','rules','exam','wait','done'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme=''}
+function show1(id){['login','list','tests','testcal','myatt','myweek','more','rules','exam','wait','done'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme='';navSync(id)}
 var F=function(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'-'};
+
+/* ---------- menu (14-12-2026): bottom tabs on a phone, side menu on a laptop ---------- */
+var SEC={list:'ov',testcal:'cal',tests:'ts',myweek:'wk',myatt:'at',more:'more'},ATTS=[],SID='',CURK='ov',WANT=(location.hash||'').slice(1);
+function navSync(id){var k=SEC[id],n=$('snav'),on=!!k&&!!CRED&&!FORCED;n.hidden=!on;document.body.classList.toggle('sn',on);
+ if(k){CURK=k;var b=n.querySelectorAll('button');for(var i=0;i<b.length;i++){var c=b[i].getAttribute('data-k'),is=c===k||(k==='at'&&c==='more'&&b[i].parentNode.className==='sn-narrow');if(is)b[i].setAttribute('aria-current','page');else b[i].removeAttribute('aria-current')}
+  try{var h=k==='ov'?location.pathname+location.search:'#'+k;if((location.hash.slice(1)||'ov')!==k)history[PUSH?'pushState':'replaceState'](null,'',h)}catch(e){}}
+ opStrip(id)}
+var PUSH=false;
+function snGo(k,replace){if(!CRED)return;if(FORCED)k='ov';$('amenu').hidden=true;$('acct').setAttribute('aria-expanded','false');PUSH=!replace;
+ if(k==='wk')openMyWeek();else if(k==='at')openMyAtt();else if(k==='cal'){show1('testcal');$('tcc').innerHTML=HLR?tpFull():'<p>Loading...</p>';window.scrollTo(0,0)}
+ else if(k==='ts'){show1('tests');seeResults();window.scrollTo(0,0)}else if(k==='more'){show1('more');window.scrollTo(0,0)}else{show1('list');window.scrollTo(0,0)}
+ PUSH=false}
+/* the phone's Back button moves between sections; while a test is running, locked or just submitted it changes nothing */
+window.addEventListener('popstate',function(){if(!CRED||!$('exam').hidden||!$('wait').hidden||!$('done').hidden||!$('login').hidden)return;var k=location.hash.slice(1)||'ov';if(!/^(ov|cal|ts|wk|at|more)$/.test(k))k='ov';snGo(k,true)});
+function openTests(){return(window.TESTS||[]).filter(function(x){return tStat(x)==='open'})}
+function openNow(){return openTests().sort(function(a,b){return(b.resume?1:0)-(a.resume?1:0)||(a.closes||9e15)-(b.closes||9e15)})}
+function resKey(){return'aiit_res_seen_'+SID}
+function newRes(){if(!ATTS.length)return false;var v='';try{v=localStorage.getItem(resKey())||''}catch(e){}return v!==String(ATTS[0].attemptId)}
+function seeResults(){if(!ATTS.length)return;try{localStorage.setItem(resKey(),String(ATTS[0].attemptId))}catch(e){}navBadges()}
+function badge(k,text,cls){var e=$('snb-'+k);e.textContent=text;e.className='snb'+(cls?' '+cls:'');e.hidden=!text}
+function navBadges(){var n=HLR?tpTests().length:0;badge('cal',n?String(n):'','n');var o=openNow().length;badge('ts',o?'Open':newRes()?'New':'',o?'open':'')}
+function opStrip(id){var e=$('opstrip'),o=openNow();var on=!!CRED&&!FORCED&&!!o.length&&!!SEC[id]&&id!=='list'&&id!=='tests';e.hidden=!on;if(!on)return;
+ e.querySelector('span').textContent='Open now: '+o[0].title;var b=e.querySelector('button');b.textContent=o[0].resume?'Resume':'Start';b.onclick=function(){showRules(o[0])}}
+function leftT(ms){var m=Math.max(0,Math.round(ms/60000));if(m<60)return m+' min';var h=Math.floor(m/60);if(h<24)return h+' h '+(m%60)+' min';var d=Math.floor(h/24);return d+(d>1?' days ':' day ')+(h%24)+' h'}
+/* home: the red card for an open test, else one line about online tests, and the latest result */
+function homeTests(){var o=openNow(),c=$('opcard'),now=Date.now();
+ if(o.length){var x=o[0];c.innerHTML='<section class="opc" aria-label="Test open now"><p class="opk">\u25cf OPEN NOW \u00b7 SIT IT NOW</p><h3>'+esc(x.title)+'</h3><p>'+[x.kind?esc(x.kind):'',x.durationMin?esc(x.durationMin)+' min':'',x.closes?'closes in '+leftT(x.closes-now)+' ('+F(x.closes)+')':''].filter(function(z){return z}).join(' \u00b7 ')+'</p><button type="button" class="opgo" id="opgo">'+(x.resume?'Resume test':'Start test')+' &rsaquo;</button>'+(o.length>1?'<p class="oplink"><button type="button" class="lnk" onclick="snGo(\'ts\')">'+(o.length-1)+' more open test'+(o.length>2?'s':'')+' &rsaquo;</button></p>':'')+'</section>';c.hidden=false;$('opgo').onclick=function(){showRules(x)}}
+ else{c.hidden=true;c.innerHTML=''}
+ var up=(window.TESTS||[]).filter(function(t){return t.state==='upcoming'&&t.opens}).sort(function(a,b){return a.opens-b.opens})[0];
+ $('hmon').innerHTML='<h3>Online tests<button type="button" class="lnk" onclick="snGo(\'ts\')">All &rsaquo;</button></h3><div class="hmbox"><div class="hmpad"><b>'+(o.length?o.length+' open now':'None open now')+'</b>'+(up?'<small>Next: '+esc(up.title)+', opens '+F(up.opens)+'</small>':'')+'</div></div>';
+ var a=ATTS[0];$('hmres').innerHTML=a?'<h3>Latest result'+(newRes()?' <span class="hn tm">New</span>':'')+'<button type="button" class="lnk" onclick="snGo(\'ts\')">All results &rsaquo;</button></h3><div class="hmbox"><div class="hmpad lr"><b>'+esc(a.title)+'</b><small>'+esc(dmyS(a.date)||a.date)+'</small><b>'+esc(a.score)+' / '+esc(a.max)+'</b>'+vsBar(a)+'<small>'+(a.released?'Full paper is ready under My tests.':'Answers open about '+(a.releaseAt>1e11?esc(F(a.releaseAt)):'later'))+'</small></div></div>':'';
+ navBadges()}
+[].forEach.call(document.querySelectorAll('#snav button'),function(b){b.onclick=function(){snGo(b.getAttribute('data-k'))}});
 
 /* ---------- sign in and Tests list ---------- */
 (function(){var sv=LS.get();if(sv&&sv.token&&!sv.done){$('resumebox').hidden=false;$('resumeinfo').textContent=(sv.title||'')+(sv.name?' - '+sv.name:'');$('sid').value=sv.sid||''}
@@ -496,29 +583,35 @@ var F=function(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',
 /* warm-up: while the student types the ID and password, wake the server and open the connection in the background (no data is read) */
 (function(){try{var c=SS.get();if(!(c&&c.sid&&c.pin))fetch(CFG.api+'?a=ping&_='+Date.now(),{cache:'no-store'}).catch(function(){})}catch(e){}})();
 /* refresh while signed in: the name is known (kept for this tab only), so the page greets the student at once and shows grey placeholders until the real list arrives */
-function showLoading(c){show1('list');var nm=c.name||'',first=nm.split(/\s+/)[0];$('who').textContent=nm;$('who2').textContent=c.sid;$('anm').textContent=nm;$('av').textContent=(nm||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();$('hello').innerHTML='Welcome back, <b>'+esc(first||'there')+'</b>! <span style="color:var(--mut)">Loading your tests...</span>';$('up').innerHTML='<div class="skel"></div><div class="skel"></div>';$('tbl').innerHTML='<div class="skel"></div>'}
+function showLoading(c){show1('list');var nm=c.name||'',first=nm.split(/\s+/)[0];$('who').textContent=nm;$('who2').textContent=c.sid;$('anm').textContent=nm;$('av').textContent=(nm||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();$('hello').innerHTML='Welcome back, <b>'+esc(first||'there')+'</b>! <span style="color:var(--mut)">Loading your tests...</span>';$('up').innerHTML='<div class="skel"></div><div class="skel"></div>';$('tbl').innerHTML='<div class="skel"></div>';$('opcard').hidden=true;$('hmres').innerHTML='';$('hmon').innerHTML='<div class="skel"></div>'}
 function load(){var le=$('lerr');le.className='err busy';le.innerHTML='<span class="spin"></span>Welcome! Checking your ID...';$('go').disabled=true;
  var sid=$('sid').value.trim(),pin=$('pin').value;
  return api({a:'myresults',sid:sid,pin:pin.trim()},30000).then(function(r){$('go').disabled=false;le.className='err';
   if(!r.ok){$('lerr').textContent=r.message||'Could not sign in.';return}
-  CRED={sid:sid,pin:pin.trim(),name:r.student.name};SS.set(CRED);$('lerr').textContent='';$('pin').value='';renderList(r)},
+  CRED={sid:sid,pin:pin.trim(),name:r.student.name};WANT='';SS.set(CRED);$('lerr').textContent='';$('pin').value='';renderList(r)},
  function(){$('go').disabled=false;le.className='err';$('lerr').textContent='Could not reach the server. Check your internet and try again.'})}
 function vsBar(a){var mx=Number(a.max);if(!(mx>0))return'';var me=Math.max(0,Math.min(100,100*Number(a.score)/mx)),av=a.avgPct;
  return'<div class="vs"><div class="vsb"><i style="width:'+me+'%"></i>'+(av!=null?'<u style="left:'+Math.max(0,Math.min(99,av))+'%" title="Batch average"></u>':'')+'</div><small>You '+Math.round(me)+'%'+(av!=null?' &middot; batch average '+Math.round(av)+'%':'')+'</small></div>'}
-function hello(name,tests){var now=Date.now(),first=(name||'').split(/\s+/)[0],op=tests.filter(function(x){return x.state==='open'&&!(x.used>=x.max&&!x.resume)}),up=tests.filter(function(x){return x.state==='upcoming'&&x.opens}).sort(function(a,b){return a.opens-b.opens}),t='';
- function left(ms){var m=Math.round(ms/60000);if(m<60)return m+' min';var h=Math.floor(m/60);if(h<24)return h+' h '+(m%60)+' min';var d=Math.floor(h/24);return d+(d>1?' days ':' day ')+(h%24)+' h'}
- if(op.length)t='<span class="nx"><b>Open now:</b> '+esc(op[0].title)+(op.length>1?' and '+(op.length-1)+' more':'')+(op[0].closes?' &middot; closes in '+left(op[0].closes-now):'')+'</span>';
- else if(up.length)t='<span class="nx"><b>Next test:</b> '+esc(up[0].title)+' &middot; opens in '+left(up[0].opens-now)+' ('+F(up[0].opens)+')</span>';
- else t='<span class="nx">No test is open right now.</span>';
- $('hello').innerHTML='Hi <b>'+esc(first||'there')+'</b>!'+t}
+function hello(name){var first=(name||'').split(/\s+/)[0],d=new Date();
+ $('hello').innerHTML='Hi <b>'+esc(first||'there')+'</b> \u00b7 '+['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]}
 var FORCED=false;
 function hlDay(k){var d=new Date(k+'T00:00:00Z');return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()]+' '+(+k.slice(8,10))+' '+MON[+k.slice(5,7)-1]}
 function h12(t){var m=/^(\d{1,2}):(\d\d)$/.exec(String(t||'').trim());if(!m)return String(t||'');var h=+m[1];return(h%12||12)+':'+m[2]+' '+(h<12?'am':'pm')}
 function hlWhen(s,e){return s?h12(s)+(e?' \u2013 '+h12(e):''):''}
 function hlRel(k,t){return k===t?'Today':k===mwAdd(t,1)?'Tomorrow':''}
-function drawHl(r){var b=$('hl');if(!r||!r.ok||!r.items||!r.items.length){b.hidden=true;b.innerHTML='';return}
- b.innerHTML='<h3>Coming up</h3><div class="hlg" role="list">'+r.items.map(function(x){var t=x.kind==='test',ttl=t?(x.title||tLbl(x.testName)):(x.subject||'Class'),sub=t?[x.subject,x.topic].filter(function(z){return z}).join(' \u00b7 '):[x.topic,x.teacher?'with '+x.teacher:''].filter(function(z){return z}).join(' \u00b7 '),rel=hlRel(x.date,r.today);
-  return'<div role="listitem" class="hli'+(t?'':' x')+(rel==='Today'?' td':'')+'"><span class="hk">'+(t?'Test':'Extra class')+'</span>'+(rel?'<span class="hn '+(rel==='Today'?'td':'tm')+'">'+rel+'</span>':'')+'<b>'+esc(ttl)+'</b><span class="hw">'+esc(hlDay(x.date))+(x.start?' \u00b7 '+esc(hlWhen(x.start,x.end)):t?' \u00b7 Time not set':'')+'</span>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+(x.plan&&tpHasSyl(x.plan)?'<button type="button" class="btn tpb" onclick="tpOpen('+x.plan+')">Syllabus &rsaquo;</button>':'')+'</div>'}).join('')+'</div>';b.hidden=false}
+var HLR=null;   /* the last strip answer: tests and extra classes of the next 8 days, plus the planned tests */
+function dLeft(k,t){var n=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse(t+'T00:00:00Z'))/86400000);return n===0?'Today':n===1?'Tomorrow':'in '+n+' days'}
+function hmRows(r){if(!r||!r.ok)return[];var L=(r.items||[]).map(function(x){return{x:x,date:x.date,start:x.start,end:x.end,test:x.kind==='test',pl:x.plan?tpGet(x.plan):null,id:x.plan||0}});
+ TP.list.forEach(function(p){if(!p.inStrip)L.push({x:null,date:p.date,start:p.start,end:p.end,test:true,pl:p,id:p.id})});
+ return L.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:tdsM(a.start)-tdsM(b.start)})}
+function hmName(o){var x=o.x;if(o.test&&o.pl)return o.pl.test;return x?(x.kind==='test'?(x.title||tLbl(x.testName)):(x.subject||'Class')):o.pl.test}
+function hmRow(o,today,later){var x=o.x,d=new Date(o.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=MON[d.getUTCMonth()],rel=dLeft(o.date,today),p=o.pl,
+  sub=!x?'':(o.test?[x.subject,x.topic]:[x.topic,x.teacher?'with '+x.teacher:'']).filter(function(z){return z}).join(' \u00b7 ');
+ var chips=p?[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].filter(function(s){return p[s[0]]}).map(function(s){return'<i class="'+s[0]+'" title="'+s[2]+'">'+s[1]+'</i>'}).join(''):'';
+ return'<div role="listitem" class="hli'+(o.test?'':' x')+(rel==='Today'?' td':'')+(later?' later':'')+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div>'+(o.test?'':'<span class="hk">Extra class</span>')+'<h4>'+esc(hmName(o))+'</h4><div class="hw">'+dw+' '+d.getUTCDate()+' '+mo+' \u00b7 '+(o.start?esc(hlWhen(o.start,o.end)):'Time not set')+'</div>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'<div class="hchips">'+chips+'<span class="hn'+(rel==='Today'?' td':rel==='Tomorrow'?' tm':'')+'">'+rel+'</span></div>'+(o.id&&tpHasSyl(o.id)?'<button type="button" class="btn tpb" onclick="tpOpen('+o.id+')">Syllabus &rsaquo;</button>':'')+'</div></div>'}
+function drawHl(r){var b=$('hl');HLR=r;var L=hmRows(r);navBadges();if(!L.length){b.hidden=true;b.innerHTML='';return}
+ var n=0,x=false,wk=(r.items||[]).filter(function(i){return i.kind==='test'}).length,h=L.map(function(o){var later=false;if(o.test){n++;later=n>3}else x=true;return hmRow(o,r.today,later)}).join('');
+ b.innerHTML='<h3>'+(x?'Coming up':'Next tests')+(wk?'<span class="sub">'+wk+' test'+(wk>1?'s':'')+' in the next 8 days</span>':'')+'</h3><div class="hmbox"><div role="list">'+h+'</div>'+(TP.list.length?'<div class="hmfoot"><button type="button" class="btn" id="hmcal" onclick="snGo(\'cal\')">Full calendar and syllabus &rsaquo;</button></div>':'')+'</div>';b.hidden=false}
 /* ---------- Test calendar (14-12-2026): data comes with the strip call (r.plan) ---------- */
 var TP={list:[],today:''};
 function tpAdd(k,n){var d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
@@ -527,15 +620,24 @@ function tpMon(k){return tpAdd(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7))}
 function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===tpAdd(w,7)?'Next week \u00b7 ':'';return s+tpDmy(mon)+' to '+tpDmy(tpAdd(mon,6))}
 function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+'</span></div>':''}).join('')}
 function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
-function tpRow(x,full){var d=new Date(x.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
- return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(full?tpSyl(x):'')+'</div></div>'}
-function tpFull(){var w='',h='';TP.list.forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
-function tpCard(){var L=TP.list;if(!L.length)return'';var later=L.filter(function(x){return!x.inStrip}),N=5,shown=later.slice(0,N);
- return'<section class="tpc" aria-label="Test calendar"><h3 class="tpc-h">Test calendar<span>up to '+tpDmy(L[L.length-1].date)+'</span></h3>'+shown.map(function(x){return tpRow(x,false)}).join('')+'<div class="tpf">'+(later.length>N?'And '+(later.length-N)+' more. ':'')+(L.length>later.length?(later.length?'Tests of the next 8 days are listed above.':'All planned tests are in the next 8 days, listed above.'):'')+'<button type="button" class="btn" onclick="tpOpen()">Full calendar and syllabus</button></div></section>'}
+function tpGet(id){return TP.list.filter(function(x){return x.id===id})[0]||null}
+/* one row of the calendar page: a planned test, or a timetable test of the next 8 days that is not in the plan */
+function tpRow(o){var x=o.pl,d=new Date(o.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=MON[d.getUTCMonth()],syl=x?tpSyl(x):'',open=window.matchMedia&&matchMedia('(min-width:1100px)').matches;
+ return'<div class="tpr" data-day="'+o.date+'"'+(o.id?' id="tpx'+o.id+'"':'')+'><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x?x.test:hmName(o))+'</h4><div class="tpw">'+dw+' '+tpDmy(o.date)+' \u00b7 '+(o.start?esc(hlWhen(o.start,o.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x&&x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(syl?'<details class="tpsd"'+(open?' open':'')+'><summary>Syllabus</summary>'+syl+'</details>':'')+'</div></div>'}
+function tpTests(){return hmRows(HLR).filter(function(o){return o.test})}
+function tpGrid(L){var mon=tpMon(TP.today),by={};L.forEach(function(o){(by[o.date]=by[o.date]||[]).push(o)});
+ var h=['Mo','Tu','We','Th','Fr','Sa','Su'].map(function(z){return'<div class="cgh">'+z+'</div>'}).join('');
+ function cell(i){var k=tpAdd(mon,i),n=+k.slice(8,10),t=by[k],cls='cgd'+(k===TP.today?' tod':'')+(k<TP.today?' past':''),lab=(n===1?n+' '+MON[+k.slice(5,7)-1]:n);
+  if(!t)return'<div class="'+cls+'"><span>'+lab+'</span>'+(k===TP.today?'<em>TODAY</em>':'')+'</div>';
+  return'<button type="button" class="'+cls+'" onclick="tpDay(\''+k+'\')" aria-label="'+tpDmy(k)+': '+esc(t.map(hmName).join(', '))+'"><span>'+lab+'</span><em class="tg">TEST</em><span class="nm">'+t.map(function(o){return esc(hmName(o))}).join('<br>')+'</span></button>'}
+ var two='',third='';for(var i=0;i<14;i++)two+=cell(i);for(var j=14;j<21;j++)third+=cell(j);
+ return'<section class="cgbox" aria-label="Test days"><h3><span style="margin:0;font:inherit;color:inherit"><b class="w2">Next 2 weeks</b><b class="w3">Next 3 weeks</b></span><span>tap a test day</span></h3><div class="cg">'+h+two+'<div class="cg3">'+third+'</div></div></section>'}
+function tpDay(k){var e=document.querySelectorAll('#tcc .tpr'),first=null;for(var i=0;i<e.length;i++){var on=e[i].getAttribute('data-day')===k;e[i].classList.toggle('hit',on);if(on){if(!first)first=e[i];var d=e[i].querySelector('details');if(d)d.open=true}}if(first)first.scrollIntoView({block:'start'})}
+function tpFull(){var L=tpTests();if(!L.length)return'<p>No tests are planned right now.</p>';var w='',h='';L.forEach(function(o){var m=tpMon(o.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(o)});return tpGrid(L)+'<div class="tpc">'+h+'</div>'}
 function tpSet(r){TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
-function tpShow(id){if(id){var e=$('tpx'+id);if(e)e.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
-function tpDraw(){var e=$('tplan');e.innerHTML=tpCard();e.hidden=!e.innerHTML}
-function tpOpen(id){$('amenu').hidden=true;$('acct').setAttribute('aria-expanded','false');show1('testcal');$('tcc').innerHTML=tpFull();tpShow(id)}
+function tpShow(id){var e=id?$('tpx'+id):null;if(e){var d=e.querySelector('details');if(d)d.open=true;e.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
+function tpDraw(){if(!$('testcal').hidden)$('tcc').innerHTML=tpFull()}
+function tpOpen(id){snGo('cal');tpShow(id)}
 /* ---------- Today and tomorrow strip (01-12-2026), option C: data comes with the strip call (r.cls) ---------- */
 var TDS={c:null,x:{},v:'stu',t:0};
 function tdsM(t){var a=String(t==null?'':t).split(':');return a.length>1?(+a[0])*60+(+a[1]):-1}
@@ -572,7 +674,7 @@ function tdsDraw(quiet){var e=$('tds');if(!e)return;if(quiet&&document.activeEle
 function tdsT(k){TDS.x[k]=!TDS.x[k];tdsDraw();var b=document.querySelector('#tds [data-tds="'+k+'"]');if(b)b.focus()}
 function tdsSet(r){TDS.c=r&&r.ok&&r.cls?Object.assign({got:Date.now()},r.cls):null;tdsDraw();if(!TDS.t)TDS.t=setInterval(function(){if(TDS.c&&$('tds'))tdsDraw(true)},60000)}
 TDS.v='stu';
-function loadHl(){$('hl').hidden=true;$('tplan').hidden=true;tpSet(null);if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(function(r){var e=$('tds');tdsSet(r);if(e)e.hidden=!e.innerHTML;tpSet(r);drawHl(r);tpDraw()},function(){})}
+function loadHl(){$('hl').hidden=true;tpSet(null);tdsSet(null);HLR=null;navBadges();if(!CRED)return;api({a:'myhl',sid:CRED.sid,pin:CRED.pin},30000).then(function(r){var e=$('tds');tdsSet(r);if(e)e.hidden=!e.innerHTML;tpSet(r);drawHl(r);tpDraw()},function(){if(!$('testcal').hidden)$('tcc').innerHTML='<p class="err">Could not load the test calendar. Check your internet and reload the page.</p>'})}
 var STF={st:'',sj:'',q:''},STN={open:'Open now',up:'Not open yet',done:'Done',miss:'Missed'},STS={open:'●',up:'◷',done:'✓',miss:'✕'},SJN={physics:'Physics',chemistry:'Chemistry',maths:'Maths',mixed:'Physics · Chemistry · Maths'},SJC={physics:'P',chemistry:'C',maths:'M',mixed:'PCM'};
 function tStat(x){return x.state==='upcoming'?'up':x.state==='closed'?'miss':(x.used>=x.max&&!x.resume)?'done':'open'}
 function tOrder(a,b){var r={open:0,up:1,done:2,miss:3},ka=tStat(a.x),kb=tStat(b.x);if(r[ka]!==r[kb])return r[ka]-r[kb];if(ka==='open')return(a.x.closes||9e15)-(b.x.closes||9e15);if(ka==='up')return(a.x.opens||0)-(b.x.opens||0);return(b.x.closes||0)-(a.x.closes||0)}
@@ -600,10 +702,11 @@ function drawTests(){var tests=window.TESTS||[],box=$('up');if(!tests.length){bo
  box.innerHTML=h;[].forEach.call(box.querySelectorAll('.sb'),function(b){b.onclick=function(){showRules(window.TESTS[+b.dataset.i])}});
  var q=$('tq');if(q)q.oninput=function(){var v=q.value,p=q.selectionStart;STF.q=v;drawTests();var n=$('tq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
 function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
- if(r.mustChange){FORCED=true;$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false}
+ if(r.mustChange){FORCED=true;navSync('list');$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false;navSync('list')}
  $('who').textContent=r.student.name;$('who2').textContent=r.student.sid+' · '+r.student.batch;$('anm').textContent=r.student.name;$('av').textContent=(r.student.name||'?').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
- var tests=r.tests||[],uh='';window.TESTS=tests;hello(r.student.name,tests);$('lanote').hidden=!r.longAbsence;$('lanote').textContent=r.longAbsence||'';
+ var tests=r.tests||[],uh='';window.TESTS=tests;ATTS=r.attempts||[];SID=String(r.student.sid);hello(r.student.name);homeTests();$('lanote').hidden=!r.longAbsence;$('lanote').textContent=r.longAbsence||'';
   STF={st:'',sj:'',q:''};drawTests();
+ if(!FORCED&&WANT){var w=WANT;WANT='';snGo(w,true)}
  if(!r.attempts.length){$('tbl').innerHTML='<p>No submitted tests yet.</p>';return}
  var h='<table class="rl"><tr><th>Date</th><th>Test</th><th>Attempt</th><th>Score</th><th></th></tr>';
  r.attempts.forEach(function(a){h+='<tr class="'+(a.theme?'th-'+a.theme:'')+'"><td>'+esc(a.date)+'</td><td>'+esc(a.title)+(a.series?'<br><small>'+esc(a.series)+'</small>':'')+'</td><td>'+esc(a.attemptNo)+'</td><td>'+esc(a.score)+' / '+esc(a.max)+vsBar(a)+'</td><td>'+(a.released?'<button class="btn pri dl" data-id="'+esc(a.attemptId)+'">Download full paper (PDF)</button>':'<small>Answers open about '+(a.releaseAt>1e11?esc(new Date(a.releaseAt).toLocaleString()):'later')+'</small>')+'</td></tr>'});
@@ -683,8 +786,9 @@ function drawMyWeek(r){var cols=[],E=[],nT=0,nC=0,nI=0,nX=0,SC={};
  if(!E.length)h+='<div class="tw"><p class="mwnone">Nothing is scheduled for you this week.</p></div>';else{var dn=new Date(),dk=dn.getFullYear()+'-'+('0'+(dn.getMonth()+1)).slice(-2)+'-'+('0'+dn.getDate()).slice(-2);h+=mwCal(cols,E,{today:r.today,now:MW.now!=null?MW.now:dk===r.today?dn.getHours()*60+dn.getMinutes():null})}
  $('mwc').innerHTML=h;
  var w=document.querySelector('#mwc .tw'),g=document.querySelector('#mwc .ch .gtd');if(w&&g&&w.scrollWidth>w.clientWidth)w.scrollLeft=Math.max(0,g.getBoundingClientRect().left-w.getBoundingClientRect().left-document.querySelector('#mwc .ch .gs').offsetWidth)}   /* phone: open with today as the first visible day */
-$('mwb').onclick=function(){openMyWeek()};$('mwb2').onclick=function(){openMyWeek()};$('mwback').onclick=function(){load_back()};
-$('tcback').onclick=function(){show1('list');window.scrollTo(0,0)};$('matb').onclick=openMyAtt;$('matb2').onclick=openMyAtt;$('matback').onclick=function(){load_back()};
+$('mwb').onclick=function(){snGo('wk')};
+$('chg2').onclick=function(){snGo('ov');$('chg').click()};$('out2').onclick=function(){$('out').click()};
+$('matb').onclick=$('matb2').onclick=function(){snGo('at')};
 $('acct').onclick=function(e){e.stopPropagation();var h=$('amenu').hidden;$('amenu').hidden=!h;$('acct').setAttribute('aria-expanded',h?'true':'false')};
 document.addEventListener('click',function(e){if(!$('amenu').hidden&&!$('amenu').contains(e.target)){$('amenu').hidden=true;$('acct').setAttribute('aria-expanded','false')}});
 $('chg').onclick=function(){$('amenu').hidden=true;$('chgbox').hidden=false;$('cmsg').textContent='';$('np').focus()};
@@ -703,7 +807,7 @@ $('fcancel').onclick=function(){$('fbox').hidden=true};
 $('fgo').onclick=function(){var s=$('sid').value.trim(),m=$('fmsg');if(!s){m.textContent='Type your student ID in the box above first.';return}
  $('fgo').disabled=true;m.textContent='Sending...';api({a:'forgot',sid:s},30000).then(function(r){$('fgo').disabled=false;m.textContent=r.message||'Done.'},function(){$('fgo').disabled=false;m.textContent='Could not reach the server. Try again.'})};
 $('go').onclick=load;$('pin').onkeydown=$('sid').onkeydown=function(e){if(e.key==='Enter')load()};
-$('out').onclick=function(){CRED=null;SS.del();$('pin').value='';show1('login');$('pdfbox').innerHTML=''};
+$('out').onclick=function(){CRED=null;ATTS=[];SID='';HLR=null;window.TESTS=[];tdsSet(null);$('hl').innerHTML=$('tcc').innerHTML=$('hmres').innerHTML='';WANT='';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}SS.del();$('pin').value='';show1('login');$('pdfbox').innerHTML=''};
 
 /* ---------- rules screen, then the test starts ---------- */
 function rulesFor(strict,t){var h='<li>The paper opens when you press the Start button below. The clock starts at that moment.</li>';
