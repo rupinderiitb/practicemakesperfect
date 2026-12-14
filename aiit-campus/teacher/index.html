@@ -70,7 +70,7 @@ main{max-width:1280px;margin:0 auto;padding:16px 18px 60px}
 .tps i,.sye i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
 .sye{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 6px;margin-top:8px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.sye>.syb{grid-column:2;justify-self:start;min-height:44px;min-width:110px}.sye small{display:block;font-size:12.5px;color:var(--c-text-muted)}
 .sye.pend,.syf{border:2px solid var(--st-warn);border-radius:8px;padding:8px}.sym{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 5px;background:var(--st-warn-soft);color:var(--st-warn-text)}
-.syf{margin-top:8px}.syf label{display:block;font-weight:800;font-size:14px}.syf textarea{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:16px;border:1px solid var(--c-border);border-radius:8px;padding:8px;margin:4px 0}.syf .syr{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.syf .syr button{min-height:44px;flex:1 1 100px}.syf p{margin:4px 0;font-size:13px}.syok{background:var(--brand-primary-soft);border-radius:8px;padding:8px 12px;font-weight:700}
+.nti small.syd{display:block;font-weight:800;color:var(--st-warn-text)}#sygate{z-index:45}#sygate .nti{padding:10px 0;border-bottom:1px solid var(--c-border);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}#sygate .nti>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}#sygate .nti b,#sygate .nti small,#sygate .nti .ntx{display:block}#sygate .nti .ntb{display:inline-block}.sygf{border:0;margin:16px 0 0;padding:0;min-width:0}.sygf legend{font-weight:800;padding:0;margin-bottom:6px}.sygd{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.sygd label{display:inline-flex;align-items:center;gap:6px;min-height:44px;box-sizing:border-box;padding:0 12px;border:1px solid var(--c-border);border-radius:8px;cursor:pointer}.sygd label:has(input:checked){border:2px solid var(--brand-primary);font-weight:800}.sygo{margin-top:24px}#syg_h:focus{outline:none}#sygate button:disabled{opacity:.45;cursor:default}.syf{margin-top:8px}.syf label{display:block;font-weight:800;font-size:14px}.syf textarea{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:16px;border:1px solid var(--c-border);border-radius:8px;padding:8px;margin:4px 0}.syf .syr{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.syf .syr button{min-height:44px;flex:1 1 100px}.syf p{margin:4px 0;font-size:13px}.syok{background:var(--brand-primary-soft);border-radius:8px;padding:8px 12px;font-weight:700}
 .tps.p i,.sye.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i,.sye.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i,.sye.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
 .tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
 .tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
@@ -374,7 +374,7 @@ function tpRow(x,full){var d=new Date(x.date+'T00:00:00Z'),dw=['Sun','Mon','Tue'
 function tpFull(){var w='',h='';syMerged().forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?(SY.done?'<p class="syok" role="status">'+esc(SY.done)+'</p>':'')+'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
 function tpCard(){var L=TP.list;if(!L.length)return'';var later=L.filter(function(x){return!x.inStrip}),N=5,shown=later.slice(0,N);
  return'<section class="tpc" aria-label="Test calendar"><h3 class="tpc-h">Test calendar<span>up to '+tpDmy(L[L.length-1].date)+'</span></h3>'+shown.map(function(x){return tpRow(x,false)}).join('')+'<div class="tpf">'+(later.length>N?'And '+(later.length-N)+' more. ':'')+(L.length>later.length?(later.length?'Tests of the next 8 days are listed above.':'All planned tests are in the next 8 days, listed above.'):'')+'<button type="button" class="btn" onclick="tpOpen()">Full calendar and syllabus</button></div></section>'}
-function tpSet(r){SY.list=r&&r.ok&&r.syl?r.syl:[];TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
+function tpSet(r){SY.list=r&&r.ok&&r.syl?r.syl:[];SY.week=r&&r.ok&&r.sylw?r.sylw:null;TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
 function tpShow(id){if(id){var e=$('tpx'+id);if(e)e.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
 function tpOpen(id){SY.open='';SY.done='';CUR.test=null;navSet('tc');$('app').innerHTML='<h2>Test calendar</h2><div id="tcc">'+(window.TCH_HL?tpFull():'<p class="sub">Loading...</p>')+'</div>';if(!window.TCH_HL)loadTchHl();tpShow(id)}
 var NAVK='ov',OVP=null,OVT=0,HLP=null,NAVN={tc:'Test calendar',ov:'Overview',wk:'My week',at:'Attendance',ts:'Tests',st:'Students',bt:'Batches'},LISTK={t:'ts',s:'st',b:'bt'};
@@ -382,7 +382,7 @@ function resetsH(){var r=OV;if(!r||!r.resets||!r.resets.length)return'';return'<
 /* sign-in: the strips and the overview data are asked for at the same moment; the page is drawn as soon as the strips arrive, the lists are filled in behind it */
 function home(){loadTchHl(true);loadOv(true);drawHome()}
 function drawHome(){CUR.test=null;navSet('ov');window.TCH_HL=window.TCH_HL||null;
- var h='<h2>Overview</h2><div id="ntcard" hidden></div><div id="tds">'+(tdsH()||(HLP?'<p class="sub">Loading today and tomorrow...</p>':''))+'</div><div id="tchhl">'+tchHlH()+'</div><div id="tplan">'+tpCard()+'</div><div id="rsbox">'+resetsH()+'</div>';
+ var h='<h2>Overview</h2><div id="ntcard" hidden></div><div id="syteam">'+syTeamH()+'</div><div id="tds">'+(tdsH()||(HLP?'<p class="sub">Loading today and tomorrow...</p>':''))+'</div><div id="tchhl">'+tchHlH()+'</div><div id="tplan">'+tpCard()+'</div><div id="rsbox">'+resetsH()+'</div>';
  $('app').innerHTML=h;ntDraw();if(!HLP&&(!TDS.c||Date.now()-TDS.c.got>30000))loadTchHl()}
 /* "New" mark on Test calendar: until this teacher opens it on this device, or 31-12-2026 */
 function tcKey(){return'aiit_tc_seen_'+String(CRED&&CRED.tid||'').toUpperCase()}
@@ -1020,7 +1020,7 @@ function drawStudent(){var r=CUR.stu,s=r.student,A=r.attempts,f1=A.filter(functi
 /* ---------- start ---------- */
 (function(){var s=saved();if(s&&s.tid){$('login').classList.add('auto');if(s.name)$('who').textContent=s.name;signIn(s.tid,s.pw,true,0,s.keep)}})();
 /* ---------- Test syllabus (14-12-2026): the list of tests this teacher can fill comes with the strip call (r.syl); only Save asks the server again ---------- */
-var SY={list:[],open:'',draft:'',base:'',clash:null,msg:'',done:'',busy:false,drafts:{}};
+var SY={list:[],week:null,seen:false,shut:false,day:'',open:'',draft:'',base:'',clash:null,msg:'',done:'',busy:false,drafts:{}};
 var SYN={p:'Physics',c:'Chemistry',m:'Maths'},SYKS=['p','c','m'];
 function syKey(x){return x.id?'i'+x.id:'s'+x.date.replace(/-/g,'')+String(x.start).replace(':','')+String(x.test).replace(/[^A-Za-z0-9]/g,'')}
 function syEntry(x){var k=syKey(x);return SY.list.filter(function(e){return syKey(e)===k})[0]||null}
@@ -1048,13 +1048,50 @@ function syMine(){SY.base=SY.clash.now;SY.clash=null;SY.msg='Press Save to repla
 function sySave(){if(SY.busy)return;SY.busy=true;SY.msg='';var open=SY.open;syDraw();
  call('t_syl_save',{id:SY.id,batches:SY.batches,date:SY.date,start:SY.start,test:SY.test,subj:SY.k,text:SY.draft,base:SY.base}).then(function(r){SY.busy=false;if(SY.open!==open)return;
   if(!r.ok){if(r.error==='clash')SY.clash={now:r.now,by:r.by};else SY.msg=r.message||'Not saved. Please try again.';syDraw();return}
-  SY.list=r.syl||SY.list;delete SY.drafts[SY.dk];SY.open='';SY.done=r.same?'Nothing to save.':r.sent?'Saved. Students have been sent a notice.':'Saved. The syllabus is the same, so no notice was sent.';ntDraw();syDraw();loadTchHl(true)},
+  SY.list=r.syl||SY.list;delete SY.drafts[SY.dk];SY.open='';SY.done=r.same?'Nothing to save.':r.sent?'\u2713 Thank you. Saved, and students have been sent a notice.':'\u2713 Thank you. Saved. The syllabus is the same, so no notice was sent.';ntDraw();syDraw();loadTchHl(true)},
  function(){SY.busy=false;SY.msg='Could not reach the server. Your text is still here; press Save again.';syDraw()})}
 /* the reminder: tests still waiting for a syllabus, nearest first */
 function syPend(){return SY.list.filter(function(e){return e.pend.length})}
 function syDueHtml(e){var moved=e.pend.every(function(k){return e.moved[k]});
- return'<div class="nti"><div><b><em class="due">'+(moved?'CHECK SYLLABUS':'SYLLABUS PENDING')+'</em>'+esc(e.pend.map(function(k){return SYN[k]}).join(', '))+' \u00b7 '+esc(e.test)+'</b><span class="ntx">'+esc(e.dow)+' '+esc(tpDmy(e.date))+(e.start?' \u00b7 '+esc(hlWhen(e.start,e.end)):'')+'</span><small>'+esc(e.batches.join(', '))+'</small></div><button type="button" class="btn pri" data-sy="'+esc(syKey(e))+'" data-k="'+e.pend[0]+'" onclick="syGo(this)">'+(moved?'Check':'Add syllabus')+'</button></div>'}
+ return'<div class="nti"><div><b><em class="due">'+(moved?'CHECK SYLLABUS':'SYLLABUS PENDING')+'</em>'+esc(e.pend.map(function(k){return SYN[k]}).join(', '))+' \u00b7 '+esc(e.test)+'</b><span class="ntx">'+esc(e.dow)+' '+esc(tpDmy(e.date))+(e.start?' \u00b7 '+esc(hlWhen(e.start,e.end)):'')+'</span><small>'+esc(e.batches.join(', '))+syReady(e)+'</small>'+syWhen(e)+'</div><button type="button" class="btn pri" data-sy="'+esc(syKey(e))+'" data-k="'+e.pend[0]+'" onclick="syGo(this)">'+(moved?'Check':'Add syllabus')+'</button></div>'}
 function syGo(b){var key=b.getAttribute('data-sy'),k=b.getAttribute('data-k');ntClose();tpOpen();var e=SY.list.filter(function(x){return syKey(x)===key})[0];if(e&&$('tcc'))syOpenBox(e,k)}
+
+/* ---- the deadline: Tuesday night for the tests of that week. Wednesday to Sunday the page opens on "Syllabus due" until it is added or a day is given. The owner is never stopped. ---- */
+function syDay(k){return['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(k+'T00:00:00Z').getUTCDay()]+' '+tpDmy(k)}
+function syReady(e){return e.of>1&&e.ready?' \u00b7 '+e.ready+' of '+e.of+' subjects ready':''}
+function syWhen(e){if(!TP.today)return'';var tue=tpAdd(tpMon(e.date),1),t=TP.today;
+ return'<small class="syd">'+(e.date<=tue?'Add before the test starts':t>tue?'Was due Tuesday night':t===tue?'Due tonight':'Due '+esc(syDay(tue))+' night')+'</small>'}
+function syWeekDue(){var w=SY.week;return w?syPend().filter(function(e){return e.date<=w.sun}):[]}
+function syMode(){var w=SY.week,t=TP.today;if(!w||!t||NT.owner)return'';var due=syWeekDue();if(!due.length||t<w.tue)return'';
+ if(t===w.tue)return'warn';
+ return!w.by||t>w.by||due[0].date<w.by?'gate':''}
+function syWarnKey(){return'aiit_syw_'+String(CRED&&CRED.tid).toUpperCase()}
+function syWarned(){try{return localStorage.getItem(syWarnKey())===TP.today}catch(e){return SY.warned===TP.today}}
+function syGateClose(){var e=document.getElementById('sygate');if(e){e.remove();document.body.style.overflow=''}}
+/* shown once, when the first list arrives after the page is opened; later lists only bring an open screen up to date */
+function syGate(){var m=syMode(),box=document.getElementById('sygate');if(m==='warn'&&!box&&syWarned())m='';
+ if(!m||SY.shut){syGateClose()}else if(box||!SY.seen)syGateDraw(m);SY.seen=true}
+function syGateRow(e){return'<div class="nti"><div><b>'+esc(e.pend.map(function(k){return SYN[k]}).join(', '))+' \u00b7 '+esc(e.test)+'</b><span class="ntx">'+esc(syDay(e.date))+(e.start?' \u00b7 '+esc(hlWhen(e.start,e.end)):'')+'</span><small>'+esc(e.batches.join(', '))+syReady(e)+'</small></div><button type="button" class="btn pri ntb syadd" data-sy="'+esc(syKey(e))+'" data-k="'+e.pend[0]+'" onclick="syGateGo(this)">Add it now</button></div>'}
+function syGateDraw(m){var due=syWeekDue(),w=SY.week,box=document.getElementById('sygate'),fresh=!box;
+ if(fresh){box=document.createElement('div');box.id='sygate';box.className='ntback';box.innerHTML='<div class="ntbox" role="dialog" aria-modal="true" aria-labelledby="syg_h"></div>';document.body.appendChild(box);document.body.style.overflow='hidden'}
+ var last=due[0].date,days=[],d=TP.today;while(d<=last&&days.length<7){days.push(d);d=tpAdd(d,1)}
+ if(days.indexOf(SY.day)<0)SY.day='';
+ var h='<div class="nthead"><h2 id="syg_h" tabindex="-1">'+(m==='warn'?'Syllabus due tonight':'Syllabus due for Sunday '+esc(tpDmy(w.sun)))+'</h2></div><p>'+(m==='warn'?'Please add it by tonight for your tests up to Sunday '+esc(tpDmy(w.sun))+'.':'It was due on Tuesday night. Your students are waiting for it.')+'</p>';
+ if(m==='gate'&&w.by&&TP.today>w.by)h+='<p><b>You said '+esc(syDay(w.by))+'. It is still not added.</b></p>';
+ h+=due.map(syGateRow).join('');
+ if(m==='warn')h+='<div class="sygf"><button type="button" class="btn ntb" onclick="syLater()">Later, show my classes</button></div>';
+ else{h+='<fieldset class="sygf"><legend>Can\u2019t do it now? I\u2019ll add it by:</legend><div class="sygd">'+days.map(function(k){return'<label><input type="radio" name="syg_d" value="'+k+'"'+(SY.day===k?' checked':'')+' onchange="SY.day=this.value;$(\'syg_go\').disabled=false">'+(k===TP.today?'Today':esc(['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(k+'T00:00:00Z').getUTCDay()]+' '+k.slice(8,10)+'-'+k.slice(5,7)))+'</label>'}).join('')+'</div><button type="button" class="btn ntb" id="syg_go" onclick="sySaveDay()"'+(SY.day?'':' disabled')+'>Save and show my classes</button><p id="syg_m" role="alert"></p></fieldset><p class="sygo"><button type="button" class="btn ntb" onclick="$(\'out\').click()">Sign out</button></p>'}
+ box.firstChild.innerHTML=h;if(fresh){$('syg_h').focus()}}
+function syGateGo(b){SY.shut=true;syGateClose();syGo(b)}
+function syLater(){SY.shut=true;SY.warned=TP.today;try{localStorage.setItem(syWarnKey(),TP.today)}catch(e){}syGateClose()}
+function sySaveDay(){var day=SY.day;if(!day)return;var b=$('syg_go'),m=$('syg_m');b.disabled=true;m.textContent='Saving...';
+ var bad=function(msg){if(!$('syg_go'))return;b=$('syg_go');m=$('syg_m');b.disabled=false;m.innerHTML=esc(msg)+' <button type="button" class="btn ntb" onclick="SY.shut=true;syGateClose()">Skip for now</button>'};
+ call('t_syl_by',{day:day}).then(function(r){if(!r.ok)return bad(r.message||'Not saved. Please try again.');SY.shut=true;if(SY.week)SY.week.by=r.by;syGateClose()},function(){bad('Could not reach the server.')})}
+/* the owner's list on the home page: who is still to add, and the day each one gave */
+function syTeamH(){var w=SY.week,t=w&&w.team;if(!NT.owner||!t||!t.length)return'';
+ return'<section class="ntcard" aria-label="Syllabus still to be added"><h3>Syllabus still to be added (up to Sunday '+esc(tpDmy(w.sun))+')</h3>'+t.map(function(x){var say=!x.name?'':!x.by?(TP.today>w.tue?'No day given yet':'Due Tuesday night'):x.by<TP.today?'Said '+syDay(x.by)+', not added':'Will add by '+syDay(x.by);
+  return'<div class="nti"><div><b>'+esc(x.name||'No teacher found for these')+'</b><span class="ntx">'+esc(x.what.join('; '))+'</span>'+(say?'<small>'+esc(say)+'</small>':'')+'</div></div>'}).join('')+'</section>'}
+function syTeamDraw(){var e=$('syteam');if(e)e.innerHTML=syTeamH()}
 
 /* ---------- What's new (14-12-2026): the list comes with the strip call (r.notes, r.due); what has been read is kept on this device ---------- */
 var NT={on:false,list:[],due:[],owner:false,key:'',form:null,busy:false};
@@ -1062,7 +1099,7 @@ var NTBELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 
 function ntSeen(){try{var v=JSON.parse(localStorage.getItem(NT.key)||'[]');return Array.isArray(v)?v:[]}catch(e){return NT.mem||[]}}
 function ntUnread(){var s=ntSeen();return NT.list.filter(function(n){return s.indexOf(n.id)<0})}
 function ntMarkAll(){var s=ntSeen();NT.list.forEach(function(n){if(s.indexOf(n.id)<0)s.push(n.id)});NT.mem=s=s.slice(-150);try{localStorage.setItem(NT.key,JSON.stringify(s))}catch(e){}}
-function ntSet(r,key){if(!r||!r.ok){SY.list=[];SY.open='';SY.drafts={};NT.on=false;NT.list=[];NT.due=[];NT.owner=false;ntClose()}else{NT.on=true;NT.key=key;NT.list=r.notes||[];NT.due=r.due||[];NT.owner=!!r.owner}ntDraw()}
+function ntSet(r,key){if(!r||!r.ok){SY.week=null;SY.seen=false;SY.shut=false;SY.day='';syGateClose();SY.list=[];SY.open='';SY.drafts={};NT.on=false;NT.list=[];NT.due=[];NT.owner=false;ntClose()}else{NT.on=true;NT.key=key;NT.list=r.notes||[];NT.due=r.due||[];NT.owner=!!r.owner}ntDraw();syTeamDraw();if(r&&r.ok)syGate()}
 function ntTime(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):''}
 function ntDueHtml(d,i){return'<div class="nti"><div><b><em class="due">NOT MARKED</em>'+esc(d.what)+'</b><span class="ntx">'+esc(d.dow)+' '+esc(d.date.slice(8,10)+'-'+d.date.slice(5,7)+'-'+d.date.slice(0,4))+' · '+esc(ntRange(d.start,d.end))+'</span><small>'+esc((d.batches||[]).join(', '))+'</small></div><button type="button" class="btn pri" onclick="ntMk('+i+')">Mark attendance</button></div>'}
 function ntRange(a,b){function f(t){var p=String(t).split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+(h<12?' am':' pm')}return f(a)+' to '+f(b)}
