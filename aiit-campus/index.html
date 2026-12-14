@@ -283,9 +283,9 @@ button.cgd{cursor:pointer;background:var(--brand-primary-soft);border-color:var(
 .tpd{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;border-right:1px solid var(--c-border)}.tpd small,.tpd em{font-style:normal;font-size:11px;color:var(--c-text-muted)}.tpd small{font-weight:700;text-transform:uppercase}.tpd b{font-size:19px}
 .tpr h4{margin:0;font-size:15px}.tpw{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.tpn{font-size:13px;color:var(--c-text-muted)}
 .tpa{display:inline-block;border:1.5px dashed var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text);border-radius:99px;padding:0 8px;font-size:12.5px}
-.tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4}
+.tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 .tps i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
-.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.sym{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 5px;background:var(--st-warn-soft);color:var(--st-warn-text)}.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
 .tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
 .tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
 .tpb{display:block;margin-top:6px}
@@ -698,7 +698,7 @@ function tpAdd(k,n){var d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n
 function tpDmy(k){return k.slice(8,10)+'-'+k.slice(5,7)+'-'+k.slice(0,4)}
 function tpMon(k){return tpAdd(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7))}
 function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===tpAdd(w,7)?'Next week \u00b7 ':'';return s+tpDmy(mon)+' to '+tpDmy(tpAdd(mon,6))}
-function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+'</span></div>':''}).join('')}
+function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+(x.ch&&x.ch[s[0]]?' <em class="sym">CHANGED '+esc(ntTime(x.ch[s[0]]))+'</em>':'')+'</span></div>':''}).join('')}
 function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
 function tpGet(id){return TP.list.filter(function(x){return x.id===id})[0]||null}
 /* one row of the calendar page: a planned test, or a timetable test of the next 8 days that is not in the plan */
@@ -1165,7 +1165,7 @@ function ntList(){var e=ntBox().firstChild;var h='<div class="nthead"><h2>Whatâ€
  if(!NT.list.length&&!NT.due.length)h+='<p>Nothing new right now.</p>';
  e.innerHTML=h}
 function ntOwnerHtml(){return''}
-function ntLink(n){return n.kind==='timetable'||n.kind==='class'?['wk','My week']:n.kind==='test'||n.kind==='result'?['ts','My tests']:null}
+function ntLink(n){return n.kind==='timetable'||n.kind==='class'?['wk','My week']:n.kind==='test'||n.kind==='result'?['ts','My tests']:n.kind==='syllabus'?['cal','Test calendar']:null}
 function ntGo(k){ntClose();snGo(k)}
 [].forEach.call(document.querySelectorAll('.ntbell'),function(b){b.innerHTML=NTBELL;b.onclick=ntOpen});
 </script></body></html>
