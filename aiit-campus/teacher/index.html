@@ -66,9 +66,12 @@ main{max-width:1280px;margin:0 auto;padding:16px 18px 60px}
 .tpd{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;border-right:1px solid var(--c-border)}.tpd small,.tpd em{font-style:normal;font-size:11px;color:var(--c-text-muted)}.tpd small{font-weight:700;text-transform:uppercase}.tpd b{font-size:19px}
 .tpr h4{margin:0;font-size:15px}.tpw{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.tpn{font-size:13px;color:var(--c-text-muted)}
 .tpa{display:inline-block;border:1.5px dashed var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text);border-radius:99px;padding:0 8px;font-size:12.5px}
-.tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4}
-.tps i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
-.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.tps i,.sye i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
+.sye{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 6px;margin-top:8px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}.sye>.syb{grid-column:2;justify-self:start;min-height:44px;min-width:110px}.sye small{display:block;font-size:12.5px;color:var(--c-text-muted)}
+.sye.pend,.syf{border:2px solid var(--st-warn);border-radius:8px;padding:8px}.sym{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 5px;background:var(--st-warn-soft);color:var(--st-warn-text)}
+.syf{margin-top:8px}.syf label{display:block;font-weight:800;font-size:14px}.syf textarea{display:block;box-sizing:border-box;width:100%;font:inherit;font-size:16px;border:1px solid var(--c-border);border-radius:8px;padding:8px;margin:4px 0}.syf .syr{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.syf .syr button{min-height:44px;flex:1 1 100px}.syf p{margin:4px 0;font-size:13px}.syok{background:var(--brand-primary-soft);border-radius:8px;padding:8px 12px;font-weight:700}
+.tps.p i,.sye.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i,.sye.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i,.sye.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
 .tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
 .tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
 .tpb{display:block;margin-top:6px}
@@ -364,16 +367,16 @@ function tpAdd(k,n){var d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n
 function tpDmy(k){return k.slice(8,10)+'-'+k.slice(5,7)+'-'+k.slice(0,4)}
 function tpMon(k){return tpAdd(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7))}
 function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===tpAdd(w,7)?'Next week \u00b7 ':'';return s+tpDmy(mon)+' to '+tpDmy(tpAdd(mon,6))}
-function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+'</span></div>':''}).join('')}
+function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+syCh(x.ch&&x.ch[s[0]])+'</span></div>':''}).join('')}
 function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
 function tpRow(x,full){var d=new Date(x.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
- return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(full?tpSyl(x):'')+'</div></div>'}
-function tpFull(){var w='',h='';TP.list.forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
+ return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(full?sySubs(x):'')+'</div></div>'}
+function tpFull(){var w='',h='';syMerged().forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?(SY.done?'<p class="syok" role="status">'+esc(SY.done)+'</p>':'')+'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
 function tpCard(){var L=TP.list;if(!L.length)return'';var later=L.filter(function(x){return!x.inStrip}),N=5,shown=later.slice(0,N);
  return'<section class="tpc" aria-label="Test calendar"><h3 class="tpc-h">Test calendar<span>up to '+tpDmy(L[L.length-1].date)+'</span></h3>'+shown.map(function(x){return tpRow(x,false)}).join('')+'<div class="tpf">'+(later.length>N?'And '+(later.length-N)+' more. ':'')+(L.length>later.length?(later.length?'Tests of the next 8 days are listed above.':'All planned tests are in the next 8 days, listed above.'):'')+'<button type="button" class="btn" onclick="tpOpen()">Full calendar and syllabus</button></div></section>'}
-function tpSet(r){TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
+function tpSet(r){SY.list=r&&r.ok&&r.syl?r.syl:[];TP.list=r&&r.ok&&r.plan?r.plan:[];TP.today=r&&r.today||''}
 function tpShow(id){if(id){var e=$('tpx'+id);if(e)e.scrollIntoView({block:'start'})}else window.scrollTo(0,0)}
-function tpOpen(id){CUR.test=null;navSet('tc');$('app').innerHTML='<h2>Test calendar</h2><div id="tcc">'+(window.TCH_HL?tpFull():'<p class="sub">Loading...</p>')+'</div>';if(!window.TCH_HL)loadTchHl();tpShow(id)}
+function tpOpen(id){SY.open='';SY.done='';CUR.test=null;navSet('tc');$('app').innerHTML='<h2>Test calendar</h2><div id="tcc">'+(window.TCH_HL?tpFull():'<p class="sub">Loading...</p>')+'</div>';if(!window.TCH_HL)loadTchHl();tpShow(id)}
 var NAVK='ov',OVP=null,OVT=0,HLP=null,NAVN={tc:'Test calendar',ov:'Overview',wk:'My week',at:'Attendance',ts:'Tests',st:'Students',bt:'Batches'},LISTK={t:'ts',s:'st',b:'bt'};
 function resetsH(){var r=OV;if(!r||!r.resets||!r.resets.length)return'';return'<h3>Password reset requests ('+r.resets.length+')</h3><div class="note">These students pressed "Forgot password". Check that it is really the student, then press Reset and tell them the temporary PIN. If the student remembered their password, press Dismiss.</div>'+W('rs',tbl('rs',[{h:'Requested'},{h:'Name'},{h:'ID'},{h:'Batch'},{h:''}],r.resets.map(function(x){return{c:[{t:x.time.slice(0,16).replace('T',' '),v:x.time},{t:x.name,v:x.name},{t:x.sid,v:x.sid},{t:x.batch,v:x.batch},{h:'<button class="pri" onclick="event.stopPropagation();doReset(\''+esc(x.sid)+'\',\''+esc(x.name).replace(/\'/g,'')+'\')">Reset</button> <button onclick="event.stopPropagation();doDismiss(\''+esc(x.sid)+'\',\''+esc(x.name).replace(/\'/g,'')+'\')">Dismiss</button>',v:''}]}}),0))}
 /* sign-in: the strips and the overview data are asked for at the same moment; the page is drawn as soon as the strips arrive, the lists are filled in behind it */
@@ -446,7 +449,7 @@ function tdsT(k){TDS.x[k]=!TDS.x[k];tdsDraw();var b=document.querySelector('#tds
 function tdsSet(r){TDS.c=r&&r.ok&&r.cls?Object.assign({got:Date.now()},r.cls):null;tdsDraw();if(!TDS.t)TDS.t=setInterval(function(){if(TDS.c&&$('tds'))tdsDraw(true)},60000)}
 TDS.v='tch';
 (function(){function w(n,k){var f=window[n];if(typeof f!=='function')return;window[n]=function(){navSet(typeof k==='function'?k():k);return f.apply(this,arguments)}}['drawWeek','drawWeekAll','drawWeekCentre'].forEach(function(n){w(n,'wk')});['drawAtt','drawRoll','drawRep','drawQuota'].forEach(function(n){w(n,'at')});w('drawTest','ts');w('drawStudent',function(){return CUR.test?'ts':'st'})})();
-function loadTchHl(force){if(HLP&&!force)return HLP;var p=call('t_hl').then(function(r){if(HLP===p)HLP=null;window.TCH_HL=r;tpSet(r);if(CRED)ntSet(r,'aiit_nt_t_'+String(CRED.tid).toUpperCase());var e=$('tchhl');if(e)e.innerHTML=tchHlH();var c=$('tplan');if(c)c.innerHTML=tpCard();if(NAVK==='tc'&&$('tcc'))$('tcc').innerHTML=tpFull();tdsSet(r)},function(){if(HLP===p)HLP=null});HLP=p;return p}
+function loadTchHl(force){if(HLP&&!force)return HLP;var p=call('t_hl').then(function(r){if(HLP===p)HLP=null;window.TCH_HL=r;tpSet(r);if(CRED)ntSet(r,'aiit_nt_t_'+String(CRED.tid).toUpperCase());var e=$('tchhl');if(e)e.innerHTML=tchHlH();var c=$('tplan');if(c)c.innerHTML=tpCard();if(NAVK==='tc'&&$('tcc')&&!$('sy_t'))$('tcc').innerHTML=tpFull();tdsSet(r)},function(){if(HLP===p)HLP=null});HLP=p;return p}
 /* ---------- Lists box (01-12-2026): Tests / Students / Batches in tabs, filters, 8 rows (5 on a phone) + "Show all" ---------- */
 var OVS={tab:'t',st:'',sub:'',ty:'',bt:'',q:'',sq:'',sbf:'',only:false},OVL={};
 function ovPh(){return window.matchMedia&&matchMedia('(max-width:640px)').matches}
@@ -1016,33 +1019,71 @@ function drawStudent(){var r=CUR.stu,s=r.student,A=r.attempts,f1=A.filter(functi
  $('app').innerHTML=h;window.scrollTo(0,0)}
 /* ---------- start ---------- */
 (function(){var s=saved();if(s&&s.tid){$('login').classList.add('auto');if(s.name)$('who').textContent=s.name;signIn(s.tid,s.pw,true,0,s.keep)}})();
+/* ---------- Test syllabus (14-12-2026): the list of tests this teacher can fill comes with the strip call (r.syl); only Save asks the server again ---------- */
+var SY={list:[],open:'',draft:'',base:'',clash:null,msg:'',done:'',busy:false,drafts:{}};
+var SYN={p:'Physics',c:'Chemistry',m:'Maths'},SYKS=['p','c','m'];
+function syKey(x){return x.id?'i'+x.id:'s'+x.date.replace(/-/g,'')+String(x.start).replace(':','')+String(x.test).replace(/[^A-Za-z0-9]/g,'')}
+function syEntry(x){var k=syKey(x);return SY.list.filter(function(e){return syKey(e)===k})[0]||null}
+/* planned tests plus the timetable tests that have no planned row yet */
+function syMerged(){var have={},L=TP.list.slice();L.forEach(function(x){have[x.id]=1});SY.list.forEach(function(e){if(!e.id||!have[e.id])L.push(e)});
+ return L.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:String(a.start)<String(b.start)?-1:String(a.start)>String(b.start)?1:0})}
+function syCh(at){return at?' <em class="sym">CHANGED '+esc(ntTime(at))+'</em>':''}
+function sySubs(x){var e=syEntry(x);if(!e)return tpSyl(x);var key=syKey(e);
+ return SYKS.map(function(k){var n=SYN[k],txt=e[k],u=e.sd[k],mine=e.can.indexOf(k)>=0;
+  if(!mine)return txt?'<div class="tps '+k+'"><i aria-hidden="true">'+n.charAt(0)+'</i><span><b>'+n+':</b> '+esc(txt)+syCh(u&&u.ch||x.ch&&x.ch[k])+'</span></div>':'';
+  if(SY.open===key+k)return syForm(e,k);
+  var pend=e.pend.indexOf(k)>=0;
+  return'<div class="sye '+k+(pend?' pend':'')+'"><i aria-hidden="true">'+n.charAt(0)+'</i><span><b>'+n+':</b> '+(txt?esc(txt):'not added yet')+syCh(u&&u.ch)+(e.moved[k]?' <em class="sym">TEST DATE CHANGED: please check</em>':'')+(u&&u.by?'<small>Saved by '+esc(u.by)+', '+esc(ntTime(u.at))+'</small>':'')+(e.locked?'<small>Closed: the test has started.</small>':'')+'</span>'+(e.locked?'':'<button type="button" class="btn syb'+(pend?' pri':'')+'" data-sy="'+esc(key)+'" data-k="'+k+'" onclick="syEdit(this)">'+(e.moved[k]?'Check':txt?'Edit':'Add')+' '+n+'</button>')+'</div>'}).join('')}
+function syForm(e,k){var n=SYN[k],c=SY.clash;
+ return'<div class="syf"><label for="sy_t">'+n+' syllabus</label><textarea id="sy_t" rows="4" maxlength="600" oninput="SY.draft=SY.drafts[SY.dk]=this.value">'+esc(SY.draft)+'</textarea><p>Students of this test will see this and get a notice.</p>'
+  +(c?'<p role="alert"><b>'+esc(c.by||'Someone else')+' saved this while you were typing:</b><br>'+esc(c.now||'(removed)')+'</p><div class="syr"><button type="button" class="btn pri" onclick="syTheirs()">Keep theirs</button><button type="button" class="btn" onclick="syMine()">Edit mine</button></div>'
+   :'<div class="syr"><button type="button" class="btn pri" onclick="sySave()"'+(SY.busy?' disabled':'')+'>'+(SY.busy?'Saving...':e.moved[k]&&SY.draft===e[k]?'Save (still correct)':'Save')+'</button><button type="button" class="btn" onclick="syCancel()">Cancel</button></div>')
+  +'<p role="status">'+esc(SY.msg)+'</p></div>'}
+function syDraw(){var c=$('tcc');if(c&&NAVK==='tc')c.innerHTML=tpFull()}
+function syOpenBox(e,k){SY.open=syKey(e)+k;var dk=e.date+e.start+e.test+e.batches.join()+k;SY.dk=dk;SY.base=e[k];SY.draft=SY.drafts.hasOwnProperty(dk)?SY.drafts[dk]:e[k];SY.clash=null;SY.msg='';SY.done='';SY.id=e.id;SY.batches=e.batches.join(', ');SY.date=e.date;SY.start=e.start;SY.test=e.test;SY.k=k;syDraw();var t=$('sy_t');if(t){t.focus({preventScroll:true});t.scrollIntoView({block:'center'})}}
+function syEdit(b){var key=b.getAttribute('data-sy'),e=SY.list.filter(function(x){return syKey(x)===key})[0];if(e)syOpenBox(e,b.getAttribute('data-k'))}
+function syCancel(){delete SY.drafts[SY.dk];SY.open='';SY.clash=null;syDraw()}
+function syTheirs(){delete SY.drafts[SY.dk];SY.open='';SY.clash=null;syDraw();loadTchHl(true)}
+function syMine(){SY.base=SY.clash.now;SY.clash=null;SY.msg='Press Save to replace theirs with yours.';syDraw()}
+function sySave(){if(SY.busy)return;SY.busy=true;SY.msg='';var open=SY.open;syDraw();
+ call('t_syl_save',{id:SY.id,batches:SY.batches,date:SY.date,start:SY.start,test:SY.test,subj:SY.k,text:SY.draft,base:SY.base}).then(function(r){SY.busy=false;if(SY.open!==open)return;
+  if(!r.ok){if(r.error==='clash')SY.clash={now:r.now,by:r.by};else SY.msg=r.message||'Not saved. Please try again.';syDraw();return}
+  SY.list=r.syl||SY.list;delete SY.drafts[SY.dk];SY.open='';SY.done=r.same?'Nothing to save.':r.sent?'Saved. Students have been sent a notice.':'Saved. The syllabus is the same, so no notice was sent.';ntDraw();syDraw();loadTchHl(true)},
+ function(){SY.busy=false;SY.msg='Could not reach the server. Your text is still here; press Save again.';syDraw()})}
+/* the reminder: tests still waiting for a syllabus, nearest first */
+function syPend(){return SY.list.filter(function(e){return e.pend.length})}
+function syDueHtml(e){var moved=e.pend.every(function(k){return e.moved[k]});
+ return'<div class="nti"><div><b><em class="due">'+(moved?'CHECK SYLLABUS':'SYLLABUS PENDING')+'</em>'+esc(e.pend.map(function(k){return SYN[k]}).join(', '))+' \u00b7 '+esc(e.test)+'</b><span class="ntx">'+esc(e.dow)+' '+esc(tpDmy(e.date))+(e.start?' \u00b7 '+esc(hlWhen(e.start,e.end)):'')+'</span><small>'+esc(e.batches.join(', '))+'</small></div><button type="button" class="btn pri" data-sy="'+esc(syKey(e))+'" data-k="'+e.pend[0]+'" onclick="syGo(this)">'+(moved?'Check':'Add syllabus')+'</button></div>'}
+function syGo(b){var key=b.getAttribute('data-sy'),k=b.getAttribute('data-k');ntClose();tpOpen();var e=SY.list.filter(function(x){return syKey(x)===key})[0];if(e&&$('tcc'))syOpenBox(e,k)}
+
 /* ---------- What's new (14-12-2026): the list comes with the strip call (r.notes, r.due); what has been read is kept on this device ---------- */
 var NT={on:false,list:[],due:[],owner:false,key:'',form:null,busy:false};
 var NTBELL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><b hidden></b>';
 function ntSeen(){try{var v=JSON.parse(localStorage.getItem(NT.key)||'[]');return Array.isArray(v)?v:[]}catch(e){return NT.mem||[]}}
 function ntUnread(){var s=ntSeen();return NT.list.filter(function(n){return s.indexOf(n.id)<0})}
 function ntMarkAll(){var s=ntSeen();NT.list.forEach(function(n){if(s.indexOf(n.id)<0)s.push(n.id)});NT.mem=s=s.slice(-150);try{localStorage.setItem(NT.key,JSON.stringify(s))}catch(e){}}
-function ntSet(r,key){if(!r||!r.ok){NT.on=false;NT.list=[];NT.due=[];NT.owner=false;ntClose()}else{NT.on=true;NT.key=key;NT.list=r.notes||[];NT.due=r.due||[];NT.owner=!!r.owner}ntDraw()}
+function ntSet(r,key){if(!r||!r.ok){SY.list=[];SY.open='';SY.drafts={};NT.on=false;NT.list=[];NT.due=[];NT.owner=false;ntClose()}else{NT.on=true;NT.key=key;NT.list=r.notes||[];NT.due=r.due||[];NT.owner=!!r.owner}ntDraw()}
 function ntTime(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true}):''}
 function ntDueHtml(d,i){return'<div class="nti"><div><b><em class="due">NOT MARKED</em>'+esc(d.what)+'</b><span class="ntx">'+esc(d.dow)+' '+esc(d.date.slice(8,10)+'-'+d.date.slice(5,7)+'-'+d.date.slice(0,4))+' · '+esc(ntRange(d.start,d.end))+'</span><small>'+esc((d.batches||[]).join(', '))+'</small></div><button type="button" class="btn pri" onclick="ntMk('+i+')">Mark attendance</button></div>'}
 function ntRange(a,b){function f(t){var p=String(t).split(':'),h=+p[0];return((h%12)||12)+':'+p[1]+(h<12?' am':' pm')}return f(a)+' to '+f(b)}
 function ntItem(n,fresh){var to=ntLink(n);return'<div class="nti"><div><b>'+(fresh?'<em>NEW</em>':'')+esc(n.title)+'</b>'+(n.text?'<span class="ntx">'+esc(n.text)+'</span>':'')+'<small>'+esc(ntTime(n.t))+'</small></div>'+(to?'<button type="button" class="btn ntb" onclick="ntGo(\''+to[0]+'\')">'+to[1]+'</button>':'')+'</div>'}
-function ntDraw(){var un=NT.on?ntUnread():[],n=un.length+NT.due.length;
+function ntDraw(){var un=NT.on?ntUnread():[],sp=NT.on?syPend():[],n=un.length+NT.due.length+sp.length;
  [].forEach.call(document.querySelectorAll('.ntbell'),function(b){b.hidden=!NT.on;var c=b.querySelector('b');if(!c)return;c.textContent=n>99?'99+':String(n);c.hidden=!n;b.setAttribute('aria-label','What’s new'+(n?', '+n+' to see':''))});
  [].forEach.call(document.querySelectorAll('.ntmore'),function(b){b.textContent='What’s new'+(n?' ('+n+')':'')});
  var e=document.getElementById('ntcard');if(!e)return;if(!n){e.hidden=true;e.innerHTML='';return}
- var h='',du=NT.due.slice(0,2),room=3-du.length;h+=du.map(ntDueHtml).join('')+un.slice(0,room).map(function(x){return ntItem(x,true)}).join('');
- var more=n-du.length-Math.min(room,un.length);
+ var h='',sd=sp.slice(0,3),du=NT.due.slice(0,2),room=Math.max(0,3-sd.length-du.length);h+=sd.map(syDueHtml).join('')+du.map(ntDueHtml).join('')+un.slice(0,room).map(function(x){return ntItem(x,true)}).join('');
+ var more=n-sd.length-du.length-Math.min(room,un.length);
  e.innerHTML='<section class="ntcard" aria-label="What’s new"><h3>What’s new</h3>'+h+'<div class="ntfoot"><button type="button" class="btn" onclick="ntOpen()">See all'+(more>0?' ('+more+' more)':'')+'</button>'+(un.length?'<button type="button" class="btn" onclick="ntMarkAll();ntDraw()">Mark as read</button>':'')+'</div></section>';e.hidden=false}
 function ntBox(){var e=document.getElementById('ntback');if(!e){e=document.createElement('div');e.id='ntback';e.className='ntback';e.hidden=true;e.innerHTML='<div class="ntbox" role="dialog" aria-modal="true" aria-label="What’s new"></div>';document.body.appendChild(e);e.addEventListener('click',function(ev){if(ev.target===e)ntClose()});document.addEventListener('keydown',function(ev){if(ev.key==='Escape')ntClose()});window.addEventListener('popstate',ntClose)}return e}
 function ntOpen(){if(!NT.on)return;var s=ntSeen();NT.fresh=NT.list.filter(function(n){return s.indexOf(n.id)<0}).map(function(n){return n.id});ntMarkAll();NT.form=null;ntBox().hidden=false;ntList();ntDraw();var x=document.getElementById('ntx');if(x)x.focus()}
 function ntClose(){var e=document.getElementById('ntback');if(e)e.hidden=true}
 function ntList(){var e=ntBox().firstChild;var h='<div class="nthead"><h2>What’s new</h2><button type="button" class="btn" id="ntx" onclick="ntClose()">✕ Close</button></div>';
  if(NT.owner)h+=ntOwnerHtml();
+ var sp=syPend();if(sp.length)h+='<h3>Syllabus pending ('+sp.length+')</h3>'+sp.map(syDueHtml).join('');
  if(NT.due.length)h+='<h3>Attendance not marked ('+NT.due.length+')</h3>'+NT.due.map(ntDueHtml).join('');
- if(NT.due.length&&NT.list.length)h+='<h3>Notices</h3>';
+ if((NT.due.length||sp.length)&&NT.list.length)h+='<h3>Notices</h3>';
  h+=NT.list.map(function(n){return ntItem(n,(NT.fresh||[]).indexOf(n.id)>=0)}).join('');
- if(!NT.list.length&&!NT.due.length)h+='<p>Nothing new right now.</p>';
+ if(!NT.list.length&&!NT.due.length&&!sp.length)h+='<p>Nothing new right now.</p>';
  e.innerHTML=h}
 function ntLink(n){return n.kind==='timetable'||n.kind==='class'?['wk','My week']:n.kind==='test'||n.kind==='result'?['ts','Tests']:null}
 function ntGo(k){ntClose();navGo(k)}
