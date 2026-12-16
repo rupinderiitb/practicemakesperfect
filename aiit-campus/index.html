@@ -267,6 +267,8 @@ button.cgd{cursor:pointer;background:var(--brand-primary-soft);border-color:var(
 
 /* Instructions / Question Paper pop-ups (read-only; the clock keeps running) */
 .mb.wide{max-width:920px;max-height:90vh;display:flex;flex-direction:column;padding:16px 20px}.pophd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.pophd h3{margin:0}.popbody{overflow:auto;min-height:0;flex:1;padding-right:4px}
+.rkb{min-height:44px !important;margin-top:6px}.rksw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rksw .ch{border:1px solid var(--c-border-strong);background:var(--c-surface);color:var(--c-text);border-radius:99px;padding:6px 16px;min-height:44px;font:inherit;font-size:15px;cursor:pointer}.rksw .ch.on{background:var(--acc);color:var(--brand-on-primary);border-color:var(--acc)}.rknote{color:var(--mut);font-size:14px}.rkt td:first-child,.rkt th:first-child{width:56px}.rkt td:last-child,.rkt th:last-child{text-align:right;white-space:nowrap}.rkt tr.me td{background:var(--accl);font-weight:700}.rkt tr.gap td{text-align:center;color:var(--mut)}.you{white-space:nowrap;font-size:13px;color:var(--acc)}
+.pq{border-top:1px solid var(--line);padding:14px 0;overflow-x:auto}.pq .qpn{font-weight:700;color:var(--acc);margin-bottom:4px}.pq .o{cursor:default;margin-bottom:8px}.pq img{max-width:100%}.pans{font-weight:700;margin:8px 0 0}
 .popbody .qpq{border-top:1px solid var(--line);padding:12px 0}.popbody .qpq:first-child{border-top:0}.popbody .qpn{font-weight:700;color:var(--acc);margin-bottom:4px}.popbody .o{pointer-events:none;cursor:default}.popbody .ins li{margin:6px 0}.popbody .insm{margin:10px 0 0;padding:0;list-style:none}.popbody .insm li{margin:4px 0;color:var(--mut)}
 @media(max-width:800px){#pop{padding:0}#pop .mb.wide{max-width:none;max-height:none;height:100%;border-radius:0}#popx{min-height:48px;min-width:96px}}
 .eyewrap{position:relative;display:block}.eyewrap>input{padding-right:52px!important;box-sizing:border-box}
@@ -430,6 +432,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div id="more" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">More</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div class="morel"><button class="btn ntmore" type="button" onclick="ntOpen()">What’s new</button><button class="btn" id="matb2" type="button">My attendance</button><button class="btn" id="chg2" type="button">Change my PIN / password</button><div class="mr"><b>Light or dark screen</b><span data-themetoggle></span></div><button class="btn" id="out2" type="button">Sign out</button></div></div>
 
+<div id="ranks" class="panel secp" hidden style="max-width:720px"><div class="lgrow"><h2 style="margin:0">Rank list</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><button type="button" class="btn rkb" onclick="history.back()">&larr; Back</button><div id="rkc" aria-live="polite"></div></div>
+
+<div id="prac" class="panel secp" hidden style="max-width:920px"><div class="lgrow"><h2 style="margin:0">Practise this paper</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><button type="button" class="btn rkb" onclick="history.back()">&larr; Back</button><div id="prc"></div></div>
+
 <div id="myweek" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">My week</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="mwc"></div></div>
 
 <div id="testcal" class="panel secp" hidden style="max-width:none"><div class="lgrow"><h2 style="margin:0">Test calendar</h2><img class="aiit" data-v="d" alt="Adventure IIT"></div><div id="tcc"></div></div>
@@ -571,7 +577,7 @@ document.head.insertAdjacentHTML('beforeend',RV.mapCss);
 function api(body,ms){var ac=new AbortController(),t=setTimeout(function(){ac.abort()},ms||30000);return fetch(CFG.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:ac.signal}).then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
 function modal(title,msg,btns,warn){$('mt').textContent=title;$('mp').textContent=msg;$('mbox').className='mb'+(warn?' warn':'');var row=$('mrow');row.innerHTML='';btns.forEach(function(b){var x=document.createElement('button');x.className='btn '+(b.pri?'pri':'');x.textContent=b.t;x.onclick=function(){$('modal').hidden=true;if(b.f)b.f()};row.appendChild(x)});$('modal').hidden=false}
 var SECID='';
-function show1(id){SECID=id;['login','list','tests','testcal','myatt','myweek','more','rules','exam','wait','done'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme='';navSync(id)}
+function show1(id){SECID=id;['login','list','tests','testcal','myatt','myweek','more','rules','exam','wait','done','ranks','prac'].forEach(function(x){$(x).hidden=x!==id});if(id!=='exam')document.body.dataset.theme='';navSync(id)}
 var F=function(ms){return ms?new Date(ms).toLocaleString('en-IN',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true}):'-'};
 
 /* ---------- menu (14-12-2026): bottom tabs on a phone, side menu on a laptop ---------- */
@@ -630,7 +636,9 @@ function todayCard(a){var x=a.x,o=a.o,st=a.st,calm=st==='done'||st==='closed'||s
    body+='<button type="button" class="opgo" data-ti="'+a.i+'">'+(st==='resume'?'Resume test':'Start test')+' &rsaquo;</button>'}
   else if(st==='done'){var s=scoreOf(x),again=x.used<x.max&&x.code&&x.state==='open'&&!(x.closes&&nowS()>x.closes);
    body='<p>'+(s?'Score <b>'+esc(s.score)+' / '+esc(s.max)+'</b>':'Attempted')+'</p>'+(again?'<button type="button" class="btn" data-ti="'+a.i+'">Try again ('+(x.max-x.used)+' left)</button>':'')}
-  else body='<p>This test closed at '+istTime(x.closes)+'.</p>'}
+  else body='<p>This test closed at '+istTime(x.closes)+'.</p>';
+  if(x.waiting&&st!=='done'&&(x.used+1>=x.max||x.rankAt))body=waitNote(x);
+  if((st==='closed'||st==='done')&&rankOn(x))body+=rankBtn(x)}
  else{meta=['Scheduled test',o.start?hlWhen(o.start,o.end):'Time not set'];
   if(st==='before')body=cd(a.at,'Starts in');else if(st==='on')body=a.end?cd(a.end,'Ends in'):'<p>Started at '+h12(o.start)+'.</p>';
   if(o.id&&tpHasSyl(o.id))body+='<button type="button" class="btn" data-syl="'+o.id+'">Syllabus &rsaquo;</button>'}
@@ -643,7 +651,7 @@ function homeTests(){var L=todayItems(),c=$('opcard'),now=nowS();TKEY=todayKey(L
  var todo=(window.TESTS||[]).filter(function(t){return tStat(t)==='open'&&(!t.used||t.resume)}).length;
  var up=(window.TESTS||[]).filter(function(t){return t.state==='upcoming'&&t.opens>now&&istKey(t.opens)!==istKey(now)}).sort(function(a,b){return a.opens-b.opens})[0];
  $('hmon').innerHTML='<h3>Tests for you<button type="button" class="lnk" onclick="snGo(\'ts\')">All &rsaquo;</button></h3><div class="hmbox"><div class="hmpad"><b>'+(todo?todo+' to do':'Nothing to do right now')+'</b>'+(up?'<small>Next: '+esc(up.title)+', opens '+F(up.opens)+'</small>':'')+'</div></div>';
- var a=ATTS[0];$('hmres').innerHTML=a?'<h3>Latest result'+(newRes()?' <span class="hn tm">New</span>':'')+'<button type="button" class="lnk" onclick="snGo(\'ts\')">All results &rsaquo;</button></h3><div class="hmbox"><div class="hmpad lr"><b>'+esc(a.title)+'</b><small>'+esc(dmyS(a.date)||a.date)+'</small><b>'+esc(a.score)+' / '+esc(a.max)+'</b>'+vsBar(a)+'<small>'+(a.released?'Full paper is ready under My tests.':'Answers open about '+(a.releaseAt>1e11?esc(F(a.releaseAt)):'later'))+'</small></div></div>':'';
+ var a=ATTS[0];$('hmres').innerHTML=a?'<h3>Latest result'+(newRes()?' <span class="hn tm">New</span>':'')+'<button type="button" class="lnk" onclick="snGo(\'ts\')">All results &rsaquo;</button></h3><div class="hmbox"><div class="hmpad lr"><b>'+esc(a.title)+'</b><small>'+esc(dmyS(a.date)||a.date)+'</small><b>'+esc(a.score)+' / '+esc(a.max)+'</b>'+vsBar(a)+'<small>'+(a.released?'Full paper is ready under My tests.':'Answers open about '+(a.releaseAt>1e11?esc(F(a.releaseAt)):'later'))+'</small>'+(rankOn(a)?rankBtn(a):'')+'</div></div>':'';if(a)wireRk($('hmres'));
  navBadges()}
 function testData(r){window.TESTS=r.tests||[];ATTS=r.attempts||[];SKEW=r.now?r.now-Date.now():0;LOADED=true}
 /* at opening time the Start code comes from the server: ask again (spread over a few seconds so a whole batch does not ask at once) */
@@ -770,8 +778,9 @@ function tNote(rows){var c={todo:0,up:0,done:0,miss:0};rows.forEach(function(r){
  return[c.todo?c.todo+' to do':'',c.up?c.up+' coming':'',c.done?c.done+' done':'',c.miss?c.miss+' missed':''].filter(function(z){return z}).join(' \u00b7 ')}
 function tTable(rows){var h='<table class="rl tl"><tr><th>Test</th><th>Type</th><th>Opens</th><th>Closes</th><th>Time</th><th></th></tr>';
  rows.forEach(function(r){var x=r.x,i=r.i,k=tStat(x),act='',s=x.used?scoreOf(x):null,sc=s?'<br><small>Score '+esc(s.score)+' / '+esc(s.max)+'</small>':'';
-  if(k==='up')act='<span class="tag">Not open yet</span>';else if(k==='miss')act='<span class="tag">Missed</span>';else if(k==='done')act='<span class="tag">Done</span>'+sc;
-  else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>'+sc:'');
+  if(x.waiting&&(k==='miss'||(k==='open'&&(x.used+1>=x.max||x.rankAt))))act='<span class="tag">Waiting for answers</span>'+waitNote(x);
+  else if(k==='up')act='<span class="tag">Not open yet</span>';else if(k==='miss')act='<span class="tag">Missed</span>'+missBtns(x);else if(k==='done')act='<span class="tag">Done</span>'+sc;
+  else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>'+sc:'')+(x.waiting?'<br><small>Answers of your earlier try have not arrived yet. They are still on the phone you used.</small>':'');
   var tc=x.theme?' th-'+x.theme:'';
   h+='<tr class="'+(k==='open'?'':'grey')+tc+'"><td>'+(x.theme?'<span class="stag'+tc+'">'+SJN[x.theme]+'</span> ':'')+'<span class="stg">'+STS[k]+' '+STN[k]+'</span><br>'+esc(x.title)+(x.series?'<br><small>'+esc(x.series)+'</small>':'')+'</td><td data-l="Type">'+esc(x.kind||'')+'</td><td data-l="Opens">'+F(x.opens)+'</td><td data-l="Closes">'+F(x.closes)+'</td><td data-l="Time">'+(x.durationMin?esc(x.durationMin)+' min':'')+'</td><td class="ac">'+act+'</td></tr>'});
  return h+'</table>'}
@@ -799,7 +808,7 @@ function drawTests(){var tests=window.TESTS||[],box=$('up');if(!tests.length){bo
   h+='</div>'}
  var rows=[];tests.forEach(function(x,i){if(tMatch(x))rows.push({x:x,i:i})});rows.sort(tOrder);
  if(!rows.length)h+='<p class="none">No test matches. <button class="btn" onclick="tClear()">Clear filters</button></p>';else h+=tGroups(rows);
- box.innerHTML=h;[].forEach.call(box.querySelectorAll('.sb'),function(b){b.onclick=function(){showRules(window.TESTS[+b.dataset.i])}});
+ box.innerHTML=h;wireRk(box);wireSend(box);[].forEach.call(box.querySelectorAll('.sb'),function(b){b.onclick=function(){showRules(window.TESTS[+b.dataset.i])}});
  var q=$('tq');if(q)q.oninput=function(){var v=q.value,p=q.selectionStart;STF.q=v;drawTests();var n=$('tq');n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}
 function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  if(r.mustChange){FORCED=true;navSync('list');$('curf').hidden=true;$('chgbox').hidden=false;$('chgcancel').hidden=true;$('amenu').hidden=true;$('cmsg').style.color='';$('cmsg').textContent='Your teacher gave you a temporary PIN. Choose your own PIN or password now (4 to 40 characters).'}else if(FORCED){FORCED=false;$('chgbox').hidden=true;$('chgcancel').hidden=false;navSync('list')}
@@ -809,9 +818,59 @@ function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  if(!FORCED&&WANT){var w=WANT;WANT='';snGo(w,true)}
  if(!r.attempts.length){$('tbl').innerHTML='<p>No submitted tests yet.</p>';return}
  var h='<table class="rl"><tr><th>Date</th><th>Test</th><th>Attempt</th><th>Score</th><th></th></tr>';
- r.attempts.forEach(function(a){h+='<tr class="'+(a.theme?'th-'+a.theme:'')+'"><td>'+esc(a.date)+'</td><td>'+esc(a.title)+(a.series?'<br><small>'+esc(a.series)+'</small>':'')+'</td><td>'+esc(a.attemptNo)+'</td><td>'+esc(a.score)+' / '+esc(a.max)+vsBar(a)+'</td><td>'+(a.released?'<button class="btn pri dl" data-id="'+esc(a.attemptId)+'">Download full paper (PDF)</button>':'<small>Answers open about '+(a.releaseAt>1e11?esc(new Date(a.releaseAt).toLocaleString()):'later')+'</small>')+'</td></tr>'});
- $('tbl').innerHTML=h+'</table>';
+ var rkSeen={};r.attempts.forEach(function(a){var rk=rkSeen[a.code]?'':a.rankAt?(rankOn(a)?'<br>'+rankBtn(a):'<br><small>Rank list opens about '+esc(F(a.rankAt))+'</small>'):'';rkSeen[a.code]=1;h+='<tr class="'+(a.theme?'th-'+a.theme:'')+'"><td>'+esc(a.date)+'</td><td>'+esc(a.title)+(a.series?'<br><small>'+esc(a.series)+'</small>':'')+'</td><td>'+esc(a.attemptNo)+'</td><td>'+esc(a.score)+' / '+esc(a.max)+vsBar(a)+'</td><td>'+(a.released?'<button class="btn pri dl" data-id="'+esc(a.attemptId)+'">Download full paper (PDF)</button>':'<small>Answers open about '+(a.releaseAt>1e11?esc(new Date(a.releaseAt).toLocaleString()):'later')+'</small>')+rk+'</td></tr>'});
+ $('tbl').innerHTML=h+'</table>';wireRk($('tbl'));
  [].forEach.call(document.querySelectorAll('.dl'),function(b){b.onclick=function(){dl(b)}})}
+/* ---------- an attempt saved on this device (14-12-2026): carried on by its own token, so its answers are never replaced by a new attempt ---------- */
+function savedHere(code){var v=LS.get();return v&&v.token&&!v.done&&v.code===code&&CRED&&String(v.sid)===String(SID)?v:null}
+function waitNote(x){return'<br><small>Your time is over. '+(savedHere(x.code)?'Your answers are on this device.</small><br><button type="button" class="btn pri rkb" data-send="'+esc(x.code)+'">Send my answers</button>':'Open the test on the phone you used, so your answers can be sent. If that phone is not working, tell your teacher.</small>')}
+function wireSend(box){[].forEach.call(box.querySelectorAll('[data-send]'),function(b){b.onclick=function(){var sv=savedHere(b.getAttribute('data-send'));if(!sv)return;if(sv.pend){showWait(sv);return}b.disabled=true;
+ resumeSaved(sv,function(m){b.disabled=false;modal('Not sent yet',m,[{t:'OK',pri:1}])},function(){LS.del();load_back()})}})}
+/* gone() = the server no longer has this attempt */
+function resumeSaved(sv,fail,gone){var strict=sv.strict!==false;FS=wantFS(strict);var fsP=FS?enterFS():Promise.resolve();
+ fsP.then(function(){return api({a:'open',pv:PV,token:sv.token},30000)}).then(function(r){
+  if(!r.ok){leaveFS();if(r.error==='bad_token')gone();else fail(r.message||'Could not resume.');return}
+  beginExam(r,sv.code)},function(){
+  if(sv.paper&&sv.token){beginExam({ok:true,token:sv.token,paper:sv.paper,remainingSec:null,durationSec:sv.durationSec,attemptNo:sv.attemptNo,maxAttempts:sv.maxAttempts,strictness:strict?'strict':'light',theme:sv.theme,student:{name:sv.name,batch:sv.batch,sid:sv.sid},local:true},sv.code);return}
+  leaveFS();fail('Could not reach the test server.')})}
+/* ---------- rank list and practising a missed paper (14-12-2026): both are fetched only when tapped ---------- */
+var RKC={};
+function rankOn(x){return!!x.rankAt&&!!x.code&&nowS()>=x.rankAt}
+function rankBtn(x){return'<button type="button" class="btn rkb" data-rk="'+esc(x.code)+'" data-title="'+esc(x.title)+'">Rank list</button>'}
+function missBtns(x){return(rankOn(x)?'<br>'+rankBtn(x):x.rankAt?'<br><small>Rank list opens about '+esc(F(x.rankAt))+'</small>':'')+(x.practiseAt&&x.code&&nowS()>=x.practiseAt?'<br><button type="button" class="btn rkb" data-pr="'+esc(x.code)+'">Practise this paper</button>':'')}
+function wireRk(box){[].forEach.call(box.querySelectorAll('[data-rk]'),function(b){b.onclick=function(){openRanks(b.getAttribute('data-rk'),b.getAttribute('data-title'))}});[].forEach.call(box.querySelectorAll('[data-pr]'),function(b){b.onclick=function(){openPractise(b.getAttribute('data-pr'))}})}
+function subOpen(id){try{history.pushState(null,'',location.href)}catch(e){}show1(id);window.scrollTo(0,0)}
+function openRanks(code,title){if(!CRED)return;subOpen('ranks');var c=RKC[code];if(c&&Date.now()-c.at<180000){drawRanks(c.d,'all');return}
+ RKWANT=code;$('rkc').innerHTML='<h3>'+esc(title||'')+'</h3><p>Loading...</p>';
+ var fail=function(m){if(RKWANT!==code)return;$('rkc').innerHTML='<h3>'+esc(title||'')+'</h3><p class="err">'+esc(m)+'</p><button type="button" class="btn rkb" id="rkretry">Try again</button>';$('rkretry').onclick=function(){history.back();openRanks(code,title)}};
+ api({a:'ranklist',code:code,sid:CRED.sid,pin:CRED.pin},30000).then(function(r){if(!r.ok){fail(r.message||'Not available.');return}RKC[code]={at:Date.now(),d:r};if(RKWANT===code)drawRanks(r,'all')},function(){fail('Could not reach the server. Check your internet and try again.')})}
+var RKWANT='';
+function drawRanks(r,view){var both=!!r.batch,v=both&&view==='batch'?r.batch:r.all,h='<h3>'+esc(r.title)+'</h3>';
+ if(both)h+='<div class="rksw" role="group" aria-label="Whose ranks">'+[['all','Everyone',r.all.n],['batch','My batch',r.batch.n]].map(function(x){var on=(x[0]==='batch')===(v===r.batch);return'<button type="button" class="ch'+(on?' on':'')+'" aria-pressed="'+on+'" data-v="'+x[0]+'">'+(on?'\u2713 ':'')+x[1]+' <b>'+x[2]+'</b></button>'}).join('')+'</div>';
+ if(both&&v===r.batch)h+='<p class="rknote">'+esc(r.batchName)+'</p>';
+ if(!v.n)h+='<p>There is no rank list for this test yet: nobody has submitted it.</p>';
+ else{h+='<table class="rl rkt"><tr><th>Rank</th><th>Name</th><th>Marks</th></tr>';var prev=0;
+  v.rows.forEach(function(x,i){if(x.me&&x.rank>10&&v.rows.length<v.n)h+='<tr class="gap"><td colspan="3" aria-label="others not shown">\u22ee</td></tr>';
+   h+='<tr'+(x.me?' class="me"':'')+'><td>'+x.rank+'</td><td>'+esc(x.name)+(x.me?' <span class="you">\u25c0 You</span>':'')+'</td><td>'+esc(x.score)+' / '+esc(x.max)+'</td></tr>'});h+='</table>';
+  if(v.rows.length<v.n)h+='<p class="rknote">Showing the top 10'+(r.took?' and your own place':'')+', out of '+v.n+' who wrote it. Equal marks share a rank.</p>';else h+='<p class="rknote">'+v.n+' wrote it. Equal marks share a rank.</p>';
+  if(!r.took)h+='<p class="rknote">You have no rank here because you did not take this test.</p>'}
+ $('rkc').innerHTML=h;[].forEach.call($('rkc').querySelectorAll('[data-v]'),function(b){b.onclick=function(){drawRanks(r,b.getAttribute('data-v'))}})}
+function openPractise(code){if(!CRED)return;subOpen('prac');$('prc').innerHTML='<p>Loading the paper...</p>';RKWANT=code;
+ api({a:'practise',code:code,sid:CRED.sid,pin:CRED.pin},60000).then(function(r){if(RKWANT!==code)return;if(!r.ok){$('prc').innerHTML='<p class="err">'+esc(r.message||'Not available.')+'</p>';return}drawPractise(r)},
+  function(){if(RKWANT===code)$('prc').innerHTML='<p class="err">Could not reach the server. Check your internet, go back and try again.</p>'})}
+function drawPractise(r){var P=r.paper,qs={},key={},n=0,seen={},multi=P.sections.length>1,h='<h3>'+esc(r.title)+'</h3><p class="rknote">This is not a test: there is no timer and no marks, and nothing is saved or sent to your teacher. Try each question, then tap Show answer.</p>';
+ P.questions.forEach(function(q){qs[q.id]=q});r.key.forEach(function(k){key[k.id]=k});
+ var clean=function(s){return String(s).replace(/ id="[^"]*"/g,'')};
+ P.sections.forEach(function(sec){if(multi)h+='<h3>'+esc(sec.name)+'</h3>';sec.qids.forEach(function(id){var q=qs[id];n++;
+  if(q.pid&&P.passages&&P.passages[q.pid]&&!seen[q.pid]){seen[q.pid]=1;h+='<div class="passage">'+clean(P.passages[q.pid])+'</div>'}
+  h+='<div class="pq" data-id="'+esc(id)+'"><div class="qpn">Q'+n+'</div>'+(q.kind==='multi'?'<div class="hint">One or more options can be correct.</div>':'')+'<div class="qv">'+clean(q.html)+'</div><button type="button" class="btn rkb" aria-expanded="false">Show answer</button><p class="pans" hidden></p></div>'})});
+ $('prc').innerHTML=h+'<button type="button" class="btn rkb" onclick="history.back()">&larr; Back</button>';
+ [].forEach.call($('prc').querySelectorAll('input,textarea,.resp,.pm,.kp'),function(e){e.parentNode&&e.parentNode.removeChild(e)});
+ [].forEach.call($('prc').querySelectorAll('.pq'),function(box){var id=box.getAttribute('data-id'),k=key[id],b=box.querySelector('button.rkb'),p=box.querySelector('.pans'),q=qs[id];
+  b.onclick=function(){var on=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',on);b.textContent=on?'Hide answer':'Show answer';p.hidden=!on;
+   var right=[];if(q.kind==='single'||q.kind==='multi')String(k.key).split(' or ').forEach(function(a){a.split(',').forEach(function(l){right.push(l.trim())})});
+   [].forEach.call(box.querySelectorAll('.o'),function(o){o.classList.toggle('ok',on&&right.indexOf(o.getAttribute('data-l'))>=0)});
+   p.textContent=k.drop?'This question was dropped from the test.':'\u2713 Answer: '+k.key}})}
 function dl(b){var t=b.textContent;b.disabled=true;b.textContent='Preparing...';$('lnote').textContent='';
  api({a:'review',sid:CRED.sid,pin:CRED.pin,attemptId:b.dataset.id},90000).then(function(x){b.disabled=false;b.textContent=t;
   if(!x.ok){$('lnote').textContent=x.message||'Not available.';return}
@@ -925,7 +984,11 @@ function load_back(){if(!CRED){show1('login');return}$('lerr').textContent='';ap
 function enterFS(){try{var p=document.documentElement.requestFullscreen();if(p&&p.then)return p.then(function(){fsOn=true},function(){fsOn=false});fsOn=true}catch(e){fsOn=false}return Promise.resolve()}
 function leaveFS(){try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
 function wantFS(strict){return strict&&!!document.documentElement.requestFullscreen&&matchMedia('(pointer:fine)').matches}
-$('rulesgo').onclick=function(){var t=CUR;if(!t||!CRED)return;var strict=t.strictness!=='light';FS=wantFS(strict);
+$('rulesgo').onclick=function(){var t=CUR;if(!t||!CRED)return;var strict=t.strictness!=='light';
+ var sv=savedHere(t.code);
+ if(sv){if(sv.pend){showWait(sv);return}$('rerr').textContent='Opening the test...';$('rulesgo').disabled=true;
+  resumeSaved(sv,function(m){$('rulesgo').disabled=false;$('rerr').textContent=m},function(){LS.del();$('rulesgo').disabled=false;$('rulesgo').click()});return}
+ FS=wantFS(strict);
  $('rerr').textContent='Opening the test...';$('rulesgo').disabled=true;
  var fsP=FS?enterFS():Promise.resolve();   /* must start inside the click */
  fsP.then(function(){return api({a:'open',pv:PV,code:t.code,sid:CRED.sid,pin:CRED.pin},30000)}).then(function(r){
@@ -1083,9 +1146,9 @@ $('fsbtn').onclick=function(){enterFS().then(function(){$('fsov').hidden=!!docum
 document.addEventListener('keydown',function(ev){if(!S||S.final)return;var c=ev.ctrlKey||ev.metaKey,k=(ev.key||'').toLowerCase();if(c&&['p','s','u','c','x','a'].indexOf(k)>=0)ev.preventDefault();if(c&&k==='v'&&!(ev.target&&ev.target.classList&&ev.target.classList.contains('num')))ev.preventDefault()});
 
 /* ---------- submit ---------- */
-function payload(reason){return{a:'submit',pv:PV,token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,passes:S.pass||[],pastes:S.pastes,auto:reason==='manual'?'':reason}}
+function payload(reason){return{a:'submit',pv:PV,token:S.token,answers:S.answers,times:roundT(S.times),changes:S.changes,marked:S.marked,log:S.log,strikes:S.strikes,onlineEvents:S.onlineEvents,wifiPass:S.wifiPass||0,passes:S.pass||[],pastes:S.pastes,auto:reason==='manual'?'':reason,lk:{on:reason==='time'||rem()>-5?1:0}}}
 function roundT(t){var o={};Object.keys(t).forEach(function(k){o[k]=Math.round(t[k])});return o}
-function submitNow(reason){if(!S||S.final)return;finishEdit();addTime();trackOrder();S.final=true;clearInterval(timers.t);clearInterval(timers.p);clearTimeout(timers.p0);
+function submitNow(reason){if(!S||S.final)return;RKC={};finishEdit();addTime();trackOrder();S.final=true;clearInterval(timers.t);clearInterval(timers.p);clearTimeout(timers.p0);
  $('modal').hidden=true;$('fsov').hidden=true;leaveFS();try{if(wake)wake.release()}catch(e){}
  holdUntil=(reason==='wifi'||reason==='strikes')?Date.now()+HOLD_MS:0;var p=payload(reason),sv=LS.get()||{};sv.pend=p;sv.token=S.token;sv.code=S.code;sv.name=S.name;sv.batch=S.batch;sv.sid=S.sid;sv.title=S.paper.title;sv.order=S.order;sv.reason=reason;sv.paperLite={sections:S.paper.sections};if(!LS.set(sv)){delete sv.paper;LS.set(sv)}
  showWait(sv,reason)}
@@ -1117,8 +1180,9 @@ function showResult(r,sv){show1('done');var all=r.abc.overall,h='';
  var subs=Object.keys(r.abc.subjects||{});if(subs.length>1)subs.forEach(function(s){var x=r.abc.subjects[s];h+='<h3>'+esc(s)+'</h3><table class="abc"><tr><th>Level</th><th>a − b − c</th></tr>'+abcRow('Easy',x.E)+abcRow('Medium',x.M)+abcRow('Difficult',x.D)+'</table>'});
  h+='<p>Time used: <b>'+fmt(r.timeUsedSec)+'</b> &middot; Questions where you went over the expected time: <b>'+r.overtime+'</b> &middot; Answer changes: <b>'+r.changes+'</b> &middot; Warnings: <b>'+r.strikes+'</b></p>';
  if(r.late)h+='<p class="err">Your answers arrived after the time limit, so your teacher has been told.</p>';
+ else if(r.sentLater)h+='<p class="tnote">Your answers were locked on time and reached us at '+esc(istTime(r.arrivedAt))+'. You are not marked late.</p>';
  h+='<p>Attempt '+r.attemptNo+' of '+r.maxAttempts+'. '+(r.attemptsLeft>0?'You can attempt this test '+r.attemptsLeft+' more time. Start it again from your Tests list.':'You have used all your attempts.')+'</p>';
- h+='<p class="tnote">'+(r.releaseAt===1?'You can see the correct answers now.':'The correct answers are shown after the test window closes'+(r.releaseAt?' (from about '+new Date(r.releaseAt).toLocaleString()+')':'')+'. After that, sign in on this page to download your full paper with the right and wrong marking and your analysis.')+'</p>';
+ h+='<p class="tnote">'+(r.releaseAt===1||(r.releaseAt&&r.releaseAt<=nowS())?'You can see the correct answers now.':'The correct answers are shown after the test window closes'+(r.releaseAt?' (from about '+new Date(r.releaseAt).toLocaleString()+')':'')+'. After that, sign in on this page to download your full paper with the right and wrong marking and your analysis.')+'</p>';
  h+='<button class="btn" id="seeans">See the correct answers</button> <button class="btn" id="pdf2">Save this result as PDF</button> <button class="btn" id="pdf3">Download my full paper (PDF)</button> <button class="btn pri" id="tolist">Back to my tests</button><div id="ansbox"></div>';
  $('dbody').innerHTML=h;
  if(!CRED)$('seeans').hidden=true;
