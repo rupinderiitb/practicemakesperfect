@@ -780,7 +780,7 @@ function tTable(rows){var h='<table class="rl tl"><tr><th>Test</th><th>Type</th>
  rows.forEach(function(r){var x=r.x,i=r.i,k=tStat(x),act='',s=x.used?scoreOf(x):null,sc=s?'<br><small>Score '+esc(s.score)+' / '+esc(s.max)+'</small>':'';
   if(x.waiting&&(k==='miss'||(k==='open'&&(x.used+1>=x.max||x.rankAt))))act='<span class="tag">Waiting for answers</span>'+waitNote(x);
   else if(k==='up')act='<span class="tag">Not open yet</span>';else if(k==='miss')act='<span class="tag">Missed</span>'+missBtns(x);else if(k==='done')act='<span class="tag">Done</span>'+sc;
-  else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>'+sc:'')+(x.waiting?'<br><small>Answers of your earlier try have not arrived yet. They are still on the phone you used.</small>':'');
+  else act='<button class="btn pri sb" data-i="'+i+'">'+(x.resume?'Resume':'Start')+'</button>'+(x.extraMin?'<br><small>Extra time given by your teacher: '+esc(x.extraMin)+' minutes. Turn your data on and press Resume. Your extra minutes start then.</small>':'')+(x.used&&!x.resume?'<br><small>Attempt '+(x.used+1)+' of '+x.max+'</small>'+sc:'')+(x.waiting?'<br><small>Answers of your earlier try have not arrived yet. They are still on the phone you used.</small>':'');
   var tc=x.theme?' th-'+x.theme:'';
   h+='<tr class="'+(k==='open'?'':'grey')+tc+'"><td>'+(x.theme?'<span class="stag'+tc+'">'+SJN[x.theme]+'</span> ':'')+'<span class="stg">'+STS[k]+' '+STN[k]+'</span><br>'+esc(x.title)+(x.series?'<br><small>'+esc(x.series)+'</small>':'')+'</td><td data-l="Type">'+esc(x.kind||'')+'</td><td data-l="Opens">'+F(x.opens)+'</td><td data-l="Closes">'+F(x.closes)+'</td><td data-l="Time">'+(x.durationMin?esc(x.durationMin)+' min':'')+'</td><td class="ac">'+act+'</td></tr>'});
  return h+'</table>'}
@@ -823,7 +823,7 @@ function renderList(r){show1('list');if(!r.mustChange)setTimeout(loadHl,0);
  [].forEach.call(document.querySelectorAll('.dl'),function(b){b.onclick=function(){dl(b)}})}
 /* ---------- an attempt saved on this device (14-12-2026): carried on by its own token, so its answers are never replaced by a new attempt ---------- */
 function savedHere(code){var v=LS.get();return v&&v.token&&!v.done&&v.code===code&&CRED&&String(v.sid)===String(SID)?v:null}
-function waitNote(x){return'<br><small>Your time is over. '+(savedHere(x.code)?'Your answers are on this device.</small><br><button type="button" class="btn pri rkb" data-send="'+esc(x.code)+'">Send my answers</button>':'Open the test on the phone you used, so your answers can be sent. If that phone is not working, tell your teacher.</small>')}
+function waitNote(x){if(x.techError)return'<br><small><b>Technical error.</b> Your answers did not reach us before the test window ended, so this attempt has no score. Tell your teacher.</small>';return'<br><small>Your time is over. '+(savedHere(x.code)?'Your answers are on this device.</small><br><button type="button" class="btn pri rkb" data-send="'+esc(x.code)+'">Send my answers</button>':'Open the test on the phone you used, so your answers can be sent. If that phone is not working, tell your teacher.</small>')}
 function wireSend(box){[].forEach.call(box.querySelectorAll('[data-send]'),function(b){b.onclick=function(){var sv=savedHere(b.getAttribute('data-send'));if(!sv)return;if(sv.pend){showWait(sv);return}b.disabled=true;
  resumeSaved(sv,function(m){b.disabled=false;modal('Not sent yet',m,[{t:'OK',pri:1}])},function(){LS.del();load_back()})}})}
 /* gone() = the server no longer has this attempt */
@@ -848,6 +848,7 @@ var RKWANT='';
 function drawRanks(r,view){var both=!!r.batch,v=both&&view==='batch'?r.batch:r.all,h='<h3>'+esc(r.title)+'</h3>';
  if(both)h+='<div class="rksw" role="group" aria-label="Whose ranks">'+[['all','Everyone',r.all.n],['batch','My batch',r.batch.n]].map(function(x){var on=(x[0]==='batch')===(v===r.batch);return'<button type="button" class="ch'+(on?' on':'')+'" aria-pressed="'+on+'" data-v="'+x[0]+'">'+(on?'\u2713 ':'')+x[1]+' <b>'+x[2]+'</b></button>'}).join('')+'</div>';
  if(both&&v===r.batch)h+='<p class="rknote">'+esc(r.batchName)+'</p>';
+ if(r.combined&&!(both&&v===r.batch))h+='<p class="rknote">This list ranks all the batches that took this test, on their different dates, together.</p>';
  if(!v.n)h+='<p>There is no rank list for this test yet: nobody has submitted it.</p>';
  else{h+='<table class="rl rkt"><tr><th>Rank</th><th>Name</th><th>Marks</th></tr>';var prev=0;
   v.rows.forEach(function(x,i){if(x.me&&x.rank>10&&v.rows.length<v.n)h+='<tr class="gap"><td colspan="3" aria-label="others not shown">\u22ee</td></tr>';
@@ -1180,6 +1181,7 @@ function showResult(r,sv){show1('done');var all=r.abc.overall,h='';
  var subs=Object.keys(r.abc.subjects||{});if(subs.length>1)subs.forEach(function(s){var x=r.abc.subjects[s];h+='<h3>'+esc(s)+'</h3><table class="abc"><tr><th>Level</th><th>a − b − c</th></tr>'+abcRow('Easy',x.E)+abcRow('Medium',x.M)+abcRow('Difficult',x.D)+'</table>'});
  h+='<p>Time used: <b>'+fmt(r.timeUsedSec)+'</b> &middot; Questions where you went over the expected time: <b>'+r.overtime+'</b> &middot; Answer changes: <b>'+r.changes+'</b> &middot; Warnings: <b>'+r.strikes+'</b></p>';
  if(r.late)h+='<p class="err">Your answers arrived after the time limit, so your teacher has been told.</p>';
+ else if(r.extra)h+='<p class="tnote">You finished in the extra time your teacher gave you. You are not marked late.</p>';
  else if(r.sentLater)h+='<p class="tnote">Your answers were locked on time and reached us at '+esc(istTime(r.arrivedAt))+'. You are not marked late.</p>';
  h+='<p>Attempt '+r.attemptNo+' of '+r.maxAttempts+'. '+(r.attemptsLeft>0?'You can attempt this test '+r.attemptsLeft+' more time. Start it again from your Tests list.':'You have used all your attempts.')+'</p>';
  h+='<p class="tnote">'+(r.releaseAt===1||(r.releaseAt&&r.releaseAt<=nowS())?'You can see the correct answers now.':'The correct answers are shown after the test window closes'+(r.releaseAt?' (from about '+new Date(r.releaseAt).toLocaleString()+')':'')+'. After that, sign in on this page to download your full paper with the right and wrong marking and your analysis.')+'</p>';
