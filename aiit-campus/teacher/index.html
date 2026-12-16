@@ -277,7 +277,21 @@ html[data-mode=dark] .tds .tdt{border-color:var(--xb)}html[data-mode=dark] .tds 
 .nti{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:flex-start;border-top:1px solid var(--c-border);padding:10px 0;line-height:1.35}.nti>div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}.nti b{display:block;font-size:15px}.nti span.ntx{display:block;font-size:13.5px}.nti small{display:block;font-size:12.5px;color:var(--c-text-muted)}
 .nti em{display:inline-block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.04em;border-radius:4px;padding:1px 5px;margin-right:6px;background:var(--brand-primary);color:var(--brand-on-primary);vertical-align:1px}.nti em.due{background:var(--st-warn-soft);color:var(--st-warn-text);border:1px solid currentColor}
 .nti button{min-height:44px;align-self:center}
-button.lsb{display:block;margin-top:6px;min-height:44px}
+button.lsb{display:block;margin-top:6px;min-height:44px}.mvb{display:block;margin-top:6px;min-height:44px}
+.mvbox .mvf{border:1px solid var(--c-border);border-radius:8px;margin:0 0 10px;padding:6px 12px}
+.mvbox .mvc{display:flex;align-items:center;gap:10px;min-height:44px}
+.mvbox .mvc input{width:22px;height:22px;flex:none}
+.mvbox .mvl{display:grid;gap:4px;font-size:13px;margin:10px 0}
+.mvbox .mvl input{min-height:44px;width:100%;box-sizing:border-box;padding:6px 9px;border:1px solid var(--c-border-strong);border-radius:6px;font:inherit;font-size:16px;background:var(--c-surface);color:var(--c-text)}
+.mvbox .mvgo{width:100%;margin-top:6px}
+.mvbox .mvi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid var(--c-border);border-radius:8px;background:var(--c-surface);padding:10px 12px;margin:8px 0;overflow-wrap:anywhere;font-size:14px}
+.mvbox .mvtag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 8px}
+.mvbox .mvtag.ok{background:var(--st-ok-soft);color:var(--st-ok-text)}
+.mvbox .mvtag.warn{background:var(--st-warn-soft);color:var(--st-warn-text)}
+.mvbox .mvrow{display:flex;gap:10px;margin-top:12px}
+.mvbox button{min-height:44px}.mvbox .mvrow button{flex:1}
+.mvbox .btn.pri{background:var(--brand-primary);border-color:var(--brand-primary);color:var(--brand-on-primary);font-weight:700}
+.mvbox button:disabled{opacity:.6}
 .lsbox .lsw{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;box-sizing:border-box;min-height:44px;margin:8px 0;text-align:left;white-space:normal}.lsbox .lsrow[hidden]{display:none}.lsbox .lsw span{font-weight:400;font-size:13px}.lsbox .pri.lsw{align-items:center}
 .lsf{border:0;margin:0;padding:0}.lsf legend{font-weight:600}.lsl{display:block;margin:8px 0}.lsl input{display:block;width:100%;box-sizing:border-box;min-height:44px}.lsbox button:disabled{opacity:.6}
 .ntback{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;justify-content:center;align-items:flex-start;overflow:auto;padding:0}.ntback[hidden]{display:none}
@@ -373,7 +387,7 @@ function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===t
 function tpSyl(x){return[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].map(function(s){return x[s[0]]?'<div class="tps '+s[0]+'"><i aria-hidden="true">'+s[1]+'</i><span><b>'+s[2]+':</b> '+esc(x[s[0]])+syCh(x.ch&&x.ch[s[0]])+'</span></div>':''}).join('')}
 function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
 function tpRow(x,full){var d=new Date(x.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()];
- return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+(full?sySubs(x):'')+'</div></div>'}
+ return'<div class="tpr" id="'+(full?'tpx':'tpr')+x.id+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div><h4>'+esc(x.test)+'</h4><div class="tpw">'+dw+' '+tpDmy(x.date)+' \u00b7 '+(x.start?esc(hlWhen(x.start,x.end)):'Time <span class="tpa">\u25f7 to be added</span>')+'</div>'+(x.batches&&window.hlChip?'<div>'+x.batches.slice().sort(batchCmp).map(hlChip).join(' ')+'</div>':'')+(x.note?'<div class="tpn">'+esc(x.note)+'</div>':'')+mvBtn(x)+(full?sySubs(x):'')+'</div></div>'}
 function tpFull(){var w='',h='';syMerged().forEach(function(x){var m=tpMon(x.date);if(m!==w){w=m;h+='<h4 class="tpg">'+tpWeek(m)+'</h4>'}h+=tpRow(x,true)});return h?(SY.done?'<p class="syok" role="status">'+esc(SY.done)+'</p>':'')+'<div class="tpc">'+h+'</div>':'<p>No tests are planned right now.</p>'}
 function tpCard(){var L=TP.list;if(!L.length)return'';var later=L.filter(function(x){return!x.inStrip}),N=5,shown=later.slice(0,N);
  return'<section class="tpc" aria-label="Test calendar"><h3 class="tpc-h">Test calendar<span>up to '+tpDmy(L[L.length-1].date)+'</span></h3>'+shown.map(function(x){return tpRow(x,false)}).join('')+'<div class="tpf">'+(later.length>N?'And '+(later.length-N)+' more. ':'')+(L.length>later.length?(later.length?'Tests of the next 8 days are listed above.':'All planned tests are in the next 8 days, listed above.'):'')+'<button type="button" class="btn" onclick="tpOpen()">Full calendar and syllabus</button></div></section>'}
@@ -414,7 +428,7 @@ function hlLegend(){return'<div class="hlg2" aria-hidden="true">'+[['adv','A','A
 function tchHlCount(r){var sun=tchAdd(r.today,(7-new Date(r.today+'T00:00:00Z').getUTCDay())%7),a=r.items.filter(function(x){return x.date<=sun}).length,b=r.items.length-a,w=function(n){return n+(n===1?' test':' tests')};return a&&b?w(a)+' this week, '+b+' next week':a?w(a)+' this week':w(b)+' next week'}
 function tchHlH(){var r=window.TCH_HL;if(!r||!r.ok||!r.items||!r.items.length)return'';var lsA=function(x,i){return x.date===r.today&&x.kind==='test'&&x.start&&(r.owner||x.me)?'<button type="button" class="btn lsb" onclick="lsOpen('+i+')">\u23f1 Allow late start</button>':''},N=5,all=!!window.TCH_ALL,L=all?r.items:r.items.slice(0,N),prev='';
  return'<h3>Upcoming tests <span class="sub">'+tchHlCount(r)+'</span></h3>'+hlLegend()+'<div class="htl" role="list">'+L.map(function(x,xi){var rel=x.date===r.today?'Today':x.date===tchAdd(r.today,1)?'Tomorrow':'',s=[x.subject,x.topic].filter(function(z){return z}).join(' · '),nd=x.date===prev,dd=tchHlDay(x.date).split(' ');prev=x.date;
-  return'<div role="listitem" class="htl-r'+(rel==='Today'?' td':rel?' tm':'')+(nd?' nd':'')+(x.me?' me':'')+'"><div class="htl-d"'+(nd?' aria-hidden="true"':'')+'>'+(nd?'':'<small>'+dd[0]+'</small><b>'+dd[1]+'</b><em>'+dd[2]+'</em>')+'</div><div class="htl-w">'+(nd?'<span class="hsr">'+esc(tchHlDay(x.date))+'</span>':'')+'<span>'+esc(hlWhen(x.start,x.end)||'Time not set')+'</span>'+(nd?'':hlRelPill(rel))+(x.me?'<span class="hhp me">You invigilate</span>':'')+'</div><div class="htl-n">'+hlBadge(x)+'<div><b>'+esc(x.title||tLbl(x.testName))+'</b>'+(s?'<span class="s">'+esc(s)+'</span>':'')+(x.plan&&tpHasSyl(x.plan)?'<button type="button" class="tpb" onclick="tpOpen('+x.plan+')">Syllabus &rsaquo;</button>':'')+lsA(x,xi)+'</div></div><div>'+x.batches.slice().sort(batchCmp).map(hlChip).join('')+'</div></div>'}).join('')+'</div>'+(r.items.length>N?'<div class="hlmore"><button onclick="window.TCH_ALL=!window.TCH_ALL;$(\'tchhl\').innerHTML=tchHlH()">'+(all?'Show fewer':'Show all '+r.items.length+' tests')+'</button></div>':'')}
+  return'<div role="listitem" class="htl-r'+(rel==='Today'?' td':rel?' tm':'')+(nd?' nd':'')+(x.me?' me':'')+'"><div class="htl-d"'+(nd?' aria-hidden="true"':'')+'>'+(nd?'':'<small>'+dd[0]+'</small><b>'+dd[1]+'</b><em>'+dd[2]+'</em>')+'</div><div class="htl-w">'+(nd?'<span class="hsr">'+esc(tchHlDay(x.date))+'</span>':'')+'<span>'+esc(hlWhen(x.start,x.end)||'Time not set')+'</span>'+(nd?'':hlRelPill(rel))+(x.me?'<span class="hhp me">You invigilate</span>':'')+'</div><div class="htl-n">'+hlBadge(x)+'<div><b>'+esc(x.title||tLbl(x.testName))+'</b>'+(s?'<span class="s">'+esc(s)+'</span>':'')+(x.plan&&tpHasSyl(x.plan)?'<button type="button" class="tpb" onclick="tpOpen('+x.plan+')">Syllabus &rsaquo;</button>':'')+lsA(x,xi)+mvBtn(x)+'</div></div><div>'+x.batches.slice().sort(batchCmp).map(hlChip).join('')+'</div></div>'}).join('')+'</div>'+(r.items.length>N?'<div class="hlmore"><button onclick="window.TCH_ALL=!window.TCH_ALL;$(\'tchhl\').innerHTML=tchHlH()">'+(all?'Show fewer':'Show all '+r.items.length+' tests')+'</button></div>':'')}
 /* ---------- Today and tomorrow strip (01-12-2026), option C: data comes with the strip call (r.cls) ---------- */
 var TDS={c:null,x:{},v:'stu',t:0};
 function tdsM(t){var a=String(t==null?'':t).split(':');return a.length>1?(+a[0])*60+(+a[1]):-1}
@@ -1123,6 +1137,37 @@ function syTeamH(){var w=SY.week,t=w&&w.team;if(!NT.owner||!t||!t.length)return'
   return'<div class="nti"><div><b>'+esc(x.name||'No teacher found for these')+'</b><span class="ntx">'+esc(x.what.join('; '))+'</span>'+(say?'<small>'+esc(say)+'</small>':'')+'</div></div>'}).join('')+'</section>'}
 function syTeamDraw(){var e=$('syteam');if(e)e.innerHTML=syTeamH()}
 
+/* ---------- Postpone from the scheduled test (16-12-2026): Owner only, from "Upcoming tests" and the Test calendar ---------- */
+var MV={n:0};
+function mvBtn(x){if(!window.TCH_HL||!window.TCH_HL.owner)return'';var name=x.test||x.title||x.testName||'';
+ if(!x.start&&/chapter|srt|practi[cs]e|pyq/i.test(name))return'';   /* open practice */
+ var r={date:x.date,start:x.start||'',end:x.end||'',title:x.test||x.title||tLbl(x.testName),testName:x.test||x.title?null:x.testName||'',subject:x.subject||'',topic:x.topic||'',plan:x.plan||(x.test?x.id:0)||0,batches:x.batches||[]};
+ return'<button type="button" class="btn mvb" data-mv="'+esc(encodeURIComponent(JSON.stringify(r)))+'" onclick="mvOpen(this)">Postpone</button>'}
+function mvBox(){var e=document.getElementById('mvback');if(!e){e=document.createElement('div');e.id='mvback';e.className='ntback';e.hidden=true;e.innerHTML='<div class="ntbox mvbox" role="dialog" aria-modal="true" aria-label="Postpone test"></div>';document.body.appendChild(e);document.addEventListener('keydown',function(ev){if(ev.key==='Escape')mvClose()});window.addEventListener('popstate',mvClose)}return e}
+function mvClose(){var e=document.getElementById('mvback');if(!e||e.hidden||MV.saving)return;e.hidden=true;MV.n++;if(MV.changed){MV.changed=false;mvReload()}}
+function mvReload(){loadTchHl(true)}
+function mvOpen(btn){var ref=JSON.parse(decodeURIComponent(btn.getAttribute('data-mv')));MV={n:MV.n+1,ref:ref,step:'load',pick:{},msg:''};mvBox().hidden=false;mvInfo()}
+function mvCall(a,x,ok){var n=MV.n;MV.msg='';MV.busy=true;mvDraw();call(a,x).then(function(r){if(n!==MV.n)return;MV.busy=MV.saving=false;if(!r.ok)MV.msg=r.message||r.error||'That did not work.';else ok(r);mvDraw()},function(){if(n!==MV.n)return;var s=MV.saving;MV.busy=MV.saving=false;MV.msg=s?'No answer from the server, so it may or may not have been saved. Close this and look at the test before trying again.':'No internet, or the server is slow. Try again.';if(s)MV.changed=true;mvDraw()})}
+function mvInfo(){MV.step='load';mvCall('t_move',{ref:MV.ref,info:1},function(r){MV.info=r;MV.step='form';MV.date=r.date;MV.time=r.start||'';if(r.batches.length===1)MV.pick[r.batches[0]]=true})}
+function mvKeep(){if(MV.step!=='form'||!$('mvd'))return;MV.date=$('mvd').value;MV.time=$('mvt').value;MV.why=$('mvr').value}
+function mvArgs(){return{ref:MV.ref,batches:MV.info.batches.filter(function(b){return MV.pick[b]}),date:MV.date,start:MV.time,reason:MV.why||''}}
+function mvPreview(){mvKeep();if(!(MV.why||'').trim()){MV.msg='Please write a reason.';mvDraw();return}var a=mvArgs();a.dry=1;mvCall('t_move',a,function(r){MV.items=r.items;MV.step='check'})}
+function mvConfirm(){if(MV.busy)return;MV.saving=true;mvCall('t_move',mvArgs(),function(r){MV.done=r;MV.step='done';MV.changed=true})}
+function mvUndo(key){if(!confirm('Undo this postponement?\n\nThe test goes back to its earlier date.'))return;MV.saving=true;mvCall('t_move_undo',{key:key},function(r){MV.step='undone';MV.note=r.note||'';MV.changed=true})}
+var MV_TAG={move:['✓ Will move','ok'],tell:['✓ Will be told','ok'],check:['! Check','warn'],clash:['! Clash','warn']};
+function mvItems(L,done){return(L||[]).map(function(x){var t=MV_TAG[x.tag]||MV_TAG.check;return'<div class="mvi"><span class="mvtag '+t[1]+'">'+(done&&x.tag==='move'?'✓ Moved':done&&x.tag==='tell'?'✓ Told':t[0])+'</span><b>'+esc(x.title)+'</b><span>'+esc(x.text)+'</span></div>'}).join('')}
+function mvDraw(){var e=mvBox().firstChild,i=MV.info,h='<div class="nthead"><h2>'+(MV.step==='check'?'What will change':MV.step==='done'?'Postponed':'Postpone')+'</h2><button type="button" class="btn" onclick="mvClose()">✕ Close</button></div><p><b>'+esc(MV.ref.title)+'</b> <span class="sub">'+esc(tpDmy(MV.ref.date))+(MV.ref.start?' · '+esc(h12(MV.ref.start)):'')+'</span></p>';
+ if(MV.msg)h+='<div class="note" role="alert">⚠ '+esc(MV.msg)+'</div>';
+ if(MV.step==='load')h+=MV.busy?'<p>Loading...</p>':'<button type="button" class="btn lsw" onclick="mvInfo()">Try again</button>';
+ else if(MV.step==='form'){
+  h+='<fieldset class="mvf"><legend>Who moves?</legend>'+i.batches.map(function(b,n){return'<label class="mvc"><input type="checkbox"'+(MV.pick[b]?' checked':'')+' onchange="MV.pick[MV.info.batches['+n+']]=this.checked"> '+esc(b)+'</label>'}).join('')+'</fieldset>'+
+   '<label class="mvl">New date<input type="date" id="mvd" value="'+esc(MV.date)+'" min="'+esc(window.TCH_HL.today)+'"></label><label class="mvl">New start time<input type="time" id="mvt" value="'+esc(MV.time)+'"></label><label class="mvl">Reason<input id="mvr" value="'+esc(MV.why||'')+'" placeholder="e.g. school exam"></label>'+
+   '<button type="button" class="btn pri mvgo"'+(MV.busy?' disabled':'')+' onclick="mvPreview()">'+(MV.busy?'Please wait…':'Show what will change')+'</button>'+
+   (i.undo?'<div class="note">'+esc(i.undo.text)+'.<br><button type="button" class="btn lsw" onclick="mvUndo(MV.info.undo.key)">Undo that postponement</button></div>':'')}
+ else if(MV.step==='check')h+=mvItems(MV.items)+'<div class="mvrow"><button type="button" class="btn" onclick="MV.step=\'form\';MV.msg=\'\';mvDraw()"'+(MV.saving?' disabled':'')+'>← Back</button><button type="button" class="btn pri"'+(MV.busy?' disabled':'')+' onclick="mvConfirm()">'+(MV.busy?'Saving…':'Confirm postpone')+'</button></div>';
+ else if(MV.step==='done')h+='<div class="note" role="status"><b>✓ '+esc(MV.done.text)+'.</b></div>'+mvItems(MV.done.items,true)+'<div class="mvrow"><button type="button" class="btn" onclick="mvUndo(MV.done.key)"'+(MV.busy?' disabled':'')+'>Undo</button><button type="button" class="btn pri" onclick="mvClose()">Done</button></div>';
+ else h+='<div class="note" role="status"><b>✓ Undone. The test is back on its earlier date.</b>'+(MV.note?'<br>'+esc(MV.note):'')+'</div><button type="button" class="btn lsw" onclick="mvClose()">Done</button>';
+ e.innerHTML=h}
 /* ---------- Allow late start (16-12-2026): an invigilator or the Owner, from today's row in "Upcoming tests" ---------- */
 var LS={},LS_WHY=['Came late','Phone or internet','Sign-in or PIN','Other'];
 function lsT(ms){return new Date(ms).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).toLowerCase()}
