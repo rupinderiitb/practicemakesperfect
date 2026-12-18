@@ -543,7 +543,7 @@ function lkCancel(){LK.items=null;LK.msg='';nyDraw()}
 function lkSet(i,v){LK.pick[LK.items[i].key]=v;nyDraw();var e=$('lkc'+i);if(e)e.focus()}
 function lkSends(){return(LK.items||[]).filter(function(x){return x.kind!=='leave'&&LK.pick[x.key]}).map(function(x){return{key:x.key,sig:x.sig,pick:LK.pick[x.key]}})}
 function lkSave(){var p=lkSends();if(LK.busy||!p.length)return;LK.busy=true;LK.msg='';nyDraw();
- call('t_link',{picks:p}).then(function(r){LK.busy=false;if(r.ok){LK.items=null;LK.msg='Written: '+r.wrote+(r.wrote===1?' line.':' lines.');if(window.TCH_HL&&r.need)window.TCH_HL.need=r.need;nyDraw();loadTchHl(true)}else{LK.msg=r.message||'That did not work.';if(r.error==='changed')LK.items=null;nyDraw()}},function(){LK.busy=false;LK.msg='No internet, or the server is slow. Reload the page to see whether it was written.';nyDraw()})}
+ call('t_link',{picks:p}).then(function(r){LK.busy=false;if(r.ok){LK.items=null;LK.msg='Written: '+r.wrote+(r.wrote===1?' line.':' lines.')+(r.notes&&r.notes.length?' '+r.notes.map(function(n){return n.text}).join(' '):'');if(window.TCH_HL&&r.need)window.TCH_HL.need=r.need;nyDraw();loadTchHl(true)}else{LK.msg=r.message||'That did not work.';if(r.error==='changed')LK.items=null;nyDraw()}},function(){LK.busy=false;LK.msg='No internet, or the server is slow. Reload the page to see whether it was written.';nyDraw()})}
 function lkWhen(d,t){return esc(tchHlDay(d).split(' ')[0]+' '+tpDmy(d))+(t?' \u00b7 '+esc(h12(t)):' \u00b7 no time')}
 function lkDesc(r){return'<b>'+esc(r.test)+'</b> ('+(r.code?esc(r.code)+', ':'')+lkWhen(r.date,r.start)+') '+r.batches.slice().sort(batchCmp).map(hlChip).join(' ')}
 function lkRow(x,i){var v=LK.pick[x.key]||'',tag={link:'Link',add:'Add',move:'\u25b2 Move',ask:'? Ask',leave:'Leave'}[x.kind],body='',ctl='';
@@ -921,15 +921,16 @@ function slForm(force){var t=[];Array.prototype.forEach.call(document.querySelec
  var x={type:ty,date:$('sld').value,start:$('sls').value,end:$('sle').value,title:$('slti').value,targets:t,force:!!force};if(ty!=='Event'){x.subject=$('slsu').value;x.tid2=$('slte').value;x.att=$('slat').value;x.guest=$('slgu').value;x.extra=ty==='Class'&&$('slex').checked}return x}
 function slSave(force){var bad=slBad()[0];if(bad)return slShow(bad);var x=slForm(force),ed=SL.edit,a=ed?'t_slot_replace':'t_slot_add';if(ed)x.sids=ed.sids;
  $('slgo').disabled=true;slErrOff();call(a,x).then(function(r){$('slgo').disabled=false;
-  if(r.ok)return slRefresh((ed?'Replaced: ':'Added: ')+x.title+', '+dmyK(r.date)+' '+x.start+'-'+x.end+' for '+x.targets.join(', ')+'.');
+  if(r.ok)return slRefresh((ed?'Replaced: ':'Added: ')+x.title+', '+dmyK(r.date)+' '+x.start+'-'+x.end+' for '+x.targets.join(', ')+'.'+slFollow(r));
   if(r.error==='duplicate'&&confirm(r.message+' Add it again?'))return slSave(true);
   var k={bad_date:'when',bad_time:'when',no_title:'name',no_teacher:'teacher',bad_teacher:'teacher',no_target:'for',bad_type:'type'}[r.error];if(k)return slShow([k,r.message||'Please check this.','']);slErr(r.message||'Could not save it.')})}
+function slFollow(r){return r&&r.follow&&r.follow.length?' '+r.follow.map(function(n){return(n.ok?'\u2713 ':'\u2192 ')+n.text}).join(' '):''}
 function slErr(m){var e=$('slerr');if(!e)return alert(m);$('slbar').parentNode.insertBefore(e,$('slbar'));e.textContent='\u2715 '+m;e.style.display='block';e.scrollIntoView&&e.scrollIntoView({block:'center'})}
 function slRemove(){var ed=SL.edit;if(!ed||!confirm('Remove this slot from the schedule? Students and teachers will no longer see it.'))return;call('t_slot_replace',{sids:ed.sids,remove:true}).then(function(r){if(!r.ok)return slErr(r.message||'Could not remove it.');slRefresh('Removed: '+ed.label)})}
 function slSplit(){var ed=SL.edit;if(!ed||!ed.joint)return;var n=ed.sids.length;
  if(!confirm('Split this slot into '+n+' separate slots?\n\n'+ed.what+' is now one joint slot for '+slAnd(ed.tg)+'.\n\nAfter the split each batch has its own slot with the same time, subject and teacher, and attendance is marked separately for each batch. A re-import will not bring the joint slot back. Restore puts the original joint slot back.'))return;
  call('t_slot_split',{sids:ed.sids}).then(function(r){if(!r.ok)return slErr(r.message||'Could not split it.');slRefresh('Split into '+r.split+' slots: '+ed.label)})}
-function slRestore(k){if(!confirm('Put the original slot back? The slot that replaced it is deleted.'))return;call('t_slot_restore',{key:k}).then(function(r){if(!r.ok){alert(r.message||'Could not restore.');return}slRefresh('Restored the original slot.')})}
+function slRestore(k){if(!confirm('Put the original slot back? The slot that replaced it is deleted.'))return;call('t_slot_restore',{key:k}).then(function(r){if(!r.ok){alert(r.message||'Could not restore.');return}slRefresh('Restored the original slot.'+slFollow(r))})}
 function slDel(k){if(!confirm('Delete this slot from the schedule?'))return;call('t_slot_del',{key:k}).then(function(r){if(!r.ok){alert(r.message||'Could not delete.');return}slRefresh('Deleted.')})}
 
 /* ---------- Centre schedule (staff teachers, read-only): every batch of the centre for one day (batches across, time down), my own classes highlighted. No attendance, no rooms. ---------- */
@@ -1347,7 +1348,7 @@ function syTeamDraw(){var e=$('syteam');if(e)e.innerHTML=syTeamH()}
 var MV={n:0};
 function mvBtn(x){if(!window.TCH_HL||!window.TCH_HL.owner)return'';var name=x.test||x.title||x.testName||'';
  if(!x.start&&/chapter|srt|practi[cs]e|pyq/i.test(name))return'';   /* open practice */
- var r={date:x.date,start:x.start||'',end:x.end||'',title:x.test||x.title||tLbl(x.testName),testName:x.test||x.title?null:x.testName||'',subject:x.subject||'',topic:x.topic||'',plan:x.plan||(x.test?x.id:0)||0,batches:x.batches||[]};
+ var r={date:x.date,start:x.start||'',end:x.end||'',title:x.test||x.title||tLbl(x.testName),testName:x.test||x.title?null:x.testName||'',subject:x.subject||'',topic:x.topic||'',plan:x.plan||(x.test?x.id:0)||0,batches:x.batches||[],tc:x.tc||[]};
  return'<button type="button" class="kb" aria-label="More actions: '+esc(r.title)+'" aria-haspopup="menu" aria-expanded="false" data-kb="'+esc(encodeURIComponent(JSON.stringify(r)))+'" onclick="kbOpen(this,event)"><span aria-hidden="true">\u22ee</span></button>'}
 var KB=null,KBY=0;
 function kbClose(focus){var m=document.getElementById('kbm');if(m)m.remove();if(KB){KB.setAttribute('aria-expanded','false');if(focus===true&&document.body.contains(KB))KB.focus({preventScroll:true})}KB=null}
