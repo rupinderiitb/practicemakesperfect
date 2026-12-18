@@ -7,6 +7,7 @@
 --subj-phy:#a8461a;--subj-phy-soft:#fbeee6;--subj-phy-text:#8a3612;--subj-phy-chart:#dd7326;
 --subj-chem:#8e2a6b;--subj-chem-soft:#f8e9f2;--subj-chem-text:#7a2259;--subj-chem-chart:#7a1f5c;
 --subj-maths:#1f4e8c;--subj-maths-soft:#e8f0fc;--subj-maths-text:#1a4278;--subj-maths-chart:#2f6db5;
+--subj-bio:#2e7d3f;--subj-bio-soft:#e6f4e8;--subj-bio-text:#1d6330;--subj-bio-chart:#3c9a50;
 --subj-mixed:#3b3f58;--subj-mixed-soft:#eceef4;--subj-mixed-text:#3b3f58;--subj-mixed-chart:#2b2e40;
 --att-present-fg:#075c4e;--att-present-bg:#e2f4ef;--att-late-fg:#4d5010;--att-late-bg:#eef0b8;--att-toolate-fg:#a3390a;--att-toolate-bg:#fde8dc;
 --att-absent-fg:#6b3a00;--att-absent-bg:#ffd9a0;--att-notinformed-fg:#ffffff;--att-notinformed-bg:#b42318;--att-unwell-fg:#6b3a00;--att-unwell-bg:#ffd9a0;--att-informed-fg:#7a4a00;--att-informed-bg:#ffe9c4;
@@ -25,6 +26,7 @@ html[data-mode=dark]{color-scheme:dark;--c-bg:#0a110d;--c-surface:#1a2b20;--c-su
 --subj-phy:#f0925a;--subj-phy-soft:#3a2216;--subj-phy-text:#f7b48a;--subj-phy-chart:#f5a46a;
 --subj-chem:#d0629f;--subj-chem-soft:#35192b;--subj-chem-text:#f0b3d8;--subj-chem-chart:#c04d92;
 --subj-maths:#7fb0ee;--subj-maths-soft:#172840;--subj-maths-text:#a9cbf5;--subj-maths-chart:#5f95dc;
+--subj-bio:#5fbf75;--subj-bio-soft:#15301b;--subj-bio-text:#a6e0b3;--subj-bio-chart:#4fb066;
 --subj-mixed:#c4c8d6;--subj-mixed-soft:#262a36;--subj-mixed-text:#d0d4e2;--subj-mixed-chart:#e0e3ec;
 --att-present-fg:#7fe0c8;--att-present-bg:#10302a;--att-late-fg:#e2e57a;--att-late-bg:#383b10;--att-toolate-fg:#ffb08a;--att-toolate-bg:#3d2015;
 --att-absent-fg:#ffc875;--att-absent-bg:#4d3510;--att-notinformed-fg:#1a0b0a;--att-notinformed-bg:#f2766b;--att-unwell-fg:#ffc875;--att-unwell-bg:#4d3510;--att-informed-fg:#ffd698;--att-informed-bg:#3c2a10;
@@ -231,7 +233,7 @@ body.sn{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
 .hli h4{margin:0;font-size:15px}.hli .hw{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}.hli .hs{font-size:13px;color:var(--c-text-muted)}
 .hli .hk{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;color:var(--st-warn-text);margin-right:6px}
 .hchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:4px}.hchips i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
-.hchips i.p{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.hchips i.c{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.hchips i.m{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.hchips i.p{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.hchips i.c{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.hchips i.m{color:var(--subj-maths-text);background:var(--subj-maths-soft)}.hchips i.b{color:var(--subj-bio-text);background:var(--subj-bio-soft)}
 .hn{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:0 8px;line-height:20px;background:var(--c-surface-2);border:1px solid var(--c-border)}.hn.td{background:var(--st-warn);border-color:var(--st-warn);color:var(--on-solid)}.hn.tm{border-color:var(--st-warn);color:var(--st-warn-text);background:var(--st-warn-soft)}
 .hli .tpb{justify-self:start;margin-top:6px}
 .hmfoot{border-top:1px solid var(--c-border);padding:8px 12px}.hmfoot button{display:block;width:100%;min-height:44px}
@@ -287,7 +289,7 @@ button.cgd{cursor:pointer;background:var(--brand-primary-soft);border-color:var(
 .tpa{display:inline-block;border:1.5px dashed var(--st-warn);background:var(--st-warn-soft);color:var(--st-warn-text);border-radius:99px;padding:0 8px;font-size:12.5px}
 .tps{display:grid;grid-template-columns:24px minmax(0,1fr);gap:6px;margin-top:6px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
 .tps i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}
-.sym{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 5px;background:var(--st-warn-soft);color:var(--st-warn-text)}.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.sym{display:inline-block;font-style:normal;font-size:11.5px;font-weight:800;border:1px solid currentColor;border-radius:4px;padding:0 5px;background:var(--st-warn-soft);color:var(--st-warn-text)}.tps.p i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.tps.c i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.tps.m i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}.tps.b i{color:var(--subj-bio-text);background:var(--subj-bio-soft)}
 .tpg{margin:0;padding:6px 12px;background:var(--c-surface-2);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--c-text-muted)}
 .tpf{padding:8px 12px 10px;border-top:1px solid var(--c-border);font-size:13px;color:var(--c-text-muted)}.tpf button,.tpb{min-height:44px}.tpf button{display:block;width:100%;margin-top:8px}
 .tpb{display:block;margin-top:6px}
@@ -318,7 +320,7 @@ button.cgd{cursor:pointer;background:var(--brand-primary-soft);border-color:var(
 .sye>small{display:none;margin:0 0 6px;text-align:left;max-width:none}.sye.xo>small,.sye.lk>small{display:block}
 .syx.cl:has(.sym){-webkit-line-clamp:3}.sye .sym{font-size:11px}
 }
-.sye>i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}.sye.p>i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.sye.c>i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.sye.m>i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}
+.sye>i{font-style:normal;font-weight:800;font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;border:1.5px solid}.sye.p>i{color:var(--subj-phy-text);background:var(--subj-phy-soft)}.sye.c>i{color:var(--subj-chem-text);background:var(--subj-chem-soft)}.sye.m>i{color:var(--subj-maths-text);background:var(--subj-maths-soft)}.sye.b>i{color:var(--subj-bio-text);background:var(--subj-bio-soft)}
 /* laptop: the subjects show straight away, without the "Syllabus" line */
 @media (min-width:1100px){.tpl details.tpsd[open]>summary{display:none}}
 .tpl .tpsd summary{padding-left:6px}
@@ -727,7 +729,7 @@ function hmRows(r){if(!r||!r.ok)return[];var L=(r.items||[]).map(function(x){ret
 function hmName(o){var x=o.x;if(o.test&&o.pl)return o.pl.test;return x?(x.kind==='test'?(x.title||tLbl(x.testName)):(x.subject||'Class')):o.pl.test}
 function hmRow(o,today,later){var x=o.x,d=new Date(o.date+'T00:00:00Z'),dw=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()],mo=MON[d.getUTCMonth()],rel=dLeft(o.date,today),p=o.pl,
   sub=!x?'':(o.test?[x.subject,x.topic]:[x.topic,x.teacher?'with '+x.teacher:'']).filter(function(z){return z}).join(' \u00b7 ');
- var chips=p?[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths']].filter(function(s){return p[s[0]]}).map(function(s){return'<i class="'+s[0]+'" title="'+s[2]+'">'+s[1]+'</i>'}).join(''):'';
+ var chips=p?[['p','P','Physics'],['c','C','Chemistry'],['m','M','Maths'],['b','B','Biology']].filter(function(s){return p[s[0]]}).map(function(s){return'<i class="'+s[0]+'" title="'+s[2]+'">'+s[1]+'</i>'}).join(''):'';
  return'<div role="listitem" class="hli'+(o.test?'':' x')+(rel==='Today'?' td':'')+(later?' later':'')+'"><div class="tpd" aria-hidden="true"><small>'+dw+'</small><b>'+d.getUTCDate()+'</b><em>'+mo+'</em></div><div>'+(o.test?'':'<span class="hk">Extra class</span>')+'<h4>'+esc(hmName(o))+'</h4><div class="hw">'+dw+' '+d.getUTCDate()+' '+mo+' \u00b7 '+(o.start?esc(hlWhen(o.start,o.end)):'Time not set')+'</div>'+(sub?'<div class="hs">'+esc(sub)+'</div>':'')+'<div class="hchips">'+chips+'<span class="hn'+(rel==='Today'?' td':rel==='Tomorrow'?' tm':'')+'">'+rel+'</span></div>'+(o.id&&tpHasSyl(o.id)?'<button type="button" class="btn tpb" onclick="tpOpen('+o.id+')">Syllabus &rsaquo;</button>':'')+'</div></div>'}
 function drawHl(r){var b=$('hl');HLR=r;var L=hmRows(r);if(LOADED){homeTests();opStrip(SECID)}navBadges();if(!L.length){b.hidden=true;b.innerHTML='';return}
  var n=0,x=false,wk=(r.items||[]).filter(function(i){return i.kind==='test'}).length,h=L.map(function(o){var later=false;if(o.test){n++;later=n>3}else x=true;return hmRow(o,r.today,later)}).join('');
@@ -735,7 +737,7 @@ function drawHl(r){var b=$('hl');HLR=r;var L=hmRows(r);if(LOADED){homeTests();op
 /* ---------- Test calendar (14-12-2026): data comes with the strip call (r.plan) ---------- */
 var TP={list:[],today:''};
 /* one line of a syllabus: cut to one line (two on a phone) with "more" only where the text really overflows */
-var SXO={},SXR=null,SXN={p:'Physics',c:'Chemistry',m:'Maths'};
+var SXO={},SXR=null,SXN={p:'Physics',c:'Chemistry',m:'Maths',b:'Biology'};
 function sxLine(id,k,cls,body,by,act){var o=!!SXO[id],n=SXN[k];return'<div class="sye '+k+cls+(o?' xo':'')+'"><i aria-hidden="true">'+n.charAt(0)+'</i><span class="syx'+(o?'':' cl')+'" id="'+id+'"><b>'+n+':</b> '+body+'</span><button type="button" class="sxm" aria-expanded="'+o+'" aria-controls="'+id+'" hidden onclick="sxTog(this)"><span>'+(o?'less':'more')+'</span><span class="hsr"> of the '+n+' syllabus</span></button>'+(by?'<small>'+by+'</small>':'')+(act||'')+'</div>'}
 function sxOne(el){var b=el.nextElementSibling;if(!b||!el.clientHeight)return;var o=!!SXO[el.id];if(el.parentNode.classList.contains('pend')){el.classList.remove('cl');b.hidden=true;return}el.classList.add('cl');var over=el.scrollHeight>el.clientHeight+2;if(o||!over)el.classList.remove('cl');if(b.hidden===over)b.hidden=!over}
 function sxAll(){var l=document.querySelectorAll('.syx');if(!window.ResizeObserver){[].forEach.call(l,sxOne);return}if(!SXR)SXR=new ResizeObserver(function(a){a.forEach(function(z){sxOne(z.target)})});SXR.disconnect();[].forEach.call(l,function(el){SXR.observe(el)})}
@@ -747,8 +749,8 @@ function tpAdd(k,n){var d=new Date(k+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n
 function tpDmy(k){return k.slice(8,10)+'-'+k.slice(5,7)+'-'+k.slice(0,4)}
 function tpMon(k){return tpAdd(k,-((new Date(k+'T00:00:00Z').getUTCDay()+6)%7))}
 function tpWeek(mon){var w=tpMon(TP.today),s=mon===w?'This week \u00b7 ':mon===tpAdd(w,7)?'Next week \u00b7 ':'';return s+tpDmy(mon)+' to '+tpDmy(tpAdd(mon,6))}
-function tpSyl(x){var key=x.id||(x.date+String(x.start)).replace(/\W/g,'');return['p','c','m'].map(function(k){return x[k]?sxLine('syx'+key+k,k,' ro',(x.ch&&x.ch[k]?'<em class="sym">CHANGED '+esc(ntTime(x.ch[k]))+'</em> ':'')+esc(x[k])):''}).join('')}
-function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.note)})}
+function tpSyl(x){var key=x.id||(x.date+String(x.start)).replace(/\W/g,'');return['p','c','m','b'].map(function(k){return x[k]?sxLine('syx'+key+k,k,' ro',(x.ch&&x.ch[k]?'<em class="sym">CHANGED '+esc(ntTime(x.ch[k]))+'</em> ':'')+esc(x[k])):''}).join('')}
+function tpHasSyl(id){return TP.list.some(function(x){return x.id===id&&(x.p||x.c||x.m||x.b||x.note)})}
 function tpGet(id){return TP.list.filter(function(x){return x.id===id})[0]||null}
 /* one row of the calendar page: a planned test, or a timetable test of the next 8 days that is not in the plan */
 function tpRow(o){var x=o.pl,syl=x?tpSyl(x):'',open=window.matchMedia&&matchMedia('(min-width:1100px)').matches,note=x&&x.note?'<div class="tpn">'+esc(x.note)+'</div>':'';
